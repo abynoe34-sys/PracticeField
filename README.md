@@ -2,6 +2,8 @@
 
 **Practice Field** is a mobile-first performance coaching app for American football coaches and players. Log session reviews, generate AI-powered training plans, and track player progress over time — no account required.
 
+> 📋 **Also in this repo:** [`flag-playbook/`](flag-playbook/) — a standalone flag-football play builder (open `flag-playbook/app/index.html` in a browser to use it). See [`flag-playbook/README.md`](flag-playbook/README.md).
+
 ---
 
 ## Quick Start (5 steps)
