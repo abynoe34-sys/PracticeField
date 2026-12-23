@@ -1,0 +1,291 @@
+{
+  "schema": "formats/v1",
+  "formats": [
+    {
+      "format": "4v4",
+      "players_per_side": 4,
+      "custom_allowed": true,
+      "custom_option": {
+        "length_yards": null,
+        "width_yards": null,
+        "label": "Custom"
+      },
+      "field_status": "pending_review",
+      "presets": [],
+      "pending_note": "No official field size loaded yet. Add presets here when the coaches provide them; use custom_option meanwhile."
+    },
+    {
+      "format": "5v5",
+      "players_per_side": 5,
+      "custom_allowed": true,
+      "custom_option": {
+        "length_yards": null,
+        "width_yards": null,
+        "label": "Custom"
+      },
+      "field_status": "official_presets",
+      "presets": [
+        {
+          "name": "IFAF",
+          "standard_status": "Published standard",
+          "goal_to_goal_yards": 50.0,
+          "end_zone_depth_yards": 10.0,
+          "total_length_yards": 70.0,
+          "total_length_derived": false,
+          "width_yards_raw": "25",
+          "width_yards": 25.0,
+          "key_markings": "Midfield line-to-gain; 5-yd no-run zones",
+          "source": "2 end zones; international 5v5 standard",
+          "is_default": false
+        },
+        {
+          "name": "USA Football",
+          "standard_status": "Published standard",
+          "goal_to_goal_yards": 50.0,
+          "end_zone_depth_yards": 10.0,
+          "total_length_yards": 70.0,
+          "total_length_derived": false,
+          "width_yards_raw": "25",
+          "width_yards": 25.0,
+          "key_markings": "Midfield line-to-gain; 5-yd no-run zones",
+          "source": "2 end zones; standard 5v5 layout",
+          "is_default": false
+        },
+        {
+          "name": "NFL FLAG (Option A)",
+          "standard_status": "Published standard",
+          "goal_to_goal_yards": 50.0,
+          "end_zone_depth_yards": 10.0,
+          "total_length_yards": 70.0,
+          "total_length_derived": false,
+          "width_yards_raw": "25",
+          "width_yards": 25.0,
+          "key_markings": "Midfield line-to-gain; 5-yd no-run zones",
+          "source": "2 end zones; primary NFL FLAG field",
+          "is_default": true
+        },
+        {
+          "name": "NFL FLAG (Option B)",
+          "standard_status": "Published standard",
+          "goal_to_goal_yards": 40.0,
+          "end_zone_depth_yards": 10.0,
+          "total_length_yards": 60.0,
+          "total_length_derived": false,
+          "width_yards_raw": "25",
+          "width_yards": 25.0,
+          "key_markings": "Midfield line-to-gain; 5-yd no-run zones",
+          "source": "2 end zones; compact alternate option",
+          "is_default": false
+        }
+      ]
+    },
+    {
+      "format": "6v6",
+      "players_per_side": 6,
+      "custom_allowed": true,
+      "custom_option": {
+        "length_yards": null,
+        "width_yards": null,
+        "label": "Custom"
+      },
+      "field_status": "pending_review",
+      "presets": [],
+      "pending_note": "No official field size loaded yet. Add presets here when the coaches provide them; use custom_option meanwhile."
+    },
+    {
+      "format": "7v7",
+      "players_per_side": 7,
+      "custom_allowed": true,
+      "custom_option": {
+        "length_yards": null,
+        "width_yards": null,
+        "label": "Custom"
+      },
+      "field_status": "official_presets",
+      "presets": [
+        {
+          "name": "NFHS (Option 1)",
+          "standard_status": "Published standard",
+          "goal_to_goal_yards": 80.0,
+          "end_zone_depth_yards": 10.0,
+          "total_length_yards": 100.0,
+          "total_length_derived": false,
+          "width_yards_raw": "40",
+          "width_yards": 40.0,
+          "key_markings": "Four 20-yd zones",
+          "source": "2 end zones; high school 7v7",
+          "is_default": true
+        },
+        {
+          "name": "NFHS (Option 2)",
+          "standard_status": "Published standard",
+          "goal_to_goal_yards": 80.0,
+          "end_zone_depth_yards": 10.0,
+          "total_length_yards": 100.0,
+          "total_length_derived": false,
+          "width_yards_raw": "53.33",
+          "width_yards": 53.33,
+          "key_markings": "Four 20-yd zones (2026\u201327 option)",
+          "source": "2 end zones; 53 1/3 yd full gridiron width",
+          "is_default": false
+        },
+        {
+          "name": "NFHS (Option 3)",
+          "standard_status": "Published standard",
+          "goal_to_goal_yards": 100.0,
+          "end_zone_depth_yards": 10.0,
+          "total_length_yards": 120.0,
+          "total_length_derived": false,
+          "width_yards_raw": "40",
+          "width_yards": 40.0,
+          "key_markings": "Full 100-yd field, narrowed width",
+          "source": "2 end zones; high school 7v7",
+          "is_default": false
+        },
+        {
+          "name": "NFHS (Option 4)",
+          "standard_status": "Published standard",
+          "goal_to_goal_yards": 100.0,
+          "end_zone_depth_yards": 10.0,
+          "total_length_yards": 120.0,
+          "total_length_derived": false,
+          "width_yards_raw": "53.33",
+          "width_yards": 53.33,
+          "key_markings": "Full 100-yd field, full width",
+          "source": "2 end zones; 53 1/3 yd full gridiron width",
+          "is_default": false
+        },
+        {
+          "name": "NIRSA",
+          "standard_status": "Published standard",
+          "goal_to_goal_yards": 80.0,
+          "end_zone_depth_yards": 10.0,
+          "total_length_yards": 100.0,
+          "total_length_derived": false,
+          "width_yards_raw": "40",
+          "width_yards": 40.0,
+          "key_markings": "Four 20-yd zones",
+          "source": "2 end zones; collegiate flag benchmark",
+          "is_default": false
+        },
+        {
+          "name": "USA Flag 7's",
+          "standard_status": "Published standard",
+          "goal_to_goal_yards": 80.0,
+          "end_zone_depth_yards": 10.0,
+          "total_length_yards": 100.0,
+          "total_length_derived": false,
+          "width_yards_raw": "40",
+          "width_yards": 40.0,
+          "key_markings": "Four 20-yd zones",
+          "source": "2 end zones; tournament 7v7",
+          "is_default": false
+        }
+      ]
+    },
+    {
+      "format": "8v8",
+      "players_per_side": 8,
+      "custom_allowed": true,
+      "custom_option": {
+        "length_yards": null,
+        "width_yards": null,
+        "label": "Custom"
+      },
+      "field_status": "official_presets",
+      "presets": [
+        {
+          "name": "NIRSA Co-Rec",
+          "standard_status": "No global standard (published operator)",
+          "goal_to_goal_yards": 80.0,
+          "end_zone_depth_yards": 10.0,
+          "total_length_yards": 100.0,
+          "total_length_derived": false,
+          "width_yards_raw": "40",
+          "width_yards": 40.0,
+          "key_markings": "Four 20-yd zones",
+          "source": "2 end zones; collegiate co-rec 8v8",
+          "is_default": true
+        },
+        {
+          "name": "iFlag 8v8 Screen Coed",
+          "standard_status": "No global standard (published operator)",
+          "goal_to_goal_yards": 80.0,
+          "end_zone_depth_yards": 10.0,
+          "total_length_yards": 100.0,
+          "total_length_derived": false,
+          "width_yards_raw": "40",
+          "width_yards": 40.0,
+          "key_markings": "Screen-blocking coed layout",
+          "source": "2 end zones; operator rulebook",
+          "is_default": false
+        },
+        {
+          "name": "Sun Bowl 8v8",
+          "standard_status": "No global standard (published operator)",
+          "goal_to_goal_yards": 80.0,
+          "end_zone_depth_yards": 10.0,
+          "total_length_yards": 100.0,
+          "total_length_derived": false,
+          "width_yards_raw": "40",
+          "width_yards": 40.0,
+          "key_markings": "Adult 8v8 tournament layout",
+          "source": "2 end zones; operator rulebook",
+          "is_default": false
+        }
+      ]
+    },
+    {
+      "format": "9v9",
+      "players_per_side": 9,
+      "custom_allowed": true,
+      "custom_option": {
+        "length_yards": null,
+        "width_yards": null,
+        "label": "Custom"
+      },
+      "field_status": "pending_review",
+      "presets": [],
+      "pending_note": "No official field size loaded yet. Add presets here when the coaches provide them; use custom_option meanwhile."
+    },
+    {
+      "format": "10v10",
+      "players_per_side": 10,
+      "custom_allowed": true,
+      "custom_option": {
+        "length_yards": null,
+        "width_yards": null,
+        "label": "Custom"
+      },
+      "field_status": "pending_review",
+      "presets": [],
+      "pending_note": "No official field size loaded yet. Add presets here when the coaches provide them; use custom_option meanwhile."
+    },
+    {
+      "format": "11v11",
+      "players_per_side": 11,
+      "custom_allowed": true,
+      "custom_option": {
+        "length_yards": null,
+        "width_yards": null,
+        "label": "Custom"
+      },
+      "field_status": "pending_review",
+      "presets": [],
+      "pending_note": "No official field size loaded yet. Add presets here when the coaches provide them; use custom_option meanwhile."
+    },
+    {
+      "format": "12v12",
+      "players_per_side": 12,
+      "custom_allowed": true,
+      "custom_option": {
+        "length_yards": null,
+        "width_yards": null,
+        "label": "Custom"
+      },
+      "field_status": "pending_review",
+      "presets": [],
+      "pending_note": "No official field size loaded yet. Add presets here when the coaches provide them; use custom_option meanwhile."
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# Python deps for the data-conversion scripts in scripts/.
+# Create the env (Python 3.11+):  python -m venv .venv
+# Install:                        .venv/Scripts/python.exe -m pip install -r requirements.txt
+openpyxl>=3.1
+matplotlib>=3.7

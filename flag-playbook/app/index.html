@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Flag Playbook — Play Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --turf: #2f8f4e;
+    --turf-stripe: #2b8448;
+    --chalk: #f4f7f2;
+    --chalk-soft: rgba(244, 247, 242, 0.45);
+    --ink: #1c2b22;
+    --panel: #ffffff;
+    --panel-2: #f2f5f0;
+    --border: #d4ddd4;
+    --text: #1b2820;
+    --muted: #5a6b60;
+    --accent: #1f7a3d;
+    --focus: #0b67d6;
+    --shadow: 0 2px 10px rgba(0,0,0,.08);
+    --radius: 12px;
+  }
+  [data-theme="dark"] {
+    --turf: #1f5c35;
+    --turf-stripe: #1b5330;
+    --chalk: #eef3ec;
+    --chalk-soft: rgba(238, 243, 236, 0.4);
+    --ink: #e9f0ea;
+    --panel: #16201a;
+    --panel-2: #1e2b23;
+    --border: #2d3d33;
+    --text: #e7efe8;
+    --muted: #9fb3a5;
+    --accent: #52c877;
+    --focus: #6db8ff;
+    --shadow: 0 2px 12px rgba(0,0,0,.4);
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }   /* author rules can override the UA default; keep hidden hidden */
+  html, body { margin: 0; }
+  body {
+    font-family: "Barlow", system-ui, sans-serif;
+    background: var(--panel-2);
+    color: var(--text);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, .cond { font-family: "Barlow Condensed", "Barlow", sans-serif; }
+
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 14px 20px;
+    background: var(--panel); border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 5;
+  }
+  header .brand { display: flex; align-items: baseline; gap: 10px; }
+  header h1 { margin: 0; font-size: 1.7rem; letter-spacing: .5px; text-transform: uppercase; }
+  header .tag { color: var(--muted); font-size: .9rem; }
+
+  .theme-btn {
+    font: inherit; cursor: pointer; border: 1px solid var(--border);
+    background: var(--panel-2); color: var(--text);
+    padding: 8px 14px; border-radius: 999px; display: inline-flex; gap: 8px; align-items: center;
+  }
+  .theme-btn:hover { border-color: var(--accent); }
+
+  .layout {
+    display: grid; grid-template-columns: minmax(320px, 1fr) 360px;
+    gap: 20px; padding: 20px; max-width: 1200px; margin: 0 auto;
+  }
+  @media (max-width: 840px) { .layout { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px;
+  }
+  .card h2 { margin: 0 0 12px; font-size: 1.25rem; letter-spacing: .4px; text-transform: uppercase; }
+
+  .field-wrap { padding: 10px; }
+  svg.field { width: 100%; height: auto; display: block; border-radius: 10px; }
+
+  .controls { display: grid; gap: 16px; }
+
+  .pickers { display: grid; gap: 12px; }
+  .pick { display: grid; gap: 4px; }
+  .pick-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 420px) { .pick-row { grid-template-columns: 1fr; } }
+
+  .formations { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .formations button {
+    font: inherit; cursor: pointer; text-align: left;
+    border: 1px solid var(--border); background: var(--panel-2); color: var(--text);
+    padding: 10px 12px; border-radius: 10px; font-family: "Barlow Condensed"; font-size: 1.05rem;
+    letter-spacing: .3px; text-transform: uppercase;
+  }
+  .formations button[aria-pressed="true"] {
+    border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, var(--panel));
+    box-shadow: inset 0 0 0 1px var(--accent);
+  }
+  .formations button:hover { border-color: var(--accent); }
+
+  .routes { display: grid; gap: 10px; }
+  .route-row { display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: center; }
+  .chip {
+    width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+    color: #10231a; font-family: "Barlow Condensed"; font-weight: 700; font-size: 1.05rem;
+  }
+  select, input[type="text"], input[type="number"] {
+    font: inherit; width: 100%; padding: 9px 10px; border-radius: 9px;
+    border: 1px solid var(--border); background: var(--panel-2); color: var(--text);
+  }
+  label { font-size: .85rem; color: var(--muted); display: block; margin-bottom: 4px; }
+  .note { font-size: .82rem; color: var(--muted); margin: 2px 0 0; }
+  .note.pending { color: #c47d1a; }
+  [data-theme="dark"] .note.pending { color: #e2a74a; }
+
+  .save-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: end; margin-top: 14px; }
+  .btn {
+    font: inherit; cursor: pointer; border: none; border-radius: 10px;
+    padding: 10px 16px; font-family: "Barlow Condensed"; font-size: 1.05rem;
+    letter-spacing: .4px; text-transform: uppercase;
+    background: var(--accent); color: #06220f;
+  }
+  .btn:hover { filter: brightness(1.06); }
+
+  .playbook-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .playbook-list li {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; background: var(--panel-2);
+  }
+  .playbook-list .meta { display: grid; }
+  .playbook-list .pname { font-family: "Barlow Condensed"; font-size: 1.1rem; }
+  .playbook-list .pform { color: var(--muted); font-size: .82rem; text-transform: uppercase; letter-spacing: .3px; }
+  .playbook-list .acts { display: flex; gap: 6px; }
+  .mini { font: inherit; cursor: pointer; border: 1px solid var(--border); background: var(--panel);
+    color: var(--text); border-radius: 8px; padding: 5px 10px; font-size: .85rem; }
+  .mini.open:hover { border-color: var(--accent); }
+  .mini.del:hover { border-color: #ff5d5d; color: #ff5d5d; }
+  .empty { color: var(--muted); font-size: .92rem; }
+
+  .print-only { display: none; }
+
+  @media print {
+    @page { margin: 14mm; }
+    header, .controls, .theme-btn, .no-print { display: none !important; }
+    body { background: #fff; color: #000; }
+    .layout { display: block; max-width: none; padding: 0; }
+    .card { box-shadow: none; border: none; padding: 0; }
+    .field-wrap { padding: 0; }
+    .print-only { display: block; margin-top: 10px; }
+    .print-only h2 { font-family: "Barlow Condensed"; margin: 0 0 6px; }
+    .print-list { list-style: none; padding: 0; margin: 0; }
+    .print-list li { padding: 2px 0; font-size: 1.05rem; }
+    svg.field { border: 1px solid #000; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>Flag Playbook</h1>
+    <span class="tag">play builder</span>
+  </div>
+  <button class="theme-btn no-print" id="themeBtn" type="button" aria-label="Toggle dark mode">
+    <span id="themeIcon">🌙</span><span id="themeLabel">Dark</span>
+  </button>
+</header>
+
+<main class="layout">
+  <section class="card field-wrap" aria-label="Field diagram">
+    <svg class="field" id="field" viewBox="0 0 473 490" role="img"
+         aria-label="Top-down flag football field with players and routes"></svg>
+
+    <div class="print-only">
+      <h2 id="printName">Untitled play</h2>
+      <p id="printForm" class="pform"></p>
+      <ul class="print-list" id="printList"></ul>
+    </div>
+  </section>
+
+  <section class="controls">
+    <div class="card">
+      <h2>Team &amp; field</h2>
+      <div class="pickers">
+        <div class="pick-row">
+          <div class="pick">
+            <label for="teamSize">Team size</label>
+            <select id="teamSize"></select>
+          </div>
+          <div class="pick">
+            <label for="fieldSize">Field size</label>
+            <select id="fieldSize"></select>
+          </div>
+        </div>
+        <div class="pick" id="customWrap" hidden>
+          <label for="customWidth">Custom field width (yards)</label>
+          <input type="number" id="customWidth" min="10" max="60" step="1" />
+        </div>
+        <p class="note" id="fieldNote"></p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Formation</h2>
+      <div class="formations" id="formations" role="group" aria-label="Choose a formation"></div>
+    </div>
+
+    <div class="card">
+      <h2>Routes</h2>
+      <div class="routes" id="routes"></div>
+      <div class="save-row">
+        <div>
+          <label for="playName">Play name</label>
+          <input type="text" id="playName" placeholder="e.g. Spread — Smash" maxlength="60" />
+        </div>
+        <button class="btn" id="saveBtn" type="button">Save play</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Playbook</h2>
+      <ul class="playbook-list" id="playbook"></ul>
+      <p class="empty" id="playbookEmpty">No plays yet. Build one and select Save play.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---- Embedded data (generated from data/*.json by scripts/build_app.py) -
+  // The build script overwrites everything between the two markers. The
+  // defaults here let the file still work if the build is never run.
+  /* APP_DATA_START */
+  const APP_DATA = { "generated_from": "data/routes.json + data/formats.json", "field_width_yards": 25.0, "downfield_yards": 22, "formats": [ { "format": "4v4", "players_per_side": 4, "field_status": "pending_review", "presets": [] }, { "format": "5v5", "players_per_side": 5, "field_status": "official_presets", "presets": [ { "name": "IFAF", "width_yards": 25.0, "goal_to_goal_yards": 50.0, "total_length_yards": 70.0, "is_default": false }, { "name": "USA Football", "width_yards": 25.0, "goal_to_goal_yards": 50.0, "total_length_yards": 70.0, "is_default": false }, { "name": "NFL FLAG (Option A)", "width_yards": 25.0, "goal_to_goal_yards": 50.0, "total_length_yards": 70.0, "is_default": true }, { "name": "NFL FLAG (Option B)", "width_yards": 25.0, "goal_to_goal_yards": 40.0, "total_length_yards": 60.0, "is_default": false } ] }, { "format": "6v6", "players_per_side": 6, "field_status": "pending_review", "presets": [] }, { "format": "7v7", "players_per_side": 7, "field_status": "official_presets", "presets": [ { "name": "NFHS (Option 1)", "width_yards": 40.0, "goal_to_goal_yards": 80.0, "total_length_yards": 100.0, "is_default": true }, { "name": "NFHS (Option 2)", "width_yards": 53.33, "goal_to_goal_yards": 80.0, "total_length_yards": 100.0, "is_default": false }, { "name": "NFHS (Option 3)", "width_yards": 40.0, "goal_to_goal_yards": 100.0, "total_length_yards": 120.0, "is_default": false }, { "name": "NFHS (Option 4)", "width_yards": 53.33, "goal_to_goal_yards": 100.0, "total_length_yards": 120.0, "is_default": false }, { "name": "NIRSA", "width_yards": 40.0, "goal_to_goal_yards": 80.0, "total_length_yards": 100.0, "is_default": false }, { "name": "USA Flag 7's", "width_yards": 40.0, "goal_to_goal_yards": 80.0, "total_length_yards": 100.0, "is_default": false } ] }, { "format": "8v8", "players_per_side": 8, "field_status": "official_presets", "presets": [ { "name": "NIRSA Co-Rec", "width_yards": 40.0, "goal_to_goal_yards": 80.0, "total_length_yards": 100.0, "is_default": true }, { "name": "iFlag 8v8 Screen Coed", "width_yards": 40.0, "goal_to_goal_yards": 80.0, "total_length_yards": 100.0, "is_default": false }, { "name": "Sun Bowl 8v8", "width_yards": 40.0, "goal_to_goal_yards": 80.0, "total_length_yards": 100.0, "is_default": false } ] }, { "format": "9v9", "players_per_side": 9, "field_status": "pending_review", "presets": [] }, { "format": "10v10", "players_per_side": 10, "field_status": "pending_review", "presets": [] }, { "format": "11v11", "players_per_side": 11, "field_status": "pending_review", "presets": [] }, { "format": "12v12", "players_per_side": 12, "field_status": "pending_review", "presets": [] } ], "routes": { "Go": [ [ 0.0, 0.0 ], [ 0.0, 18 ] ], "Hitch": [ [ 0.0, 0.0 ], [ 0.0, 5.0 ], [ 0.0, 3.5 ] ], "Curl": [ [ 0.0, 0.0 ], [ 0.0, 12 ], [ 0.0, 10.5 ] ], "Slant": [ [ 0.0, 0.0 ], [ 0.0, 1.2 ], [ -2.59, 2.72 ] ], "Out": [ [ 0.0, 0.0 ], [ 0.0, 12.0 ], [ 7.19, 12.29 ] ], "In": [ [ 0.0, 0.0 ], [ 0.0, 12.0 ], [ -7.2, 11.9 ] ], "Post": [ [ 0.0, 0.0 ], [ 0.0, 12.5 ], [ -6.53, 19.4 ] ], "Corner": [ [ 0.0, 0.0 ], [ 0.0, 12.5 ], [ 6.01, 19.86 ] ], "Flat": [ [ 0.0, 0.0 ], [ 3, 0.5 ], [ 4, 2 ] ], "No route": [] } };
+  /* APP_DATA_END */
+
+  // ---- Constants ---------------------------------------------------------
+  const SCALE = 17;              // px per yard (field scales to fit via width:100%)
+  const MARGIN = 24;
+  const BEHIND_YD = 6;           // shown behind the LOS (for the QB)
+  const DOWNFIELD_YD = APP_DATA.downfield_yards || 22;
+  const SVG_H = MARGIN * 2 + (DOWNFIELD_YD + BEHIND_YD) * SCALE;
+  const LOS_Y = MARGIN + DOWNFIELD_YD * SCALE;
+
+  const FORMATS = APP_DATA.formats || [];
+  const ROUTES = APP_DATA.routes || {};
+  const ROUTE_NAMES = Object.keys(ROUTES);
+  const FORMATION_NAMES = ["Spread left", "Spread right"];
+
+  // Receiver labels + colours (Centre is always "C"); up to 10 receivers (12v12).
+  const REC_LABELS = ["X", "Y", "Z", "H", "A", "B", "V", "W", "S", "T"];
+  const REC_COLORS = ["#ff5d5d", "#ffc531", "#35b7ff", "#a78bfa", "#4ade80",
+                      "#fb923c", "#f472b6", "#22d3ee", "#e879f9", "#2dd4bf"];
+  const CENTER_COLOR = "#ffffff";   // the Centre is eligible: it can run a route too
+
+  const STORE_KEY = "flagPlaybook_v1";
+  const THEME_KEY = "flagPlaybook_theme";
+
+  // ---- Format / field helpers -------------------------------------------
+  function getFormat(code) { return FORMATS.find(f => f.format === code) || FORMATS[0]; }
+  function receiverCount(fmt) { return Math.max(1, fmt.players_per_side - 2); }
+  function presetsFor(fmt) { return (fmt && fmt.presets) || []; }
+  function defaultPreset(fmt) {
+    const ps = presetsFor(fmt);
+    return ps.find(p => p.is_default) || ps[0] || null;
+  }
+  // Sensible placeholder width for sizes with no official field yet.
+  function customDefaultWidth(fmt) {
+    return Math.min(53, 20 + Math.max(0, (fmt.players_per_side - 4)) * 4);
+  }
+
+  // ---- State -------------------------------------------------------------
+  const state = {
+    format: "5v5",
+    presetName: null,     // null => Custom
+    fieldWidth: 25,
+    formation: "Spread right",
+    routes: {}            // label -> route name
+  };
+
+  // ---- Placement (Spread left / right, any receiver count) ----
+  // Spread left / Spread right: X and Z stay on the wings; the slot receiver(s)
+  // (Y, then H, A, …) line up between the Centre and the near wing on the chosen
+  // side. In 5v5 this puts Y between C and Z (right) or between C and X (left).
+  function placement(formation, count, halfWidth) {
+    const usable = Math.max(2, halfWidth - 2);
+    const toLeft = formation === "Spread left";
+    const r = [];
+    if (count <= 0) return r;
+    if (count === 1) { r.push({ x: (toLeft ? -1 : 1) * usable * 0.6, y: 0 }); return r; }
+
+    const pos = new Array(count);
+    pos[0] = { x: -usable, y: 0 };          // X on the left wing
+    pos[count - 1] = { x: usable, y: 0 };   // Z on the right wing
+    const innerN = count - 2;               // Y, H, A, … slot to the strength side
+    if (innerN > 0) {
+      const lo = 2.2, hi = Math.max(lo + 0.1, usable * 0.78);
+      for (let k = 0; k < innerN; k++) {
+        const t = innerN === 1 ? 0.5 : k / (innerN - 1);
+        const mag = lo + (hi - lo) * t;
+        pos[1 + k] = { x: (toLeft ? -mag : mag), y: 0 };
+      }
+    }
+    for (let i = 0; i < count; i++) r.push(pos[i]);
+    return r;
+  }
+
+  function defaultRoutesFor(positions) {
+    if (!positions.length) return [];
+    let mini = 0, maxi = 0;
+    positions.forEach((p, i) => {
+      if (p.x < positions[mini].x) mini = i;
+      if (p.x > positions[maxi].x) maxi = i;
+    });
+    return positions.map((p, i) => (i === mini || i === maxi) ? "Go" : "Slant");
+  }
+
+  function currentLabels() {
+    return REC_LABELS.slice(0, receiverCount(getFormat(state.format)));
+  }
+
+  // Set state.routes to the formation's defaults (called on size/formation change).
+  function resetRoutesToDefaults() {
+    const count = receiverCount(getFormat(state.format));
+    const pos = placement(state.formation, count, state.fieldWidth / 2);
+    const defs = defaultRoutesFor(pos);
+    const labels = currentLabels();
+    const nr = { C: "No route" };          // Centre is eligible but defaults to no route
+    labels.forEach((l, i) => { nr[l] = defs[i] || "Go"; });
+    state.routes = nr;
+  }
+
+  // ---- Field rendering ---------------------------------------------------
+  const svgNS = "http://www.w3.org/2000/svg";
+  const field = document.getElementById("field");
+  function el(tag, attrs) {
+    const n = document.createElementNS(svgNS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    return n;
+  }
+
+  function render() {
+    const fmt = getFormat(state.format);
+    const count = receiverCount(fmt);
+    const W = state.fieldWidth;
+    const SVG_W = MARGIN * 2 + W * SCALE;
+    const CX = MARGIN + (W / 2) * SCALE;
+    const HALF_W = W / 2;
+
+    const toSvg = (fx, fy) => [CX + fx * SCALE, LOS_Y - fy * SCALE];
+    const clampX = (fx) => Math.max(-HALF_W - 1, Math.min(HALF_W + 1, fx));
+
+    while (field.firstChild) field.removeChild(field.firstChild);
+    field.setAttribute("viewBox", "0 0 " + SVG_W + " " + SVG_H);
+
+    // arrowhead markers, one per receiver colour in use
+    const defs = el("defs", {});
+    for (let i = 0; i < count; i++) {
+      const m = el("marker", {
+        id: "arrow-" + i, markerWidth: 7, markerHeight: 7,
+        refX: 5.2, refY: 3, orient: "auto", markerUnits: "strokeWidth"
+      });
+      m.appendChild(el("path", { d: "M0,0 L6,3 L0,6 Z", fill: REC_COLORS[i] }));
+      defs.appendChild(m);
+    }
+    const mc = el("marker", {
+      id: "arrow-c", markerWidth: 7, markerHeight: 7,
+      refX: 5.2, refY: 3, orient: "auto", markerUnits: "strokeWidth"
+    });
+    mc.appendChild(el("path", { d: "M0,0 L6,3 L0,6 Z", fill: CENTER_COLOR }));
+    defs.appendChild(mc);
+    field.appendChild(defs);
+
+    // turf + mowing stripes
+    field.appendChild(el("rect", { x: 0, y: 0, width: SVG_W, height: SVG_H, fill: "var(--turf)", rx: 10 }));
+    for (let i = 0; i < (DOWNFIELD_YD + BEHIND_YD); i += 2) {
+      field.appendChild(el("rect", { x: 0, y: MARGIN + i * SCALE, width: SVG_W, height: SCALE, fill: "var(--turf-stripe)" }));
+    }
+    // yard lines
+    for (let yd = -5; yd <= DOWNFIELD_YD; yd += 5) {
+      const y = toSvg(0, yd)[1];
+      field.appendChild(el("line", { x1: MARGIN, y1: y, x2: SVG_W - MARGIN, y2: y, stroke: "var(--chalk-soft)", "stroke-width": 1.5 }));
+    }
+    field.appendChild(el("rect", {
+      x: MARGIN, y: MARGIN, width: W * SCALE, height: (DOWNFIELD_YD + BEHIND_YD) * SCALE,
+      fill: "none", stroke: "var(--chalk-soft)", "stroke-width": 2
+    }));
+    field.appendChild(el("line", { x1: MARGIN, y1: LOS_Y, x2: SVG_W - MARGIN, y2: LOS_Y, stroke: "var(--chalk)", "stroke-width": 3 }));
+
+    // receivers + routes
+    const positions = placement(state.formation, count, HALF_W);
+    const labels = currentLabels();
+    labels.forEach((label, i) => {
+      const start = positions[i] || { x: 0, y: 0 };
+      const routeName = state.routes[label] || "Go";
+      const pts = ROUTES[routeName];
+      const sign = start.x >= 0 ? 1 : -1;
+      if (pts && pts.length >= 2) {
+        const coords = pts.map(p => toSvg(clampX(start.x + sign * p[0]), start.y + p[1]));
+        const d = coords.map((c, k) => (k ? "L" : "M") + c[0].toFixed(1) + "," + c[1].toFixed(1)).join(" ");
+        field.appendChild(el("path", {
+          d: d, fill: "none", stroke: REC_COLORS[i], "stroke-width": 3.4,
+          "stroke-linejoin": "round", "stroke-linecap": "round", "marker-end": "url(#arrow-" + i + ")"
+        }));
+      }
+    });
+
+    // Centre route (C is eligible)
+    const cRoute = ROUTES[state.routes["C"] || "No route"];
+    if (cRoute && cRoute.length >= 2) {
+      const coords = cRoute.map(p => toSvg(clampX(p[0]), p[1]));
+      const d = coords.map((c, k) => (k ? "L" : "M") + c[0].toFixed(1) + "," + c[1].toFixed(1)).join(" ");
+      field.appendChild(el("path", {
+        d: d, fill: "none", stroke: CENTER_COLOR, "stroke-width": 3.4,
+        "stroke-linejoin": "round", "stroke-linecap": "round", "marker-end": "url(#arrow-c)"
+      }));
+    }
+
+    // Centre + QB
+    drawPlayer(toSvg(0, 0), "C", "#11271b", "#f4f7f2");
+    drawPlayer(toSvg(0, -5), "QB", "#11271b", "#f4f7f2");
+    // Receiver markers
+    labels.forEach((label, i) => {
+      const start = positions[i] || { x: 0, y: 0 };
+      drawPlayer(toSvg(start.x, start.y), label, REC_COLORS[i], "#10231a");
+    });
+
+    updatePrintSummary();
+  }
+
+  function drawPlayer(xy, label, fill, textColor) {
+    const [x, y] = xy;
+    const g = el("g", {});
+    g.appendChild(el("circle", { cx: x, cy: y, r: 13, fill: fill, stroke: "var(--chalk)", "stroke-width": 2 }));
+    const t = el("text", {
+      x: x, y: y + 1, "text-anchor": "middle", "dominant-baseline": "middle",
+      "font-family": "Barlow Condensed", "font-size": 15, "font-weight": 700, fill: textColor
+    });
+    t.textContent = label;
+    g.appendChild(t);
+    field.appendChild(g);
+  }
+
+  // ---- Pickers -----------------------------------------------------------
+  const teamSizeEl = document.getElementById("teamSize");
+  const fieldSizeEl = document.getElementById("fieldSize");
+  const customWrap = document.getElementById("customWrap");
+  const customWidthEl = document.getElementById("customWidth");
+  const fieldNoteEl = document.getElementById("fieldNote");
+  const formationsEl = document.getElementById("formations");
+  const routesEl = document.getElementById("routes");
+  const playNameEl = document.getElementById("playName");
+
+  function buildTeamSizeSelect() {
+    teamSizeEl.innerHTML = "";
+    FORMATS.forEach(f => {
+      const o = document.createElement("option");
+      o.value = f.format; o.textContent = f.format;
+      if (f.format === state.format) o.selected = true;
+      teamSizeEl.appendChild(o);
+    });
+  }
+
+  const CUSTOM = "__custom__";
+  function buildFieldSizeSelect() {
+    const fmt = getFormat(state.format);
+    const ps = presetsFor(fmt);
+    fieldSizeEl.innerHTML = "";
+    ps.forEach(p => {
+      const o = document.createElement("option");
+      o.value = p.name;
+      o.textContent = p.name + " — " + fmtDims(p);
+      if (p.name === state.presetName) o.selected = true;
+      fieldSizeEl.appendChild(o);
+    });
+    const oc = document.createElement("option");
+    oc.value = CUSTOM; oc.textContent = "Custom…";
+    if (state.presetName === null) oc.selected = true;
+    fieldSizeEl.appendChild(oc);
+
+    const isCustom = state.presetName === null;
+    customWrap.hidden = !isCustom;
+    if (isCustom) customWidthEl.value = Math.round(state.fieldWidth);
+    updateFieldNote();
+  }
+
+  function fmtDims(p) {
+    const w = trimNum(p.width_yards) + " yd wide";
+    const g = p.goal_to_goal_yards ? " · " + trimNum(p.goal_to_goal_yards) + " yd g2g" : "";
+    return w + g;
+  }
+  function trimNum(n) { return (Math.round(n * 100) / 100).toString(); }
+
+  function updateFieldNote() {
+    const fmt = getFormat(state.format);
+    const recs = receiverCount(fmt) + " receivers";
+    if (state.presetName === null) {
+      if (presetsFor(fmt).length === 0) {
+        fieldNoteEl.className = "note pending";
+        fieldNoteEl.textContent = "No official field size for " + fmt.format +
+          " yet — set a custom width. " + recs + ".";
+      } else {
+        fieldNoteEl.className = "note";
+        fieldNoteEl.textContent = "Custom width · " + recs + ".";
+      }
+    } else {
+      fieldNoteEl.className = "note";
+      fieldNoteEl.textContent = trimNum(state.fieldWidth) + " yd wide · " + recs + ".";
+    }
+  }
+
+  function applyFormat(code) {
+    state.format = code;
+    const fmt = getFormat(code);
+    const dp = defaultPreset(fmt);
+    if (dp) { state.presetName = dp.name; state.fieldWidth = dp.width_yards; }
+    else { state.presetName = null; state.fieldWidth = customDefaultWidth(fmt); }
+    resetRoutesToDefaults();      // receiver count may have changed
+    buildFieldSizeSelect();
+    buildRouteSelectors();
+    render();
+  }
+
+  teamSizeEl.addEventListener("change", () => applyFormat(teamSizeEl.value));
+
+  fieldSizeEl.addEventListener("change", () => {
+    const v = fieldSizeEl.value;
+    const fmt = getFormat(state.format);
+    if (v === CUSTOM) {
+      state.presetName = null;
+      state.fieldWidth = customDefaultWidth(fmt);
+    } else {
+      const p = presetsFor(fmt).find(x => x.name === v);
+      if (p) { state.presetName = p.name; state.fieldWidth = p.width_yards; }
+    }
+    customWrap.hidden = state.presetName !== null;
+    if (state.presetName === null) customWidthEl.value = Math.round(state.fieldWidth);
+    updateFieldNote();
+    render();                     // routes kept; only the field changes
+  });
+
+  customWidthEl.addEventListener("input", () => {
+    const v = parseFloat(customWidthEl.value);
+    if (!isNaN(v) && v >= 10 && v <= 60) {
+      state.fieldWidth = v;
+      updateFieldNote();
+      render();
+    }
+  });
+
+  function buildFormationButtons() {
+    formationsEl.innerHTML = "";
+    FORMATION_NAMES.forEach(name => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = name;
+      b.setAttribute("aria-pressed", String(name === state.formation));
+      b.addEventListener("click", () => {
+        state.formation = name;
+        resetRoutesToDefaults();
+        buildFormationButtons();
+        buildRouteSelectors();
+        render();
+      });
+      formationsEl.appendChild(b);
+    });
+  }
+
+  function addRouteRow(label, color, title) {
+    const row = document.createElement("div");
+    row.className = "route-row";
+
+    const chip = document.createElement("div");
+    chip.className = "chip";
+    chip.style.background = color;
+    chip.textContent = label;
+    chip.setAttribute("aria-hidden", "true");
+
+    const wrap = document.createElement("div");
+    const lab = document.createElement("label");
+    lab.setAttribute("for", "sel-" + label);
+    lab.textContent = title;
+    const sel = document.createElement("select");
+    sel.id = "sel-" + label;
+    ROUTE_NAMES.forEach(rn => {
+      const o = document.createElement("option");
+      o.value = rn; o.textContent = rn;
+      if (rn === state.routes[label]) o.selected = true;
+      sel.appendChild(o);
+    });
+    sel.addEventListener("change", () => { state.routes[label] = sel.value; render(); });
+    wrap.appendChild(lab); wrap.appendChild(sel);
+    row.appendChild(chip); row.appendChild(wrap);
+    routesEl.appendChild(row);
+  }
+
+  function buildRouteSelectors() {
+    routesEl.innerHTML = "";
+    addRouteRow("C", CENTER_COLOR, "Centre route");
+    currentLabels().forEach((label, i) => addRouteRow(label, REC_COLORS[i], "Receiver " + label + " route"));
+  }
+
+  // ---- Playbook (localStorage) ------------------------------------------
+  function loadPlays() {
+    try { const raw = localStorage.getItem(STORE_KEY); return raw ? JSON.parse(raw) : []; }
+    catch (e) { return []; }
+  }
+  function savePlays(plays) {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(plays)); return true; }
+    catch (e) { return false; }
+  }
+
+  const playbookEl = document.getElementById("playbook");
+  const playbookEmptyEl = document.getElementById("playbookEmpty");
+
+  function renderPlaybook() {
+    const plays = loadPlays();
+    playbookEl.innerHTML = "";
+    playbookEmptyEl.style.display = plays.length ? "none" : "block";
+    plays.forEach(p => {
+      const li = document.createElement("li");
+      const meta = document.createElement("div");
+      meta.className = "meta";
+      const nm = document.createElement("span");
+      nm.className = "pname"; nm.textContent = p.name;
+      const fm = document.createElement("span");
+      fm.className = "pform";
+      fm.textContent = (p.format || "5v5") + " · " + (p.formation || "Spread");
+      meta.appendChild(nm); meta.appendChild(fm);
+
+      const acts = document.createElement("div");
+      acts.className = "acts";
+      const open = document.createElement("button");
+      open.className = "mini open"; open.type = "button"; open.textContent = "Open";
+      open.addEventListener("click", () => openPlay(p));
+      const del = document.createElement("button");
+      del.className = "mini del"; del.type = "button"; del.textContent = "Delete";
+      del.addEventListener("click", () => deletePlay(p.id));
+      acts.appendChild(open); acts.appendChild(del);
+
+      li.appendChild(meta); li.appendChild(acts);
+      playbookEl.appendChild(li);
+    });
+  }
+
+  function openPlay(p) {
+    state.format = p.format || "5v5";
+    state.formation = FORMATION_NAMES.indexOf(p.formation) >= 0 ? p.formation : "Spread right";
+    const fmt = getFormat(state.format);
+    if (p.presetName && presetsFor(fmt).some(x => x.name === p.presetName)) {
+      state.presetName = p.presetName;
+    } else if (p.presetName === null) {
+      state.presetName = null;
+    } else {
+      const dp = defaultPreset(fmt);
+      state.presetName = dp ? dp.name : null;
+    }
+    state.fieldWidth = p.fieldWidth || (defaultPreset(fmt) ? defaultPreset(fmt).width_yards : customDefaultWidth(fmt));
+    // routes: keep only labels valid for this size, default the rest
+    resetRoutesToDefaults();
+    if (p.routes) ["C"].concat(currentLabels()).forEach(l => { if (p.routes[l]) state.routes[l] = p.routes[l]; });
+    playNameEl.value = p.name;
+    buildTeamSizeSelect();
+    buildFieldSizeSelect();
+    buildFormationButtons();
+    buildRouteSelectors();
+    render();
+  }
+
+  function deletePlay(id) {
+    savePlays(loadPlays().filter(p => p.id !== id));
+    renderPlaybook();
+  }
+
+  document.getElementById("saveBtn").addEventListener("click", () => {
+    const name = (playNameEl.value || "").trim() || "Untitled play";
+    const plays = loadPlays();
+    plays.push({
+      id: "p_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      name: name,
+      format: state.format,
+      presetName: state.presetName,
+      fieldWidth: state.fieldWidth,
+      formation: state.formation,
+      routes: Object.assign({}, state.routes)
+    });
+    if (!savePlays(plays)) { alert("Couldn't save — your browser storage may be full or disabled."); return; }
+    renderPlaybook();
+  });
+
+  // ---- Print summary -----------------------------------------------------
+  function updatePrintSummary() {
+    document.getElementById("printName").textContent = (playNameEl.value || "").trim() || "Untitled play";
+    const fieldTxt = state.presetName ? state.presetName : ("Custom " + trimNum(state.fieldWidth) + " yd");
+    document.getElementById("printForm").textContent =
+      state.format + " · " + fieldTxt + " · " + state.formation;
+    const list = document.getElementById("printList");
+    list.innerHTML = "";
+    ["C"].concat(currentLabels()).forEach(label => {
+      const li = document.createElement("li");
+      const nm = label === "C" ? "C (centre)" : label;
+      li.textContent = nm + " — " + (state.routes[label] || "No route");
+      list.appendChild(li);
+    });
+  }
+  playNameEl.addEventListener("input", updatePrintSummary);
+
+  // ---- Theme -------------------------------------------------------------
+  const root = document.documentElement;
+  function applyTheme(t) {
+    root.setAttribute("data-theme", t);
+    document.getElementById("themeIcon").textContent = t === "dark" ? "☀️" : "🌙";
+    document.getElementById("themeLabel").textContent = t === "dark" ? "Light" : "Dark";
+  }
+  function initTheme() {
+    let t;
+    try { t = localStorage.getItem(THEME_KEY); } catch (e) {}
+    if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    applyTheme(t);
+  }
+  document.getElementById("themeBtn").addEventListener("click", () => {
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    applyTheme(next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+  });
+
+  // ---- Boot --------------------------------------------------------------
+  initTheme();
+  applyFormat("5v5");           // sets preset, width, routes, builds field + route rows
+  buildTeamSizeSelect();
+  buildFormationButtons();
+  renderPlaybook();
+})();
+</script>
+</body>
+</html>

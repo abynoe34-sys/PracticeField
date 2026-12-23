@@ -1,0 +1,2434 @@
+{
+  "schema": "routes/v2",
+  "position_agnostic": true,
+  "routes": [
+    {
+      "id": "slant",
+      "name": "Slant",
+      "aliases": [],
+      "usable_by": "any",
+      "source_sheet": "WR",
+      "cut_depth": {
+        "raw": "3 step",
+        "min_yards": null,
+        "max_yards": null,
+        "default_yards": null,
+        "basis": "steps"
+      },
+      "cut_angle": {
+        "raw": "usually 45 degree, but depends on CB and LB drop",
+        "degrees": 45.0,
+        "direction": null
+      },
+      "route_instructions": "Straight sprint, cut on first third step",
+      "technique_notes": {
+        "outside": "Any outside position or deeper than 5 yards, straight up and hard cut at 45 or 30 degree depending on LB or DB drop. Releas can be attack or straight.",
+        "head_up": "Either dip underneath and go right into the route or make him think go and hit his shoulder and go underneath him into the route.",
+        "inside": "If defender is on the inside  deeper than 3 yards, attack inside shoulder, like he is head up. If defender is jamming, run it like head up, making him think go route. If you cannot get inside of him, talk to QB and convert route based on his alignment."
+      },
+      "break_direction": "in",
+      "default_depth_yards": 3,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "drawing",
+      "measured_break_angle_deg": 59.5,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 1.2
+        },
+        {
+          "x": -2.59,
+          "y": 2.72
+        }
+      ]
+    },
+    {
+      "id": "quick-slant",
+      "name": "Quick slant",
+      "aliases": [],
+      "usable_by": "any",
+      "source_sheet": "WR",
+      "cut_depth": {
+        "raw": "1 step",
+        "min_yards": null,
+        "max_yards": null,
+        "default_yards": null,
+        "basis": "steps"
+      },
+      "cut_angle": {
+        "raw": "usually 45 degree, but depends on CB and LB drop",
+        "degrees": 45.0,
+        "direction": null
+      },
+      "route_instructions": "Same as Slant, but cut on the first step",
+      "technique_notes": {
+        "outside": "Any outside position or deeper than 5 yards, straight up and hard cut at 45 or 30 degree depending on LB or DB drop. Releas can be attack or straight.",
+        "head_up": "Either dip underneath and go right into the route or make him think go and hit his shoulder and go underneath him into the route.",
+        "inside": "If defender is on the inside  jamming and you are faster and stronger, attack inside shoulder, like he is head up. If defender is jamming, run it like head up, making him think go route. If you cannot get inside of him, talk to QB and convert route based on his alignment."
+      },
+      "break_direction": "in",
+      "default_depth_yards": 2,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "drawing",
+      "measured_break_angle_deg": 59.5,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 0.8
+        },
+        {
+          "x": -1.72,
+          "y": 1.81
+        }
+      ]
+    },
+    {
+      "id": "hitch",
+      "name": "Hitch",
+      "aliases": [],
+      "usable_by": "any",
+      "source_sheet": "WR",
+      "cut_depth": {
+        "raw": "3 step or 5-8 yards depending on system",
+        "min_yards": 3.0,
+        "max_yards": 8.0,
+        "default_yards": 5.0,
+        "basis": "yards"
+      },
+      "cut_angle": {
+        "raw": "Back to QB",
+        "degrees": null,
+        "direction": "comeback"
+      },
+      "route_instructions": "Get to depth, turn to QB",
+      "technique_notes": {
+        "outside": "Release has to sell go or post, hard cut back to the QB",
+        "head_up": "Need to get to inside shoulder, push upfield and break back to the QB. Use outside hand to push defender by.",
+        "inside": "First option is the sell go and push him by during the cut. 2nd option is selling fade and doing the same. 3rd if WR is quicker or stronger then defender, can get inside and run the route like a head up."
+      },
+      "break_direction": "straight",
+      "default_depth_yards": 5.0,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "drawing",
+      "measured_break_angle_deg": 134.0,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 5.0
+        },
+        {
+          "x": 0.0,
+          "y": 3.5
+        }
+      ]
+    },
+    {
+      "id": "bubble",
+      "name": "Bubble",
+      "aliases": [],
+      "usable_by": "any",
+      "source_sheet": "WR",
+      "cut_depth": {
+        "raw": "Immediate out looking for the ball",
+        "min_yards": null,
+        "max_yards": null,
+        "default_yards": null,
+        "basis": "text"
+      },
+      "cut_angle": {
+        "raw": null,
+        "degrees": null,
+        "direction": null
+      },
+      "route_instructions": "Drop 1 step and sidestep looking at QB to receive the ball",
+      "technique_notes": {
+        "outside": "No instructions, should not be touched before catch.",
+        "head_up": null,
+        "inside": null
+      },
+      "break_direction": "out",
+      "default_depth_yards": 0,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "inferred",
+      "measured_break_angle_deg": null,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 3,
+          "y": 0.5
+        }
+      ]
+    },
+    {
+      "id": "slip-tunnel-screen",
+      "name": "Slip/Tunnel screen",
+      "aliases": [
+        "Tunnel screen"
+      ],
+      "usable_by": "any",
+      "source_sheet": "WR",
+      "cut_depth": {
+        "raw": "Outside WR cuts in reads blocks and goes",
+        "min_yards": null,
+        "max_yards": null,
+        "default_yards": null,
+        "basis": "text"
+      },
+      "cut_angle": {
+        "raw": null,
+        "degrees": null,
+        "direction": null
+      },
+      "route_instructions": "1 Step forward, drop back and run at QB till ball is thrown. After the catch, straight up between blockers",
+      "technique_notes": {
+        "outside": "No instructions, should not be touched before catch. After that, read blocks.",
+        "head_up": null,
+        "inside": null
+      },
+      "break_direction": "out",
+      "default_depth_yards": 0,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "inferred",
+      "measured_break_angle_deg": 2.2,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 3,
+          "y": 0.5
+        }
+      ]
+    },
+    {
+      "id": "out",
+      "name": "Out",
+      "aliases": [],
+      "usable_by": "any",
+      "source_sheet": "WR",
+      "cut_depth": {
+        "raw": "Can be 5, 10, 12, 15 or deeper depending on play",
+        "min_yards": 5.0,
+        "max_yards": 15.0,
+        "default_yards": 12.0,
+        "basis": "yards"
+      },
+      "cut_angle": {
+        "raw": "90 degree out",
+        "degrees": 90.0,
+        "direction": "out"
+      },
+      "route_instructions": "Hard cut out at the designed depth. Use inside foot to cut.",
+      "technique_notes": {
+        "outside": "If off in outside position, get to outside shoulder, push upfield and hard cut outside. If he is jamming either go inside to sell go or post and get underneath him.",
+        "head_up": "Attack outside shoulder before pushing up.",
+        "inside": "Stright up, selling go, cut hard to outside."
+      },
+      "break_direction": "out",
+      "default_depth_yards": 12.0,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "drawing",
+      "measured_break_angle_deg": 87.7,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 12.0
+        },
+        {
+          "x": 7.19,
+          "y": 12.29
+        }
+      ]
+    },
+    {
+      "id": "quick-out",
+      "name": "Quick out",
+      "aliases": [],
+      "usable_by": "any",
+      "source_sheet": "WR",
+      "cut_depth": {
+        "raw": "1-4 yards dependent on playcall",
+        "min_yards": 1.0,
+        "max_yards": 4.0,
+        "default_yards": 2.5,
+        "basis": "yards"
+      },
+      "cut_angle": {
+        "raw": "90 degree out",
+        "degrees": 90.0,
+        "direction": "out"
+      },
+      "route_instructions": "Single step forward and speed cut out.",
+      "technique_notes": {
+        "outside": "If he is off, push to outside shoulder and run out. If jamming, convert the route.",
+        "head_up": "Run the route as fast as possible to gain sparation.",
+        "inside": "Run the route as fast as possible to gain sparation. QB has to be aware of the undercut!"
+      },
+      "break_direction": "out",
+      "default_depth_yards": 2.5,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "drawing",
+      "measured_break_angle_deg": 91.8,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 2.5
+        },
+        {
+          "x": 3.0,
+          "y": 2.4
+        }
+      ]
+    },
+    {
+      "id": "go",
+      "name": "GO",
+      "aliases": [],
+      "usable_by": "any",
+      "source_sheet": "WR",
+      "cut_depth": {
+        "raw": null,
+        "min_yards": null,
+        "max_yards": null,
+        "default_yards": null,
+        "basis": null
+      },
+      "cut_angle": {
+        "raw": null,
+        "degrees": null,
+        "direction": null
+      },
+      "route_instructions": "Straight sprint, look for the ball after the 3rd outside step",
+      "technique_notes": {
+        "outside": "Straight up, stack him to give the QB a throwing lane and awoid Safety",
+        "head_up": "Beat him insside or outside depending on his drop, get back on top of him to shield him from ball and stay away from safety.",
+        "inside": "Get on his outside shoulder and stack him."
+      },
+      "break_direction": "straight",
+      "default_depth_yards": 18,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "drawing",
+      "measured_break_angle_deg": 0.3,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 18
+        }
+      ]
+    },
+    {
+      "id": "fade",
+      "name": "Fade",
+      "aliases": [],
+      "usable_by": "any",
+      "source_sheet": "WR",
+      "cut_depth": {
+        "raw": "Outside fade, step on toes of DB, cout to corner to avoid FS",
+        "min_yards": null,
+        "max_yards": null,
+        "default_yards": null,
+        "basis": "text"
+      },
+      "cut_angle": {
+        "raw": null,
+        "degrees": null,
+        "direction": null
+      },
+      "route_instructions": null,
+      "technique_notes": {
+        "outside": "If close, get on his back as soon as possible and bend it outside. If off, attack release chest and bend it outside when he matches speed.",
+        "head_up": "Spacing from sideline is critical. Make sure you have enough space for the fade to work. If jammed, get on outside shoulder immediately and bend it out. If he is off, attack release and bend the last second.",
+        "inside": "Stright up and bend outside hard to gain separation."
+      },
+      "break_direction": "out",
+      "default_depth_yards": 18,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "inferred",
+      "measured_break_angle_deg": null,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 2.7,
+          "y": 18
+        }
+      ]
+    },
+    {
+      "id": "in",
+      "name": "in",
+      "aliases": [],
+      "usable_by": "any",
+      "source_sheet": "WR",
+      "cut_depth": {
+        "raw": "Can be 5, 10, 12, 15 or deeper depending on play",
+        "min_yards": 5.0,
+        "max_yards": 15.0,
+        "default_yards": 12.0,
+        "basis": "yards"
+      },
+      "cut_angle": {
+        "raw": "90 degree in",
+        "degrees": 90.0,
+        "direction": "in"
+      },
+      "route_instructions": "Hard cut out at the designed depth. Use outside foot to cut.",
+      "technique_notes": {
+        "outside": "Keep defender on side, push upfield and hard incut.",
+        "head_up": "If off, attack release inside shoulder, get the depth and cut. If jamming, get on inside shoulder and push up.",
+        "inside": "If jamming, get up stRAIGHT; AND HIT HIM BY AND GO UNDER: If off, attack release, get to inside shoulder and cut at tdepth."
+      },
+      "break_direction": "in",
+      "default_depth_yards": 12.0,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "drawing",
+      "measured_break_angle_deg": 90.8,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 12.0
+        },
+        {
+          "x": -7.2,
+          "y": 11.9
+        }
+      ]
+    },
+    {
+      "id": "curl-hook",
+      "name": "Curl/Hook",
+      "aliases": [
+        "Hook"
+      ],
+      "usable_by": "any",
+      "source_sheet": "WR",
+      "cut_depth": {
+        "raw": "Either stright deep hitch or curl in to find open space",
+        "min_yards": null,
+        "max_yards": null,
+        "default_yards": null,
+        "basis": "text"
+      },
+      "cut_angle": {
+        "raw": "Back to QB",
+        "degrees": null,
+        "direction": "comeback"
+      },
+      "route_instructions": "Cut back to QB, show chest",
+      "technique_notes": {
+        "outside": "If the DB is outside, no problem, however if the LB drops into the area you need to get around or underneath him to get to the spot.",
+        "head_up": "Head up off, just press him deep and mak your cut. If jamming, get inside shoulder and cut hard.",
+        "inside": "If he is off, run deep with attack release to inside chest and cut underneath him. If jamming, run deep and hit him by to cut underneath."
+      },
+      "break_direction": "straight",
+      "default_depth_yards": 12,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "drawing",
+      "measured_break_angle_deg": 116.6,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 12
+        },
+        {
+          "x": 0.0,
+          "y": 10.5
+        }
+      ]
+    },
+    {
+      "id": "dig",
+      "name": "Dig",
+      "aliases": [],
+      "usable_by": "any",
+      "source_sheet": "WR",
+      "cut_depth": {
+        "raw": "between 10-18 yards",
+        "min_yards": 10.0,
+        "max_yards": 18.0,
+        "default_yards": 14.0,
+        "basis": "yards"
+      },
+      "cut_angle": {
+        "raw": "90 degree in",
+        "degrees": 90.0,
+        "direction": "in"
+      },
+      "route_instructions": "Hard cut out at the designed depth. Use outside foot to cut.",
+      "technique_notes": {
+        "outside": "Same as curl, but by LB keep going inside.",
+        "head_up": "Same as curl.",
+        "inside": "Same as curl."
+      },
+      "break_direction": "in",
+      "default_depth_yards": 14.0,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "drawing",
+      "measured_break_angle_deg": 89.0,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 14.0
+        },
+        {
+          "x": -8.0,
+          "y": 14.14
+        }
+      ]
+    },
+    {
+      "id": "post",
+      "name": "Post",
+      "aliases": [],
+      "usable_by": "any",
+      "source_sheet": "WR",
+      "cut_depth": {
+        "raw": "Cut on toes of DB 10-15 yards.",
+        "min_yards": 10.0,
+        "max_yards": 15.0,
+        "default_yards": 12.5,
+        "basis": "yards"
+      },
+      "cut_angle": {
+        "raw": "30-45 degree",
+        "degrees": 37.5,
+        "direction": null
+      },
+      "route_instructions": "Hard cut out at the designed depth. Use outside foot to cut.",
+      "technique_notes": {
+        "outside": "Same as curl.",
+        "head_up": "Same as curl.",
+        "inside": "If jaming, get upfield, stack and than cut in. If off, like curl."
+      },
+      "break_direction": "in",
+      "default_depth_yards": 12.5,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "drawing",
+      "measured_break_angle_deg": 43.4,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 12.5
+        },
+        {
+          "x": -6.53,
+          "y": 19.4
+        }
+      ]
+    },
+    {
+      "id": "comeback",
+      "name": "Comeback",
+      "aliases": [],
+      "usable_by": "any",
+      "source_sheet": "WR",
+      "cut_depth": {
+        "raw": "Top of rout could be 14-18 yrds, bottom 12-16",
+        "min_yards": 12.0,
+        "max_yards": 18.0,
+        "default_yards": 12.0,
+        "basis": "yards"
+      },
+      "cut_angle": {
+        "raw": "30-45 degree outside",
+        "degrees": 37.5,
+        "direction": "out"
+      },
+      "route_instructions": "Sell go, cut back frm inside foot",
+      "technique_notes": {
+        "outside": "If on, run him off like a GO and cut underneath. If off, attack outside shoulder, run go and cut back.",
+        "head_up": "If DB is off, attck him and cut back, if on, get on his outside shoulder, sell go and cut.",
+        "inside": "If he is inside anywhere, we do not care, just run off hard and cut."
+      },
+      "break_direction": "out",
+      "default_depth_yards": 12.0,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "drawing",
+      "measured_break_angle_deg": 132.8,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 12.0
+        },
+        {
+          "x": 2.5,
+          "y": 9.5
+        }
+      ]
+    },
+    {
+      "id": "corner",
+      "name": "Corner",
+      "aliases": [],
+      "usable_by": "any",
+      "source_sheet": "WR",
+      "cut_depth": {
+        "raw": "Cut on toes of DB 10-15 yards.",
+        "min_yards": 10.0,
+        "max_yards": 15.0,
+        "default_yards": 12.5,
+        "basis": "yards"
+      },
+      "cut_angle": {
+        "raw": "30-45 degree outside",
+        "degrees": 37.5,
+        "direction": "out"
+      },
+      "route_instructions": "Sell go or post, cut to corner.",
+      "technique_notes": {
+        "outside": "If he is on, stack than cut to outside, if off, attack shoulder and cut steep to 30 degrees.",
+        "head_up": "Jamming or not, get on outside shoulder and push upfield. Cut hard after getting to depth.",
+        "inside": "We just run the route."
+      },
+      "break_direction": "out",
+      "default_depth_yards": 12.5,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "drawing",
+      "measured_break_angle_deg": 39.2,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 12.5
+        },
+        {
+          "x": 6.01,
+          "y": 19.86
+        }
+      ]
+    },
+    {
+      "id": "pivot",
+      "name": "Pivot",
+      "aliases": [],
+      "usable_by": "any",
+      "source_sheet": "WR",
+      "cut_depth": {
+        "raw": "Multiple version, this is basic pivot.",
+        "min_yards": null,
+        "max_yards": null,
+        "default_yards": null,
+        "basis": "text"
+      },
+      "cut_angle": {
+        "raw": "Depends on playcall",
+        "degrees": null,
+        "direction": null
+      },
+      "route_instructions": "Run slant, cut and pivot back after the second step with your upfield foot.",
+      "technique_notes": {
+        "outside": "All is the same as Slant to force the DB over the WR. Than cut back.",
+        "head_up": "All is the same as Slant to force the DB over the WR. Than cut back.",
+        "inside": "All is the same as Slant to force the DB over the WR. Than cut back."
+      },
+      "break_direction": "in",
+      "default_depth_yards": 4,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "drawing",
+      "measured_break_angle_deg": 87.4,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 1.5
+        },
+        {
+          "x": -4.0,
+          "y": 1.68
+        }
+      ]
+    },
+    {
+      "id": "slice",
+      "name": "Slice",
+      "aliases": [],
+      "usable_by": "any",
+      "source_sheet": "WR",
+      "cut_depth": {
+        "raw": "5 step slant route",
+        "min_yards": null,
+        "max_yards": null,
+        "default_yards": null,
+        "basis": "steps"
+      },
+      "cut_angle": {
+        "raw": "usually 45 degree, but depends on CB and LB drop",
+        "degrees": 45.0,
+        "direction": null
+      },
+      "route_instructions": null,
+      "technique_notes": {
+        "outside": "Same as slant, but deeper.",
+        "head_up": "Same as slant, but deeper.",
+        "inside": "Same as slant, but deeper."
+      },
+      "break_direction": "in",
+      "default_depth_yards": 5,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "drawing",
+      "measured_break_angle_deg": 59.5,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 1.5
+        },
+        {
+          "x": -4.31,
+          "y": 4.04
+        }
+      ]
+    },
+    {
+      "id": "seam",
+      "name": "Seam",
+      "aliases": [],
+      "usable_by": "any",
+      "source_sheet": "WR",
+      "cut_depth": {
+        "raw": "Run up stright on the hash",
+        "min_yards": null,
+        "max_yards": null,
+        "default_yards": null,
+        "basis": "text"
+      },
+      "cut_angle": {
+        "raw": null,
+        "degrees": null,
+        "direction": null
+      },
+      "route_instructions": "Run aup the hash. Ball is thrown to inside shoulder.",
+      "technique_notes": {
+        "outside": "Just like Go route.",
+        "head_up": "Just like Go route.",
+        "inside": "Just like Go route."
+      },
+      "break_direction": "straight",
+      "default_depth_yards": 18,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "inferred",
+      "measured_break_angle_deg": null,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 18
+        }
+      ]
+    },
+    {
+      "id": "drive-drag",
+      "name": "Drive/drag",
+      "aliases": [
+        "drag"
+      ],
+      "usable_by": "any",
+      "source_sheet": "WR",
+      "cut_depth": {
+        "raw": "Drive across the field from outside or inside position, staying underneath the LBs dropping into coverage.",
+        "min_yards": null,
+        "max_yards": null,
+        "default_yards": null,
+        "basis": "text"
+      },
+      "cut_angle": {
+        "raw": "Paralell to LOS",
+        "degrees": 90.0,
+        "direction": "lateral"
+      },
+      "route_instructions": "Like quick slant just bend it underneath the defense.",
+      "technique_notes": {
+        "outside": "Single step cut inside, drive underneath the dropping LBs",
+        "head_up": "Same as outside DB",
+        "inside": "Either run over him or cut underneath and get up to depth by Oline."
+      },
+      "break_direction": "in",
+      "default_depth_yards": 4,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "inferred",
+      "measured_break_angle_deg": null,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 3
+        },
+        {
+          "x": -4,
+          "y": 4
+        }
+      ]
+    },
+    {
+      "id": "option-choice",
+      "name": "Option/Choice",
+      "aliases": [
+        "Choice"
+      ],
+      "usable_by": "any",
+      "source_sheet": "WR",
+      "cut_depth": {
+        "raw": "Predetermined depth, WR makes decision, based on coverage, QB reads.",
+        "min_yards": null,
+        "max_yards": null,
+        "default_yards": null,
+        "basis": "text"
+      },
+      "cut_angle": {
+        "raw": null,
+        "degrees": null,
+        "direction": null
+      },
+      "route_instructions": "Jump cut either way.",
+      "technique_notes": {
+        "outside": "If he is outside, just cut inside",
+        "head_up": "Attack and go opposite of his turned hip.",
+        "inside": "Inside, just go hard and outside."
+      },
+      "break_direction": "straight",
+      "default_depth_yards": 8,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "drawing",
+      "measured_break_angle_deg": 90.8,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 8
+        },
+        {
+          "x": 4.8,
+          "y": 7.93
+        }
+      ]
+    },
+    {
+      "id": "wheel",
+      "name": "Wheel",
+      "aliases": [],
+      "usable_by": "any",
+      "source_sheet": "WR",
+      "cut_depth": {
+        "raw": "From slot or RB position, got to outside drive upfield.",
+        "min_yards": null,
+        "max_yards": null,
+        "default_yards": null,
+        "basis": "text"
+      },
+      "cut_angle": {
+        "raw": null,
+        "degrees": null,
+        "direction": null
+      },
+      "route_instructions": "Full speed to outside wr position than speed cut upfield.",
+      "technique_notes": {
+        "outside": "If the defender is slow attack the wheel right away. If fast, freeze himj with attack release and than get into the route.",
+        "head_up": "Same as outside.",
+        "inside": "Just use speed to get away."
+      },
+      "break_direction": "out",
+      "default_depth_yards": 15,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "inferred",
+      "measured_break_angle_deg": 39.7,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 3,
+          "y": 3.75
+        },
+        {
+          "x": 4,
+          "y": 15
+        }
+      ]
+    },
+    {
+      "id": "deep-over-drag",
+      "name": "Deep over/drag",
+      "aliases": [
+        "drag"
+      ],
+      "usable_by": "any",
+      "source_sheet": "WR",
+      "cut_depth": {
+        "raw": "Like drive but between LBs and Safeties",
+        "min_yards": null,
+        "max_yards": null,
+        "default_yards": null,
+        "basis": "text"
+      },
+      "cut_angle": {
+        "raw": null,
+        "degrees": null,
+        "direction": null
+      },
+      "route_instructions": "Like a slant but bend the rout and keep going across",
+      "technique_notes": {
+        "outside": "Outside, just run the designated route at the depth designed",
+        "head_up": "If he is off, run the route fast. If jamming get underneath and run away from him.",
+        "inside": "If inside jamming either run around him and stack back if you are faster, or sell go and go back underneath. If he is off, just attack release and run it like the head up jamming version."
+      },
+      "break_direction": "in",
+      "default_depth_yards": 12,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "inferred",
+      "measured_break_angle_deg": 88.8,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 3
+        },
+        {
+          "x": -12,
+          "y": 4
+        }
+      ]
+    },
+    {
+      "id": "ghost-reverse",
+      "name": "Ghost/reverse",
+      "aliases": [
+        "reverse"
+      ],
+      "usable_by": "any",
+      "source_sheet": "WR",
+      "cut_depth": {
+        "raw": "From slot or reduced/nasty split, move across behind Qb and run or pass the ball.",
+        "min_yards": null,
+        "max_yards": null,
+        "default_yards": null,
+        "basis": "text"
+      },
+      "cut_angle": {
+        "raw": null,
+        "degrees": null,
+        "direction": null
+      },
+      "route_instructions": "Run behind the QB to get the ball and use speed to run it like a wheel",
+      "technique_notes": {
+        "outside": "No variation, just read defense after cutting upfield.",
+        "head_up": "No variation, just read defense after cutting upfield.",
+        "inside": "No variation, just read defense after cutting upfield."
+      },
+      "break_direction": "in",
+      "default_depth_yards": 0,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "inferred",
+      "measured_break_angle_deg": 88.8,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": -3,
+          "y": 0.5
+        }
+      ]
+    },
+    {
+      "id": "spot-snag",
+      "name": "Spot/Snag",
+      "aliases": [
+        "Snag"
+      ],
+      "usable_by": "any",
+      "source_sheet": "WR",
+      "cut_depth": {
+        "raw": "Slant and stop on open spot",
+        "min_yards": null,
+        "max_yards": null,
+        "default_yards": null,
+        "basis": "text"
+      },
+      "cut_angle": {
+        "raw": null,
+        "degrees": null,
+        "direction": null
+      },
+      "route_instructions": "Slant ans on the 2nd upfield step cut back to QB and sit.",
+      "technique_notes": {
+        "outside": "All routes like slant but cut it after the 3rd step.",
+        "head_up": "All routes like slant but cut it after the 3rd step.",
+        "inside": "All routes like slant but cut it after the 3rd step."
+      },
+      "break_direction": "in",
+      "default_depth_yards": 5,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "drawing",
+      "measured_break_angle_deg": 45.7,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 1.5
+        },
+        {
+          "x": -3.58,
+          "y": 4.99
+        }
+      ]
+    },
+    {
+      "id": "sluggo",
+      "name": "Sluggo",
+      "aliases": [],
+      "usable_by": "any",
+      "source_sheet": "WR",
+      "cut_depth": {
+        "raw": "Fake slant into go route",
+        "min_yards": null,
+        "max_yards": null,
+        "default_yards": null,
+        "basis": "text"
+      },
+      "cut_angle": {
+        "raw": null,
+        "degrees": null,
+        "direction": null
+      },
+      "route_instructions": "Run a slant but get back to go after a single or 3 steps",
+      "technique_notes": {
+        "outside": "All routes like slant but cut it after the 3rd step upfield.",
+        "head_up": "All routes like slant but cut it after the 3rd step upfield.",
+        "inside": "All routes like slant but cut it after the 3rd step upfield."
+      },
+      "break_direction": "straight",
+      "default_depth_yards": 12,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "inferred",
+      "measured_break_angle_deg": 45.7,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 1.5
+        },
+        {
+          "x": -2,
+          "y": 3.5
+        },
+        {
+          "x": -1,
+          "y": 12
+        }
+      ]
+    },
+    {
+      "id": "post-corner",
+      "name": "Post corner",
+      "aliases": [],
+      "usable_by": "any",
+      "source_sheet": "WR",
+      "cut_depth": {
+        "raw": "Post rout, and after 3 steps on post turn it to the outside corner. Ball should be thrown to outside shoulder",
+        "min_yards": null,
+        "max_yards": null,
+        "default_yards": null,
+        "basis": "steps"
+      },
+      "cut_angle": {
+        "raw": null,
+        "degrees": null,
+        "direction": null
+      },
+      "route_instructions": "Same as sluggo, but make your cut at your Post depth.",
+      "technique_notes": {
+        "outside": "Same as post, but you need the DB to be over the top so you can cut back underneath him.",
+        "head_up": "Same as outside. He will likely be behind you so cut upfield has to be steeper.",
+        "inside": "Push him inside and make him turn his head with head and hand fake. Then cut to the outside."
+      },
+      "break_direction": "out",
+      "default_depth_yards": 14,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "inferred",
+      "measured_break_angle_deg": 36.2,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 9.8
+        },
+        {
+          "x": -2,
+          "y": 12.6
+        },
+        {
+          "x": 3,
+          "y": 17
+        }
+      ]
+    },
+    {
+      "id": "post-out-shake",
+      "name": "Post out/Shake",
+      "aliases": [
+        "Shake"
+      ],
+      "usable_by": "any",
+      "source_sheet": "WR",
+      "cut_depth": {
+        "raw": "Same as post-out but arrive between 15-18 yrds deep.",
+        "min_yards": 15.0,
+        "max_yards": 18.0,
+        "default_yards": 16.5,
+        "basis": "yards"
+      },
+      "cut_angle": {
+        "raw": null,
+        "degrees": null,
+        "direction": null
+      },
+      "route_instructions": "Run post and hard cut out after 3 steps into post",
+      "technique_notes": {
+        "outside": "Same as post-corner just the cut is much more to the sideline, almost paralel",
+        "head_up": "Same as post-corner just the cut is much more to the sideline, almost paralel",
+        "inside": "Same as post-corner just the cut is much more to the sideline, almost paralel"
+      },
+      "break_direction": "out",
+      "default_depth_yards": 16.5,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "inferred",
+      "measured_break_angle_deg": 36.2,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 11.55
+        },
+        {
+          "x": -2,
+          "y": 14.85
+        },
+        {
+          "x": 3,
+          "y": 14.85
+        }
+      ]
+    },
+    {
+      "id": "out-n-up",
+      "name": "Out n Up",
+      "aliases": [],
+      "usable_by": "any",
+      "source_sheet": "WR",
+      "cut_depth": {
+        "raw": "Sell the out, and go route.",
+        "min_yards": null,
+        "max_yards": null,
+        "default_yards": null,
+        "basis": "text"
+      },
+      "cut_angle": {
+        "raw": null,
+        "degrees": null,
+        "direction": null
+      },
+      "route_instructions": "Hard cut outside and speed cut up. Use same depth as normal out routes",
+      "technique_notes": {
+        "outside": "Same as out, but cut upfield after the 3rd step.",
+        "head_up": "Same as out, but cut upfield after the 3rd step.",
+        "inside": "Same as out, but cut upfield after the 3rd step."
+      },
+      "break_direction": "straight",
+      "default_depth_yards": 10,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "inferred",
+      "measured_break_angle_deg": 1.1,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 10
+        },
+        {
+          "x": 3,
+          "y": 10
+        },
+        {
+          "x": 3,
+          "y": 16
+        }
+      ]
+    },
+    {
+      "id": "pole",
+      "name": "Pole",
+      "aliases": [],
+      "usable_by": "any",
+      "source_sheet": "TE",
+      "cut_depth": {
+        "raw": "Aim at pole",
+        "min_yards": null,
+        "max_yards": null,
+        "default_yards": null,
+        "basis": "text"
+      },
+      "cut_angle": {
+        "raw": null,
+        "degrees": null,
+        "direction": null
+      },
+      "route_instructions": "Like seam just adjust angle",
+      "technique_notes": {
+        "outside": "Simple speed route. Ball on inside shoulder",
+        "head_up": "Get underneath speed up.",
+        "inside": "Beat on the outside, stack and beat him to ball."
+      },
+      "break_direction": "straight",
+      "default_depth_yards": 16,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "drawing",
+      "measured_break_angle_deg": 9.9,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 16
+        }
+      ]
+    },
+    {
+      "id": "ram",
+      "name": "RAM",
+      "aliases": [],
+      "usable_by": "any",
+      "source_sheet": "TE",
+      "cut_depth": {
+        "raw": "Aim at pole, cut outside and sit",
+        "min_yards": null,
+        "max_yards": null,
+        "default_yards": null,
+        "basis": "text"
+      },
+      "cut_angle": {
+        "raw": "45 degree outside",
+        "degrees": 45.0,
+        "direction": "out"
+      },
+      "route_instructions": "Pole with a comeback",
+      "technique_notes": {
+        "outside": "Speed up, hit him by and get underneath.",
+        "head_up": "If you can, get on his outside. If not, run in inside and hit him by.",
+        "inside": "Run it like a comeback with defender on the inside."
+      },
+      "break_direction": "straight",
+      "default_depth_yards": 16,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "drawing",
+      "measured_break_angle_deg": 128.5,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 16
+        },
+        {
+          "x": 2.5,
+          "y": 13.5
+        }
+      ]
+    },
+    {
+      "id": "ram-pump",
+      "name": "Ram Pump",
+      "aliases": [],
+      "usable_by": "any",
+      "source_sheet": "TE",
+      "cut_depth": {
+        "raw": "Fake RAM, go to pole",
+        "min_yards": null,
+        "max_yards": null,
+        "default_yards": null,
+        "basis": "text"
+      },
+      "cut_angle": {
+        "raw": "45 degree outside",
+        "degrees": 45.0,
+        "direction": "out"
+      },
+      "route_instructions": "Sell sam keep going to Pole",
+      "technique_notes": {
+        "outside": "Turn into him to make him hesitate, but only touch him if you are stronger.",
+        "head_up": "Get outside, Hitch back and go.",
+        "inside": "Same as head up version."
+      },
+      "break_direction": "straight",
+      "default_depth_yards": 16,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "drawing",
+      "measured_break_angle_deg": 13.6,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 16
+        }
+      ]
+    },
+    {
+      "id": "waggle",
+      "name": "Waggle",
+      "aliases": [],
+      "usable_by": "any",
+      "source_sheet": "TE",
+      "cut_depth": {
+        "raw": "Cut on 12 arrive to 18 yards",
+        "min_yards": 12.0,
+        "max_yards": 18.0,
+        "default_yards": 15.0,
+        "basis": "yards"
+      },
+      "cut_angle": {
+        "raw": null,
+        "degrees": null,
+        "direction": null
+      },
+      "route_instructions": "Cut every 2nd step more to the outside to arrive flat.",
+      "technique_notes": {
+        "outside": "Every second step after the depth is a slight cut.",
+        "head_up": "Havbe to get on the inside.",
+        "inside": "Sell go, hit him by and get underneath. Make the route flatter"
+      },
+      "break_direction": "in",
+      "default_depth_yards": 15.0,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "drawing",
+      "measured_break_angle_deg": 89.9,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 15.0
+        },
+        {
+          "x": -10.0,
+          "y": 15.02
+        }
+      ]
+    },
+    {
+      "id": "seam-out",
+      "name": "Seam out",
+      "aliases": [],
+      "usable_by": "any",
+      "source_sheet": "TE",
+      "cut_depth": {
+        "raw": "Can be 10, 12, 15 or deeper depending on play",
+        "min_yards": 10.0,
+        "max_yards": 15.0,
+        "default_yards": 12.0,
+        "basis": "yards"
+      },
+      "cut_angle": {
+        "raw": "90 degree out",
+        "degrees": 90.0,
+        "direction": "out"
+      },
+      "route_instructions": "Hard cut on inside foot at desired depth.",
+      "technique_notes": {
+        "outside": "Get on seam, hit him by and get out. Hard cut.",
+        "head_up": "Get outside and cut at depth.",
+        "inside": "Same as head up."
+      },
+      "break_direction": "out",
+      "default_depth_yards": 12.0,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "drawing",
+      "measured_break_angle_deg": 0.0,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 12.0
+        },
+        {
+          "x": 0.0,
+          "y": 19.2
+        }
+      ]
+    },
+    {
+      "id": "hot",
+      "name": "HOT",
+      "aliases": [],
+      "usable_by": "any",
+      "source_sheet": "TE",
+      "cut_depth": {
+        "raw": "3-4 yards find open spot, face QB",
+        "min_yards": 3.0,
+        "max_yards": 4.0,
+        "default_yards": 3.5,
+        "basis": "yards"
+      },
+      "cut_angle": {
+        "raw": null,
+        "degrees": null,
+        "direction": null
+      },
+      "route_instructions": "Turn and sit at 3-4 yards. Hot route is when the defender blitzes and we fill his space.",
+      "technique_notes": {
+        "outside": null,
+        "head_up": null,
+        "inside": null
+      },
+      "break_direction": "in",
+      "default_depth_yards": 3.5,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "drawing",
+      "measured_break_angle_deg": 26.3,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 1.4
+        },
+        {
+          "x": -1.55,
+          "y": 4.54
+        }
+      ]
+    },
+    {
+      "id": "center",
+      "name": "Center",
+      "aliases": [],
+      "usable_by": "any",
+      "source_sheet": "TE",
+      "cut_depth": {
+        "raw": "5 yrd deep straight front of C, face QB",
+        "min_yards": 5.0,
+        "max_yards": 5.0,
+        "default_yards": 5.0,
+        "basis": "yards"
+      },
+      "cut_angle": {
+        "raw": null,
+        "degrees": null,
+        "direction": null
+      },
+      "route_instructions": "Sit in space, facing QB",
+      "technique_notes": {
+        "outside": "Run away, stop suddenly.",
+        "head_up": "Same as outside DB/LB.",
+        "inside": "If you can, get underneath. If not, run on top and hit him by on top of the route."
+      },
+      "break_direction": "in",
+      "default_depth_yards": 5.0,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "inferred",
+      "measured_break_angle_deg": 38.3,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 3
+        },
+        {
+          "x": -5.0,
+          "y": 4
+        }
+      ]
+    },
+    {
+      "id": "pull-out",
+      "name": "Pull Out",
+      "aliases": [],
+      "usable_by": "any",
+      "source_sheet": "TE",
+      "cut_depth": {
+        "raw": "8 yrd deep straight front of opposing side OG, face QB",
+        "min_yards": 8.0,
+        "max_yards": 8.0,
+        "default_yards": 8.0,
+        "basis": "yards"
+      },
+      "cut_angle": {
+        "raw": null,
+        "degrees": null,
+        "direction": null
+      },
+      "route_instructions": "Sit in space, facing QB",
+      "technique_notes": {
+        "outside": "Run away, stop suddenly.",
+        "head_up": "Same as outside DB/LB.",
+        "inside": "If you can, get underneath. If not, run on top and hit him by on top of the route."
+      },
+      "break_direction": "out",
+      "default_depth_yards": 8.0,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "drawing",
+      "measured_break_angle_deg": 39.7,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 8.0
+        },
+        {
+          "x": 3.07,
+          "y": 11.69
+        }
+      ]
+    },
+    {
+      "id": "cross-hash",
+      "name": "Cross Hash",
+      "aliases": [],
+      "usable_by": "any",
+      "source_sheet": "TE",
+      "cut_depth": {
+        "raw": "12-13 yrd deep straight front of opposing side OG, face QB",
+        "min_yards": 12.0,
+        "max_yards": 13.0,
+        "default_yards": 12.5,
+        "basis": "yards"
+      },
+      "cut_angle": {
+        "raw": null,
+        "degrees": null,
+        "direction": null
+      },
+      "route_instructions": "Sit in space, facing QB",
+      "technique_notes": {
+        "outside": "Run away, stop suddenly.",
+        "head_up": "Same as outside DB/LB.",
+        "inside": "If you can, get underneath. If not, run on top and hit him by on top of the route."
+      },
+      "break_direction": "in",
+      "default_depth_yards": 12.5,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "inferred",
+      "measured_break_angle_deg": 41.1,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 3
+        },
+        {
+          "x": -12.5,
+          "y": 4
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "name": "Cross",
+      "aliases": [],
+      "usable_by": "any",
+      "source_sheet": "TE",
+      "cut_depth": {
+        "raw": "get to about 10 yards on the oopposing sideline",
+        "min_yards": 10.0,
+        "max_yards": 10.0,
+        "default_yards": 10.0,
+        "basis": "yards"
+      },
+      "cut_angle": {
+        "raw": null,
+        "degrees": null,
+        "direction": null
+      },
+      "route_instructions": "Cut before the after the LB up and than out",
+      "technique_notes": {
+        "outside": "Run the route at speed.",
+        "head_up": "Run the route at speed.",
+        "inside": "Get underneath at all cost and run away."
+      },
+      "break_direction": "in",
+      "default_depth_yards": 10.0,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "inferred",
+      "measured_break_angle_deg": 72.3,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 3
+        },
+        {
+          "x": -10.0,
+          "y": 4
+        }
+      ]
+    },
+    {
+      "id": "shallow-cross",
+      "name": "Shallow cross",
+      "aliases": [],
+      "usable_by": "any",
+      "source_sheet": "TE",
+      "cut_depth": {
+        "raw": "get to about 5-7 yards on the oopposing sideline",
+        "min_yards": 5.0,
+        "max_yards": 7.0,
+        "default_yards": 6.0,
+        "basis": "yards"
+      },
+      "cut_angle": {
+        "raw": null,
+        "degrees": null,
+        "direction": null
+      },
+      "route_instructions": "Make it look like a Center route, get flat",
+      "technique_notes": {
+        "outside": "Run the route at speed.",
+        "head_up": "Run the route at speed.",
+        "inside": "Get underneath at all cost and run away."
+      },
+      "break_direction": "in",
+      "default_depth_yards": 6.0,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "inferred",
+      "measured_break_angle_deg": 72.3,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 3
+        },
+        {
+          "x": -6.0,
+          "y": 4
+        }
+      ]
+    },
+    {
+      "id": "arrow",
+      "name": "Arrow",
+      "aliases": [],
+      "usable_by": "any",
+      "source_sheet": "TE",
+      "cut_depth": {
+        "raw": "get to about 4-5 yards to the outside of TE position.",
+        "min_yards": 4.0,
+        "max_yards": 5.0,
+        "default_yards": 4.5,
+        "basis": "yards"
+      },
+      "cut_angle": {
+        "raw": "usually 30 degree, but depends on CB and LB drop",
+        "degrees": 30.0,
+        "direction": null
+      },
+      "route_instructions": "get outside the dropping LBs and sit",
+      "technique_notes": {
+        "outside": "Get underneath at all cost and run away. Stop suddenly.",
+        "head_up": "Run the route at speed.",
+        "inside": "Run the route at speed."
+      },
+      "break_direction": "out",
+      "default_depth_yards": 4.5,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "inferred",
+      "measured_break_angle_deg": 60.1,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 3,
+          "y": 1.12
+        },
+        {
+          "x": 4,
+          "y": 4.5
+        }
+      ]
+    },
+    {
+      "id": "look-out",
+      "name": "Look Out",
+      "aliases": [],
+      "usable_by": "any",
+      "source_sheet": "TE",
+      "cut_depth": {
+        "raw": "slide outside, cut like comeback at 4-5 yards deep.",
+        "min_yards": 4.0,
+        "max_yards": 5.0,
+        "default_yards": 4.5,
+        "basis": "yards"
+      },
+      "cut_angle": {
+        "raw": "45 degree to outside.",
+        "degrees": 45.0,
+        "direction": "out"
+      },
+      "route_instructions": null,
+      "technique_notes": {
+        "outside": "Get outside, sell deep route, cut back as comeback.",
+        "head_up": "Get outside, sell deep route, cut back as comeback.",
+        "inside": "Get outside, sell deep route, cut back as comeback."
+      },
+      "break_direction": "out",
+      "default_depth_yards": 4.5,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "drawing",
+      "measured_break_angle_deg": 8.1,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 4.5
+        },
+        {
+          "x": 0.42,
+          "y": 7.47
+        }
+      ]
+    },
+    {
+      "id": "swing",
+      "name": "Swing",
+      "aliases": [],
+      "usable_by": "any",
+      "source_sheet": "RB",
+      "cut_depth": {
+        "raw": "Shorter wheel, up at about the numbers",
+        "min_yards": null,
+        "max_yards": null,
+        "default_yards": null,
+        "basis": "text"
+      },
+      "cut_angle": {
+        "raw": null,
+        "degrees": null,
+        "direction": null
+      },
+      "route_instructions": null,
+      "technique_notes": {
+        "outside": null,
+        "head_up": null,
+        "inside": null
+      },
+      "break_direction": "out",
+      "default_depth_yards": 1,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "inferred",
+      "measured_break_angle_deg": null,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 3,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "id": "loop",
+      "name": "Loop",
+      "aliases": [],
+      "usable_by": "any",
+      "source_sheet": "RB",
+      "cut_depth": {
+        "raw": "Shorter Swing  up at about the alignment of the slot",
+        "min_yards": null,
+        "max_yards": null,
+        "default_yards": null,
+        "basis": "text"
+      },
+      "cut_angle": {
+        "raw": null,
+        "degrees": null,
+        "direction": null
+      },
+      "route_instructions": null,
+      "technique_notes": {
+        "outside": null,
+        "head_up": null,
+        "inside": null
+      },
+      "break_direction": "out",
+      "default_depth_yards": 2,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "inferred",
+      "measured_break_angle_deg": null,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 3,
+          "y": 2
+        }
+      ]
+    },
+    {
+      "id": "sneak",
+      "name": "Sneak",
+      "aliases": [],
+      "usable_by": "any",
+      "source_sheet": "RB",
+      "cut_depth": {
+        "raw": "Sneak out of same A gap, get across to the flat, 1-3 yards deep",
+        "min_yards": 1.0,
+        "max_yards": 3.0,
+        "default_yards": 2.0,
+        "basis": "yards"
+      },
+      "cut_angle": {
+        "raw": null,
+        "degrees": null,
+        "direction": null
+      },
+      "route_instructions": "Stay underneath defender.",
+      "technique_notes": {
+        "outside": null,
+        "head_up": null,
+        "inside": null
+      },
+      "break_direction": "straight",
+      "default_depth_yards": 2.0,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "drawing",
+      "measured_break_angle_deg": 87.2,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 2.0
+        }
+      ]
+    },
+    {
+      "id": "flat",
+      "name": "Flat",
+      "aliases": [],
+      "usable_by": "any",
+      "source_sheet": "RB",
+      "cut_depth": {
+        "raw": "Same release as cross, but get to same side flat",
+        "min_yards": null,
+        "max_yards": null,
+        "default_yards": null,
+        "basis": "text"
+      },
+      "cut_angle": {
+        "raw": null,
+        "degrees": null,
+        "direction": null
+      },
+      "route_instructions": "Get outside Tackle, until facing covering LB or safety, hard cut outside.",
+      "technique_notes": {
+        "outside": null,
+        "head_up": null,
+        "inside": null
+      },
+      "break_direction": "out",
+      "default_depth_yards": 2,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "inferred",
+      "measured_break_angle_deg": 81.3,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 3,
+          "y": 0.5
+        },
+        {
+          "x": 4,
+          "y": 2
+        }
+      ]
+    },
+    {
+      "id": "rub",
+      "name": "Rub",
+      "aliases": [],
+      "usable_by": "any",
+      "source_sheet": "RB",
+      "cut_depth": {
+        "raw": "Same as Cross but rub rushing LB and fill his spot",
+        "min_yards": null,
+        "max_yards": null,
+        "default_yards": null,
+        "basis": "text"
+      },
+      "cut_angle": {
+        "raw": null,
+        "degrees": null,
+        "direction": null
+      },
+      "route_instructions": "Get outside Tackle, until facing covering LB or safety, rub LB to slow him.",
+      "technique_notes": {
+        "outside": null,
+        "head_up": null,
+        "inside": null
+      },
+      "break_direction": "in",
+      "default_depth_yards": 4,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "inferred",
+      "measured_break_angle_deg": 17.5,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 3
+        },
+        {
+          "x": -4,
+          "y": 4
+        }
+      ]
+    },
+    {
+      "id": "shoot",
+      "name": "Shoot",
+      "aliases": [],
+      "usable_by": "any",
+      "source_sheet": "RB",
+      "cut_depth": {
+        "raw": "Flat to Go",
+        "min_yards": null,
+        "max_yards": null,
+        "default_yards": null,
+        "basis": "text"
+      },
+      "cut_angle": {
+        "raw": null,
+        "degrees": null,
+        "direction": null
+      },
+      "route_instructions": "Flat and get up after the 5th step",
+      "technique_notes": {
+        "outside": null,
+        "head_up": null,
+        "inside": null
+      },
+      "break_direction": "out",
+      "default_depth_yards": 1,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "inferred",
+      "measured_break_angle_deg": 1.6,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 3,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "name": "Hook",
+      "aliases": [],
+      "usable_by": "any",
+      "source_sheet": "RB",
+      "cut_depth": {
+        "raw": "To same side hash and curl/hook back into QB\n8 yrd deep from LOS",
+        "min_yards": 8.0,
+        "max_yards": 8.0,
+        "default_yards": 8.0,
+        "basis": "yards"
+      },
+      "cut_angle": {
+        "raw": null,
+        "degrees": null,
+        "direction": null
+      },
+      "route_instructions": "Outside Tackle, cut at 8-10 yards.",
+      "technique_notes": {
+        "outside": null,
+        "head_up": null,
+        "inside": null
+      },
+      "break_direction": "straight",
+      "default_depth_yards": 8.0,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "drawing",
+      "measured_break_angle_deg": 154.3,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 8.0
+        },
+        {
+          "x": 0.0,
+          "y": 6.5
+        }
+      ]
+    },
+    {
+      "id": "option",
+      "name": "Option",
+      "aliases": [],
+      "usable_by": "any",
+      "source_sheet": "RB",
+      "cut_depth": {
+        "raw": "Get to 5-6 yrd, choice based on LB position",
+        "min_yards": 5.0,
+        "max_yards": 6.0,
+        "default_yards": 5.5,
+        "basis": "yards"
+      },
+      "cut_angle": {
+        "raw": null,
+        "degrees": null,
+        "direction": null
+      },
+      "route_instructions": "Outside Tackle",
+      "technique_notes": {
+        "outside": null,
+        "head_up": null,
+        "inside": null
+      },
+      "break_direction": "in",
+      "default_depth_yards": 5.5,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "drawing",
+      "measured_break_angle_deg": 116.6,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 5.5
+        },
+        {
+          "x": -2.95,
+          "y": 4.02
+        }
+      ]
+    },
+    {
+      "id": "bend",
+      "name": "Bend",
+      "aliases": [],
+      "usable_by": "any",
+      "source_sheet": "RB",
+      "cut_depth": {
+        "raw": "Same as Hook, but bend outside",
+        "min_yards": null,
+        "max_yards": null,
+        "default_yards": null,
+        "basis": "text"
+      },
+      "cut_angle": {
+        "raw": null,
+        "degrees": null,
+        "direction": null
+      },
+      "route_instructions": "Outside Tackle, cut at 8-10 yards.",
+      "technique_notes": {
+        "outside": null,
+        "head_up": null,
+        "inside": null
+      },
+      "break_direction": "in",
+      "default_depth_yards": 10,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "drawing",
+      "measured_break_angle_deg": 91.7,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 10
+        },
+        {
+          "x": -8.0,
+          "y": 9.77
+        }
+      ]
+    },
+    {
+      "id": "dump",
+      "name": "Dump",
+      "aliases": [],
+      "usable_by": "any",
+      "source_sheet": "RB",
+      "cut_depth": {
+        "raw": "Get 3 to 8 yrd and turn towards the QB",
+        "min_yards": 3.0,
+        "max_yards": 8.0,
+        "default_yards": 5.5,
+        "basis": "yards"
+      },
+      "cut_angle": {
+        "raw": null,
+        "degrees": null,
+        "direction": null
+      },
+      "route_instructions": null,
+      "technique_notes": {
+        "outside": null,
+        "head_up": null,
+        "inside": null
+      },
+      "break_direction": "out",
+      "default_depth_yards": 5.5,
+      "adjustable": {
+        "depth": true,
+        "angle": true
+      },
+      "break_index": 1,
+      "path_source": "inferred",
+      "measured_break_angle_deg": null,
+      "path": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 3,
+          "y": 5.5
+        }
+      ]
+    }
+  ]
+}
