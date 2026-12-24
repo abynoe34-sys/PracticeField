@@ -304,9 +304,13 @@
       { l: "X", role: "wr", x: -10.5, y: 0 }, { l: "FB", role: "rb", x: -2.2, y: -5.5 }, { l: "HB", role: "rb", x: 2.2, y: -5.5 } ] }
   };
   const FIVE_NAMES = Object.keys(FORMATIONS_5V5);
-  function formationsFor(code) { return code === "5v5" ? FIVE_NAMES : GEN_FORMATIONS; }
+  const CUSTOM_FORMATION = "Custom";
+  function formationsFor(code) {
+    return (code === "5v5" ? FIVE_NAMES : GEN_FORMATIONS).concat([CUSTOM_FORMATION]);
+  }
   function defaultFormationFor(code) { return code === "5v5" ? "Spread Right" : "Spread right"; }
   function formationTip(name) {
+    if (name === CUSTOM_FORMATION) return "Drag players anywhere to build your own look";
     return (state.format === "5v5" && FORMATIONS_5V5[name]) ? FORMATIONS_5V5[name].tip : "";
   }
 
@@ -332,6 +336,7 @@
     presetName: null,     // null => Custom
     fieldWidth: 25,
     formation: "Spread Right",
+    customPlayers: null,  // when formation === "Custom": [{label,role,x,y}]
     routes: {}            // label -> route name
   };
 
@@ -382,6 +387,12 @@
   // center | qb | wr | rb. x/y are field-frame yards (x +right, y +downfield).
   function currentPlayers() {
     const code = state.format, W = state.fieldWidth;
+    if (state.formation === CUSTOM_FORMATION && state.customPlayers) {
+      return state.customPlayers.map(p => ({
+        label: p.label, role: p.role, x: p.x, y: p.y,
+        color: p.role === "center" ? CENTER_COLOR : p.role === "qb" ? QB_FILL : colorFor(p.label)
+      }));
+    }
     if (code === "5v5" && FORMATIONS_5V5[state.formation]) {
       const f = FORMATIONS_5V5[state.formation];
       const sx = W / 25;                 // table coords are for a 25-yd-wide field
@@ -401,6 +412,58 @@
   }
   // Players that can run a route (everyone but the QB).
   function routePlayers() { return currentPlayers().filter(p => p.role !== "qb"); }
+
+  // ---- Custom formation (free placement by dragging) --------------------
+  function enterCustom() {
+    if (state.formation !== CUSTOM_FORMATION || !state.customPlayers) {
+      // seed from whatever is on the field now, so dragging starts somewhere sensible
+      state.customPlayers = currentPlayers().map(p => ({ label: p.label, role: p.role, x: p.x, y: p.y }));
+      state.formation = CUSTOM_FORMATION;
+    }
+    buildFormationButtons();
+    buildRouteSelectors();
+    render();
+  }
+  // viewport/client pixel -> field-frame yards (inverse of render's toSvg)
+  function clientToField(ev) {
+    const ctm = field.getScreenCTM();
+    if (!ctm) return null;
+    const pt = field.createSVGPoint();
+    pt.x = ev.clientX; pt.y = ev.clientY;
+    const loc = pt.matrixTransform(ctm.inverse());
+    const W = state.fieldWidth, CX = MARGIN + (W / 2) * SCALE;
+    return { x: (loc.x - CX) / SCALE, y: (LOS_Y - loc.y) / SCALE };
+  }
+  function clampFieldX(fx) { const h = state.fieldWidth / 2; return Math.max(-h + 0.4, Math.min(h - 0.4, fx)); }
+  function clampFieldY(fy) { return Math.max(-(BEHIND_YD - 0.5), Math.min(DOWNFIELD_YD - 0.5, fy)); }
+
+  let drag = null;   // { i, ox, oy } while a player is being dragged
+  function attachDrag(g, i) {
+    g.style.cursor = "grab";
+    g.addEventListener("pointerdown", (ev) => {
+      if (state.formation !== CUSTOM_FORMATION || !state.customPlayers) return;
+      ev.preventDefault();
+      const f = clientToField(ev); if (!f) return;
+      const p = state.customPlayers[i];
+      drag = { i: i, ox: p.x - f.x, oy: p.y - f.y };
+      try { field.setPointerCapture(ev.pointerId); } catch (e) {}
+    });
+  }
+  function setupDrag() {
+    field.addEventListener("pointermove", (ev) => {
+      if (!drag || state.formation !== CUSTOM_FORMATION) return;
+      ev.preventDefault();
+      const f = clientToField(ev); if (!f) return;
+      const p = state.customPlayers[drag.i];
+      if (!p) { drag = null; return; }
+      p.x = clampFieldX(f.x + drag.ox);
+      p.y = clampFieldY(f.y + drag.oy);
+      render();
+    });
+    const end = (ev) => { if (drag) { drag = null; try { field.releasePointerCapture(ev.pointerId); } catch (e) {} } };
+    field.addEventListener("pointerup", end);
+    field.addEventListener("pointercancel", end);
+  }
 
   // Set state.routes to the formation's defaults (called on size/formation change).
   // Centre -> No route; RBs -> Flat; the widest WR each side -> Go; the rest -> Slant.
@@ -490,9 +553,13 @@
     });
 
     // players (Centre + QB dark; receivers + RBs in their colour)
-    players.forEach(p => {
-      if (p.role === "center" || p.role === "qb") drawPlayer(toSvg(p.x, p.y), p.label, QB_FILL, "#f4f7f2");
-      else drawPlayer(toSvg(p.x, p.y), p.label, p.color, "#10231a");
+    const custom = state.formation === CUSTOM_FORMATION;
+    field.style.touchAction = custom ? "none" : "";
+    players.forEach((p, idx) => {
+      const g = (p.role === "center" || p.role === "qb")
+        ? drawPlayer(toSvg(p.x, p.y), p.label, QB_FILL, "#f4f7f2")
+        : drawPlayer(toSvg(p.x, p.y), p.label, p.color, "#10231a");
+      if (custom) attachDrag(g, idx);
     });
 
     updatePrintSummary();
@@ -509,6 +576,7 @@
     t.textContent = label;
     g.appendChild(t);
     field.appendChild(g);
+    return g;
   }
 
   // ---- Pickers -----------------------------------------------------------
@@ -630,6 +698,7 @@
       if (tip) b.title = tip;
       b.setAttribute("aria-pressed", String(name === state.formation));
       b.addEventListener("click", () => {
+        if (name === CUSTOM_FORMATION) { enterCustom(); return; }
         state.formation = name;
         resetRoutesToDefaults();
         buildFormationButtons();
@@ -638,6 +707,14 @@
       });
       formationsEl.appendChild(b);
     });
+    if (state.formation === CUSTOM_FORMATION) {
+      const hint = document.createElement("p");
+      hint.className = "note";
+      hint.style.gridColumn = "1 / -1";
+      hint.style.margin = "2px 0 0";
+      hint.textContent = "Drag any player on the field to position it — routes follow.";
+      formationsEl.appendChild(hint);
+    }
   }
 
   function addRouteRow(label, color, title) {
@@ -725,6 +802,9 @@
     state.format = p.format || "5v5";
     const flist = formationsFor(state.format);
     state.formation = flist.indexOf(p.formation) >= 0 ? p.formation : defaultFormationFor(state.format);
+    state.customPlayers = (state.formation === CUSTOM_FORMATION && Array.isArray(p.customPlayers))
+      ? p.customPlayers.map(x => Object.assign({}, x)) : null;
+    if (state.formation === CUSTOM_FORMATION && !state.customPlayers) state.formation = defaultFormationFor(state.format);
     const fmt = getFormat(state.format);
     if (p.presetName && presetsFor(fmt).some(x => x.name === p.presetName)) {
       state.presetName = p.presetName;
@@ -761,6 +841,8 @@
       presetName: state.presetName,
       fieldWidth: state.fieldWidth,
       formation: state.formation,
+      customPlayers: (state.formation === CUSTOM_FORMATION && state.customPlayers)
+        ? state.customPlayers.map(p => Object.assign({}, p)) : null,
       routes: Object.assign({}, state.routes)
     });
     if (!savePlays(plays)) { alert("Couldn't save — your browser storage may be full or disabled."); return; }
@@ -805,6 +887,7 @@
 
   // ---- Boot --------------------------------------------------------------
   initTheme();
+  setupDrag();                  // one-time pointer listeners for Custom placement
   applyFormat("5v5");           // sets preset, width, routes, builds field + route rows
   buildTeamSizeSelect();
   buildFormationButtons();

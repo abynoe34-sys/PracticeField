@@ -88,7 +88,11 @@ that block by hand. Scope:
   **other sizes** (4v4, 7v7, …) use the two generalised **Spread left / Spread
   right** placements (X/Z on the wings, slot receivers between the Centre and the
   near wing). Picking a formation sets default routes (widest WR each side → Go,
-  inner WRs → Slant, RBs → Flat, Centre → No route).
+  inner WRs → Slant, RBs → Flat, Centre → No route). Every size also offers a
+  **Custom** formation: it seeds from the current look, then you **drag any
+  player** to place it freely (routes follow, positions clamp to the field).
+  Custom layouts are stored per player (`state.customPlayers`) and save/reopen
+  with the play.
 - Fixed route library (Go, Hitch, Curl, Slant, Out, In, Post, Corner, Flat, No
   route). In/Out/Post/Corner/Flat are relative to the field centre and flip for
   left vs right receivers, using the receiver-relative coordinate convention above.
