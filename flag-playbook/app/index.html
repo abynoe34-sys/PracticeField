@@ -250,7 +250,7 @@
   // ---- Constants ---------------------------------------------------------
   const SCALE = 17;              // px per yard (field scales to fit via width:100%)
   const MARGIN = 24;
-  const BEHIND_YD = 6;           // shown behind the LOS (for the QB)
+  const BEHIND_YD = 8;           // shown behind the LOS (QB + backfield RBs)
   const DOWNFIELD_YD = APP_DATA.downfield_yards || 22;
   const SVG_H = MARGIN * 2 + (DOWNFIELD_YD + BEHIND_YD) * SCALE;
   const LOS_Y = MARGIN + DOWNFIELD_YD * SCALE;
@@ -258,13 +258,57 @@
   const FORMATS = APP_DATA.formats || [];
   const ROUTES = APP_DATA.routes || {};
   const ROUTE_NAMES = Object.keys(ROUTES);
-  const FORMATION_NAMES = ["Spread left", "Spread right"];
+  const GEN_FORMATIONS = ["Spread left", "Spread right"]; // non-5v5 sizes
 
   // Receiver labels + colours (Centre is always "C"); up to 10 receivers (12v12).
   const REC_LABELS = ["X", "Y", "Z", "H", "A", "B", "V", "W", "S", "T"];
   const REC_COLORS = ["#ff5d5d", "#ffc531", "#35b7ff", "#a78bfa", "#4ade80",
                       "#fb923c", "#f472b6", "#22d3ee", "#e879f9", "#2dd4bf"];
   const CENTER_COLOR = "#ffffff";   // the Centre is eligible: it can run a route too
+  const QB_FILL = "#11271b";
+
+  // Fixed colour per player label (so X is always red, a RB always orange, …).
+  const COLOR_BY_LABEL = {
+    X: "#ff5d5d", Y: "#ffc531", Z: "#35b7ff", H: "#a78bfa", A: "#4ade80",
+    RB: "#fb923c", FB: "#fb923c", HB: "#4ade80"
+  };
+  function colorFor(l) { return COLOR_BY_LABEL[l] || REC_COLORS[0]; }
+
+  // ---- 5v5 formations (from "5v5 Formations.xlsx", V2) -------------------
+  // Explicit player layouts in yards: x = +toward offence's right, y = +downfield
+  // (negative y = backfield). Coords are for a 25-yd-wide field and scale with
+  // the chosen field width. role: wr = receiver, rb = running back (both can run
+  // routes); the Centre (0,0) and QB are added automatically.
+  const FORMATIONS_5V5 = {
+    "Spread Right": { tip: "Balanced 2x1 — slot right (NFL FLAG base)", qb: { x: 0, y: -5 }, players: [
+      { l: "X", role: "wr", x: -10.5, y: 0 }, { l: "Y", role: "wr", x: 4.5, y: 0 }, { l: "Z", role: "wr", x: 10.5, y: 0 } ] },
+    "Spread Left": { tip: "Balanced 2x1 — slot left", qb: { x: 0, y: -5 }, players: [
+      { l: "X", role: "wr", x: -10.5, y: 0 }, { l: "Y", role: "wr", x: -4.5, y: 0 }, { l: "Z", role: "wr", x: 10.5, y: 0 } ] },
+    "Trips Right": { tip: "3 receivers right — overload", qb: { x: 0, y: -5 }, players: [
+      { l: "X", role: "wr", x: 3, y: 0 }, { l: "Y", role: "wr", x: 6.75, y: 0 }, { l: "Z", role: "wr", x: 10.5, y: 0 } ] },
+    "Trips Left": { tip: "3 receivers left — overload", qb: { x: 0, y: -5 }, players: [
+      { l: "X", role: "wr", x: -10.5, y: 0 }, { l: "Y", role: "wr", x: -6.75, y: 0 }, { l: "Z", role: "wr", x: -3, y: 0 } ] },
+    "Bunch Right": { tip: "Tight cluster right — rubs / picks", qb: { x: 0, y: -5 }, players: [
+      { l: "X", role: "wr", x: 7, y: 0 }, { l: "Y", role: "wr", x: 5.8, y: -1.3 }, { l: "Z", role: "wr", x: 8.2, y: -1.3 } ] },
+    "Bunch Left": { tip: "Tight cluster left — rubs / picks", qb: { x: 0, y: -5 }, players: [
+      { l: "X", role: "wr", x: -7, y: 0 }, { l: "Y", role: "wr", x: -8.2, y: -1.3 }, { l: "Z", role: "wr", x: -5.8, y: -1.3 } ] },
+    "Stack Right": { tip: "2 WR stacked right — switch releases", qb: { x: 0, y: -5 }, players: [
+      { l: "X", role: "wr", x: -10.5, y: 0 }, { l: "Y", role: "wr", x: 8, y: 0 }, { l: "Z", role: "wr", x: 8, y: -2 } ] },
+    "Stack Left": { tip: "2 WR stacked left — switch releases", qb: { x: 0, y: -5 }, players: [
+      { l: "X", role: "wr", x: -8, y: 0 }, { l: "Y", role: "wr", x: -8, y: -2 }, { l: "Z", role: "wr", x: 10.5, y: 0 } ] },
+    "Diamond": { tip: "3 WR tight around centre — mesh / screens", qb: { x: 0, y: -5 }, players: [
+      { l: "X", role: "wr", x: -4.5, y: 0 }, { l: "Y", role: "wr", x: 0, y: -2.5 }, { l: "Z", role: "wr", x: 4.5, y: 0 } ] },
+    "Deuce (1 RB)": { tip: "2 WR + 1 RB — run / play-action", qb: { x: 0, y: -4 }, players: [
+      { l: "X", role: "wr", x: -10.5, y: 0 }, { l: "Z", role: "wr", x: 10.5, y: 0 }, { l: "RB", role: "rb", x: 0, y: -6.5 } ] },
+    "Heavy (2 RB)": { tip: "1 WR + 2 RB — run-heavy / misdirection", qb: { x: 0, y: -2 }, players: [
+      { l: "X", role: "wr", x: -10.5, y: 0 }, { l: "FB", role: "rb", x: -2.2, y: -5.5 }, { l: "HB", role: "rb", x: 2.2, y: -5.5 } ] }
+  };
+  const FIVE_NAMES = Object.keys(FORMATIONS_5V5);
+  function formationsFor(code) { return code === "5v5" ? FIVE_NAMES : GEN_FORMATIONS; }
+  function defaultFormationFor(code) { return code === "5v5" ? "Spread Right" : "Spread right"; }
+  function formationTip(name) {
+    return (state.format === "5v5" && FORMATIONS_5V5[name]) ? FORMATIONS_5V5[name].tip : "";
+  }
 
   const STORE_KEY = "flagPlaybook_v1";
   const THEME_KEY = "flagPlaybook_theme";
@@ -287,7 +331,7 @@
     format: "5v5",
     presetName: null,     // null => Custom
     fieldWidth: 25,
-    formation: "Spread right",
+    formation: "Spread Right",
     routes: {}            // label -> route name
   };
 
@@ -332,14 +376,48 @@
     return REC_LABELS.slice(0, receiverCount(getFormat(state.format)));
   }
 
+  // The full set of players on the field for the current size + formation, as
+  // {label, role, x, y, color}. 5v5 uses the explicit formation table above;
+  // other sizes use the generalised Spread left/right placement. role is one of
+  // center | qb | wr | rb. x/y are field-frame yards (x +right, y +downfield).
+  function currentPlayers() {
+    const code = state.format, W = state.fieldWidth;
+    if (code === "5v5" && FORMATIONS_5V5[state.formation]) {
+      const f = FORMATIONS_5V5[state.formation];
+      const sx = W / 25;                 // table coords are for a 25-yd-wide field
+      const list = [{ label: "C", role: "center", x: 0, y: 0, color: CENTER_COLOR }];
+      list.push({ label: "QB", role: "qb", x: f.qb.x * sx, y: f.qb.y, color: QB_FILL });
+      f.players.forEach(p => list.push({ label: p.l, role: p.role, x: p.x * sx, y: p.y, color: colorFor(p.l) }));
+      return list;
+    }
+    const fmt = getFormat(code), count = receiverCount(fmt);
+    const pos = placement(state.formation, count, W / 2);
+    const list = [{ label: "C", role: "center", x: 0, y: 0, color: CENTER_COLOR },
+                  { label: "QB", role: "qb", x: 0, y: -5, color: QB_FILL }];
+    currentLabels().forEach((l, i) => list.push({
+      label: l, role: "wr", x: (pos[i] || { x: 0 }).x, y: (pos[i] || { y: 0 }).y, color: REC_COLORS[i]
+    }));
+    return list;
+  }
+  // Players that can run a route (everyone but the QB).
+  function routePlayers() { return currentPlayers().filter(p => p.role !== "qb"); }
+
   // Set state.routes to the formation's defaults (called on size/formation change).
+  // Centre -> No route; RBs -> Flat; the widest WR each side -> Go; the rest -> Slant.
   function resetRoutesToDefaults() {
-    const count = receiverCount(getFormat(state.format));
-    const pos = placement(state.formation, count, state.fieldWidth / 2);
-    const defs = defaultRoutesFor(pos);
-    const labels = currentLabels();
-    const nr = { C: "No route" };          // Centre is eligible but defaults to no route
-    labels.forEach((l, i) => { nr[l] = defs[i] || "Go"; });
+    const players = routePlayers();
+    const wr = players.filter(p => p.role === "wr");
+    let minL = null, maxL = null, minx = Infinity, maxx = -Infinity;
+    wr.forEach(p => {
+      if (p.x < minx) { minx = p.x; minL = p.label; }
+      if (p.x > maxx) { maxx = p.x; maxL = p.label; }
+    });
+    const nr = {};
+    players.forEach(p => {
+      if (p.role === "center") nr[p.label] = "No route";
+      else if (p.role === "rb") nr[p.label] = "Flat";
+      else nr[p.label] = (p.label === minL || p.label === maxL) ? "Go" : "Slant";
+    });
     state.routes = nr;
   }
 
@@ -353,8 +431,6 @@
   }
 
   function render() {
-    const fmt = getFormat(state.format);
-    const count = receiverCount(fmt);
     const W = state.fieldWidth;
     const SVG_W = MARGIN * 2 + W * SCALE;
     const CX = MARGIN + (W / 2) * SCALE;
@@ -366,22 +442,19 @@
     while (field.firstChild) field.removeChild(field.firstChild);
     field.setAttribute("viewBox", "0 0 " + SVG_W + " " + SVG_H);
 
-    // arrowhead markers, one per receiver colour in use
+    const players = currentPlayers();
+
+    // arrowhead markers, one per route-eligible player (in its own colour)
     const defs = el("defs", {});
-    for (let i = 0; i < count; i++) {
+    players.forEach((p, i) => {
+      if (p.role === "qb") return;
       const m = el("marker", {
         id: "arrow-" + i, markerWidth: 7, markerHeight: 7,
         refX: 5.2, refY: 3, orient: "auto", markerUnits: "strokeWidth"
       });
-      m.appendChild(el("path", { d: "M0,0 L6,3 L0,6 Z", fill: REC_COLORS[i] }));
+      m.appendChild(el("path", { d: "M0,0 L6,3 L0,6 Z", fill: p.color }));
       defs.appendChild(m);
-    }
-    const mc = el("marker", {
-      id: "arrow-c", markerWidth: 7, markerHeight: 7,
-      refX: 5.2, refY: 3, orient: "auto", markerUnits: "strokeWidth"
     });
-    mc.appendChild(el("path", { d: "M0,0 L6,3 L0,6 Z", fill: CENTER_COLOR }));
-    defs.appendChild(mc);
     field.appendChild(defs);
 
     // turf + mowing stripes
@@ -400,42 +473,26 @@
     }));
     field.appendChild(el("line", { x1: MARGIN, y1: LOS_Y, x2: SVG_W - MARGIN, y2: LOS_Y, stroke: "var(--chalk)", "stroke-width": 3 }));
 
-    // receivers + routes
-    const positions = placement(state.formation, count, HALF_W);
-    const labels = currentLabels();
-    labels.forEach((label, i) => {
-      const start = positions[i] || { x: 0, y: 0 };
-      const routeName = state.routes[label] || "Go";
+    // routes (every player but the QB; Centre defaults to No route)
+    players.forEach((p, i) => {
+      if (p.role === "qb") return;
+      const routeName = state.routes[p.label] || (p.role === "center" ? "No route" : "Go");
       const pts = ROUTES[routeName];
-      const sign = start.x >= 0 ? 1 : -1;
       if (pts && pts.length >= 2) {
-        const coords = pts.map(p => toSvg(clampX(start.x + sign * p[0]), start.y + p[1]));
+        const sign = p.x >= 0 ? 1 : -1;
+        const coords = pts.map(q => toSvg(clampX(p.x + sign * q[0]), p.y + q[1]));
         const d = coords.map((c, k) => (k ? "L" : "M") + c[0].toFixed(1) + "," + c[1].toFixed(1)).join(" ");
         field.appendChild(el("path", {
-          d: d, fill: "none", stroke: REC_COLORS[i], "stroke-width": 3.4,
+          d: d, fill: "none", stroke: p.color, "stroke-width": 3.4,
           "stroke-linejoin": "round", "stroke-linecap": "round", "marker-end": "url(#arrow-" + i + ")"
         }));
       }
     });
 
-    // Centre route (C is eligible)
-    const cRoute = ROUTES[state.routes["C"] || "No route"];
-    if (cRoute && cRoute.length >= 2) {
-      const coords = cRoute.map(p => toSvg(clampX(p[0]), p[1]));
-      const d = coords.map((c, k) => (k ? "L" : "M") + c[0].toFixed(1) + "," + c[1].toFixed(1)).join(" ");
-      field.appendChild(el("path", {
-        d: d, fill: "none", stroke: CENTER_COLOR, "stroke-width": 3.4,
-        "stroke-linejoin": "round", "stroke-linecap": "round", "marker-end": "url(#arrow-c)"
-      }));
-    }
-
-    // Centre + QB
-    drawPlayer(toSvg(0, 0), "C", "#11271b", "#f4f7f2");
-    drawPlayer(toSvg(0, -5), "QB", "#11271b", "#f4f7f2");
-    // Receiver markers
-    labels.forEach((label, i) => {
-      const start = positions[i] || { x: 0, y: 0 };
-      drawPlayer(toSvg(start.x, start.y), label, REC_COLORS[i], "#10231a");
+    // players (Centre + QB dark; receivers + RBs in their colour)
+    players.forEach(p => {
+      if (p.role === "center" || p.role === "qb") drawPlayer(toSvg(p.x, p.y), p.label, QB_FILL, "#f4f7f2");
+      else drawPlayer(toSvg(p.x, p.y), p.label, p.color, "#10231a");
     });
 
     updatePrintSummary();
@@ -528,8 +585,10 @@
     const dp = defaultPreset(fmt);
     if (dp) { state.presetName = dp.name; state.fieldWidth = dp.width_yards; }
     else { state.presetName = null; state.fieldWidth = customDefaultWidth(fmt); }
-    resetRoutesToDefaults();      // receiver count may have changed
+    state.formation = defaultFormationFor(code);   // formation set depends on size
+    resetRoutesToDefaults();      // receiver count / formation may have changed
     buildFieldSizeSelect();
+    buildFormationButtons();
     buildRouteSelectors();
     render();
   }
@@ -563,10 +622,12 @@
 
   function buildFormationButtons() {
     formationsEl.innerHTML = "";
-    FORMATION_NAMES.forEach(name => {
+    formationsFor(state.format).forEach(name => {
       const b = document.createElement("button");
       b.type = "button";
       b.textContent = name;
+      const tip = formationTip(name);
+      if (tip) b.title = tip;
       b.setAttribute("aria-pressed", String(name === state.formation));
       b.addEventListener("click", () => {
         state.formation = name;
@@ -609,8 +670,12 @@
 
   function buildRouteSelectors() {
     routesEl.innerHTML = "";
-    addRouteRow("C", CENTER_COLOR, "Centre route");
-    currentLabels().forEach((label, i) => addRouteRow(label, REC_COLORS[i], "Receiver " + label + " route"));
+    routePlayers().forEach(p => {
+      const title = p.role === "center" ? "Centre route"
+                  : p.role === "rb" ? (p.label + " route")
+                  : ("Receiver " + p.label + " route");
+      addRouteRow(p.label, p.color, title);
+    });
   }
 
   // ---- Playbook (localStorage) ------------------------------------------
@@ -658,7 +723,8 @@
 
   function openPlay(p) {
     state.format = p.format || "5v5";
-    state.formation = FORMATION_NAMES.indexOf(p.formation) >= 0 ? p.formation : "Spread right";
+    const flist = formationsFor(state.format);
+    state.formation = flist.indexOf(p.formation) >= 0 ? p.formation : defaultFormationFor(state.format);
     const fmt = getFormat(state.format);
     if (p.presetName && presetsFor(fmt).some(x => x.name === p.presetName)) {
       state.presetName = p.presetName;
@@ -671,7 +737,7 @@
     state.fieldWidth = p.fieldWidth || (defaultPreset(fmt) ? defaultPreset(fmt).width_yards : customDefaultWidth(fmt));
     // routes: keep only labels valid for this size, default the rest
     resetRoutesToDefaults();
-    if (p.routes) ["C"].concat(currentLabels()).forEach(l => { if (p.routes[l]) state.routes[l] = p.routes[l]; });
+    if (p.routes) routePlayers().forEach(pl => { if (p.routes[pl.label]) state.routes[pl.label] = p.routes[pl.label]; });
     playNameEl.value = p.name;
     buildTeamSizeSelect();
     buildFieldSizeSelect();
@@ -709,10 +775,10 @@
       state.format + " · " + fieldTxt + " · " + state.formation;
     const list = document.getElementById("printList");
     list.innerHTML = "";
-    ["C"].concat(currentLabels()).forEach(label => {
+    routePlayers().forEach(p => {
       const li = document.createElement("li");
-      const nm = label === "C" ? "C (centre)" : label;
-      li.textContent = nm + " — " + (state.routes[label] || "No route");
+      const nm = p.role === "center" ? "C (centre)" : p.label;
+      li.textContent = nm + " — " + (state.routes[p.label] || "No route");
       list.appendChild(li);
     });
   }

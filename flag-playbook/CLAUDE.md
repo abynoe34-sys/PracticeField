@@ -79,25 +79,31 @@ that block by hand. Scope:
   8v8) plus a **Custom** width. Sizes with no official field yet (4v4, 6v6,
   9v9–12v12) show Custom only, with a "pending" note. Picking a field redraws the
   top-down SVG field to that width (the SVG scales to fit).
-- Two formations, **Spread left** and **Spread right**, that set which side the
-  slot receiver(s) line up on: X and Z stay on the wings and Y (then H, A, … for
-  bigger sizes) slot between the Centre and the near wing on the chosen side — so
-  in 5v5, Y sits between C and X (left) or C and Z (right). Picking one also sets
-  default routes (wings → Go, slot receivers → Slant).
+- **Formations are size-aware.** 5v5 has an explicit catalogue of **11
+  formations** — Spread Right/Left (2x1), Trips Right/Left, Bunch Right/Left,
+  Stack Right/Left, Diamond, Deuce (1 RB) and Heavy (2 RB) — each defined as a
+  fixed player layout (`FORMATIONS_5V5` in `app/index.html`) from
+  `source-data/5v5 Formations.xlsx`. Deuce/Heavy swap a receiver for running
+  backs (route-eligible, own colour), and the QB moves for Diamond/Heavy. All
+  **other sizes** (4v4, 7v7, …) use the two generalised **Spread left / Spread
+  right** placements (X/Z on the wings, slot receivers between the Centre and the
+  near wing). Picking a formation sets default routes (widest WR each side → Go,
+  inner WRs → Slant, RBs → Flat, Centre → No route).
 - Fixed route library (Go, Hitch, Curl, Slant, Out, In, Post, Corner, Flat, No
   route). In/Out/Post/Corner/Flat are relative to the field centre and flip for
   left vs right receivers, using the receiver-relative coordinate convention above.
-- Route dropdowns for the **Centre and every receiver** (the Centre is eligible;
-  it defaults to "No route" and draws in white. The QB is the passer, no route).
-  Routes drawn as coloured arrows (one colour each).
+- Route dropdowns for the **Centre and every non-QB player** (receivers plus any
+  running backs; the Centre defaults to "No route" and draws in white. The QB is
+  the passer, no route). Routes drawn as coloured arrows (one colour each).
 - Name + save a play (stores size, field, formation, routes); playbook list
   (reopen / delete) in `localStorage` (try/catch wrapped). Print styles export the
   field + play name + route list to PDF.
 - Light/dark mode, responsive to mobile, visible keyboard focus.
 
 Deliberately **not** in it: freehand/custom routes, defence, player accounts,
-in-app player view, sharing. The non-5v5 sizes reuse 5v5's generalised formations
-and routes — size-specific playbooks aren't modelled yet.
+in-app player view, sharing. Only 5v5 has its own formation catalogue so far; the
+other sizes still share the two generalised Spread looks — their size-specific
+formations aren't modelled yet.
 
 ## `data/` is generated — never hand-edit it
 
