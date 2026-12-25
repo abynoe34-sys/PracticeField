@@ -102,6 +102,13 @@ that block by hand. Scope:
 - Route dropdowns for the **Centre and every non-QB player** (receivers plus any
   running backs; the Centre defaults to "No route" and draws in white. The QB is
   the passer, no route). Routes drawn as coloured arrows (one colour each).
+- **Hand-drawn routes.** Each player row has a **✎ Draw** button: click it, then
+  click points on the field to trace that player's route (live dashed preview +
+  vertex dots), and **Finish/Enter** to set it (**Esc** cancels). A drawn route
+  is stored as literal field-frame offsets from the player in `state.drawnRoutes`
+  (no left/right mirror — it's exactly what you drew) and shows as **"Drawn ✎"**
+  in that player's dropdown; pick any library route to switch back. Drawn routes
+  save/reopen with the play and work in any formation, Custom included.
 - Name + save a play (stores size, field, formation, routes); playbook list
   (reopen / delete) in `localStorage` (try/catch wrapped). Print styles export the
   field + play name + route list to PDF.
