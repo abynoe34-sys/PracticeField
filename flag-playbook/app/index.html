@@ -125,6 +125,26 @@
   .note.pending { color: #c47d1a; }
   [data-theme="dark"] .note.pending { color: #e2a74a; }
 
+  /* Custom-formation roster controls */
+  .route-row.cust { grid-template-columns: 34px 1fr auto; }
+  .cust-tools { display: flex; gap: 6px; align-items: center; align-self: end; }
+  select.cust-type { width: auto; min-width: 56px; padding: 8px; }
+  .cust-remove {
+    font: inherit; cursor: pointer; border: 1px solid var(--border);
+    background: var(--panel-2); color: var(--muted);
+    border-radius: 8px; width: 34px; height: 38px; line-height: 1; font-size: 1.2rem;
+  }
+  .cust-remove:hover { color: #ff6b6b; border-color: #ff6b6b; }
+  .cust-add { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 2px; }
+  .cust-add-btn {
+    font: inherit; cursor: pointer; border: 1px solid var(--border);
+    background: var(--panel-2); color: var(--text); border-radius: 8px; padding: 8px 12px;
+    font-family: "Barlow Condensed"; text-transform: uppercase; letter-spacing: .3px;
+  }
+  .cust-add-btn:hover:not(:disabled) { border-color: var(--accent); }
+  .cust-add-btn:disabled { opacity: .45; cursor: not-allowed; }
+  .cust-add-note { font-size: .8rem; color: var(--muted); }
+
   .save-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: end; margin-top: 14px; }
   .btn {
     font: inherit; cursor: pointer; border: none; border-radius: 10px;
@@ -465,6 +485,51 @@
     field.addEventListener("pointercancel", end);
   }
 
+  // Roster editing inside a Custom formation (add / remove / change a player's type).
+  const RB_LABELS = ["RB", "HB", "FB", "TB"];
+  function customSkill() { return (state.customPlayers || []).filter(p => p.role === "wr" || p.role === "rb"); }
+  function skillCap() { return getFormat(state.format).players_per_side - 2; }  // field = C + QB + skill
+  function nextLabel(role, exclude) {
+    const pool = role === "rb" ? RB_LABELS : REC_LABELS;
+    const used = (state.customPlayers || []).map(p => p.label).filter(l => l !== exclude);
+    const free = pool.find(l => used.indexOf(l) < 0);
+    if (free) return free;
+    const base = role === "rb" ? "RB" : "R";
+    let k = 1, cand;
+    do { cand = base + k; k++; } while (used.indexOf(cand) >= 0);
+    return cand;
+  }
+  function addCustomPlayer(role) {
+    if (!state.customPlayers || customSkill().length >= skillCap()) return;
+    const label = nextLabel(role);
+    const skill = customSkill();
+    const nrb = skill.filter(p => p.role === "rb").length;
+    const nwr = skill.filter(p => p.role === "wr").length;
+    const spot = role === "rb"
+      ? { x: (nrb % 2 === 0 ? -2.5 : 2.5), y: -6 }   // beside the QB, not on it
+      : { x: (nwr % 2 === 0 ? -8 : 8), y: 0 };
+    state.customPlayers.push({ label: label, role: role, x: clampFieldX(spot.x), y: clampFieldY(spot.y) });
+    state.routes[label] = role === "rb" ? "Flat" : "Go";
+    buildRouteSelectors(); render();
+  }
+  function removeCustomPlayer(i) {
+    const p = state.customPlayers && state.customPlayers[i];
+    if (!p || p.role === "center" || p.role === "qb") return;
+    delete state.routes[p.label];
+    state.customPlayers.splice(i, 1);
+    buildRouteSelectors(); render();
+  }
+  function setCustomType(i, role) {
+    const p = state.customPlayers && state.customPlayers[i];
+    if (!p || (p.role !== "wr" && p.role !== "rb") || p.role === role) return;
+    const oldLabel = p.label, newLabel = nextLabel(role, oldLabel);
+    const r = state.routes[oldLabel];
+    delete state.routes[oldLabel];
+    p.label = newLabel; p.role = role;
+    state.routes[newLabel] = r || (role === "rb" ? "Flat" : "Go");
+    buildRouteSelectors(); render();
+  }
+
   // Set state.routes to the formation's defaults (called on size/formation change).
   // Centre -> No route; RBs -> Flat; the widest WR each side -> Go; the rest -> Slant.
   function resetRoutesToDefaults() {
@@ -743,16 +808,69 @@
     wrap.appendChild(lab); wrap.appendChild(sel);
     row.appendChild(chip); row.appendChild(wrap);
     routesEl.appendChild(row);
+    return row;
   }
 
+  // In Custom mode, each skill player also gets a type toggle (WR/RB) and a remove button.
+  function appendCustomControls(row, i, p) {
+    row.classList.add("cust");
+    const tools = document.createElement("div");
+    tools.className = "cust-tools";
+    const typeSel = document.createElement("select");
+    typeSel.className = "cust-type";
+    typeSel.setAttribute("aria-label", "Player type for " + p.label);
+    [["wr", "WR"], ["rb", "RB"]].forEach(([v, t]) => {
+      const o = document.createElement("option");
+      o.value = v; o.textContent = t; if (p.role === v) o.selected = true;
+      typeSel.appendChild(o);
+    });
+    typeSel.addEventListener("change", () => setCustomType(i, typeSel.value));
+    const rm = document.createElement("button");
+    rm.type = "button"; rm.className = "cust-remove"; rm.textContent = "\u00d7";
+    rm.title = "Remove " + p.label; rm.setAttribute("aria-label", "Remove " + p.label);
+    rm.addEventListener("click", () => removeCustomPlayer(i));
+    tools.appendChild(typeSel); tools.appendChild(rm);
+    row.appendChild(tools);
+  }
+
+  function appendAddControls() {
+    const cap = skillCap(), have = customSkill().length, atCap = have >= cap;
+    const wrap = document.createElement("div");
+    wrap.className = "cust-add";
+    const mk = (text, role) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "cust-add-btn"; b.textContent = text;
+      b.disabled = atCap;
+      b.addEventListener("click", () => addCustomPlayer(role));
+      return b;
+    };
+    wrap.appendChild(mk("+ Receiver", "wr"));
+    wrap.appendChild(mk("+ Back", "rb"));
+    const note = document.createElement("span");
+    note.className = "cust-add-note";
+    note.textContent = atCap ? ("Max " + cap + " players on the field") : (have + " of " + cap + " players");
+    wrap.appendChild(note);
+    routesEl.appendChild(wrap);
+  }
+
+  function routeRowTitle(p) {
+    return p.role === "center" ? "Centre route"
+         : p.role === "rb" ? (p.label + " route")
+         : ("Receiver " + p.label + " route");
+  }
   function buildRouteSelectors() {
     routesEl.innerHTML = "";
-    routePlayers().forEach(p => {
-      const title = p.role === "center" ? "Centre route"
-                  : p.role === "rb" ? (p.label + " route")
-                  : ("Receiver " + p.label + " route");
-      addRouteRow(p.label, p.color, title);
-    });
+    if (state.formation === CUSTOM_FORMATION && state.customPlayers) {
+      state.customPlayers.forEach((p, i) => {
+        if (p.role === "qb") return;
+        const color = p.role === "center" ? CENTER_COLOR : colorFor(p.label);
+        const row = addRouteRow(p.label, color, routeRowTitle(p));
+        if (p.role === "wr" || p.role === "rb") appendCustomControls(row, i, p);
+      });
+      appendAddControls();
+      return;
+    }
+    routePlayers().forEach(p => addRouteRow(p.label, p.color, routeRowTitle(p)));
   }
 
   // ---- Playbook (localStorage) ------------------------------------------

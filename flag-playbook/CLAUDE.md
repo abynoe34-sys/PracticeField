@@ -90,7 +90,10 @@ that block by hand. Scope:
   near wing). Picking a formation sets default routes (widest WR each side → Go,
   inner WRs → Slant, RBs → Flat, Centre → No route). Every size also offers a
   **Custom** formation: it seeds from the current look, then you **drag any
-  player** to place it freely (routes follow, positions clamp to the field).
+  player** to place it freely (routes follow, positions clamp to the field). In
+  Custom you can also **edit the roster** — add or remove skill players and
+  switch any of them between **receiver and back** (WR/RB toggle + × per row,
+  plus "+ Receiver" / "+ Back"), capped at `players_per_side − 2` on the field.
   Custom layouts are stored per player (`state.customPlayers`) and save/reopen
   with the play.
 - Fixed route library (Go, Hitch, Curl, Slant, Out, In, Post, Corner, Flat, No
