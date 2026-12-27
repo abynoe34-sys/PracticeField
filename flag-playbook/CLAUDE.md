@@ -104,7 +104,8 @@ that block by hand. Scope:
   the passer, no route). Routes drawn as coloured arrows (one colour each).
 - **Hand-drawn routes.** Each player row has a **✎ Draw** button: click it, then
   click points on the field to trace that player's route (live dashed preview +
-  vertex dots), and **Finish/Enter** to set it (**Esc** cancels). A drawn route
+  vertex dots), and **double-click / Finish / Enter** to set it (**Esc**
+  cancels). A drawn route
   is stored as literal field-frame offsets from the player in `state.drawnRoutes`
   (no left/right mirror — it's exactly what you drew) and shows as **"Drawn ✎"**
   in that player's dropdown; pick any library route to switch back. Drawn routes

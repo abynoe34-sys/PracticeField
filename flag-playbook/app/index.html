@@ -581,7 +581,14 @@
     field.addEventListener("pointerdown", (ev) => {
       if (!drawState) return;
       ev.preventDefault();
-      const f = clientToField(ev); if (f) addDrawPoint(f);
+      const f = clientToField(ev); if (!f) return;
+      const fx = clampFieldX(f.x), fy = clampFieldY(f.y), now = Date.now();
+      // a second click in the same spot soon after the last = double-click to finish
+      if (drawState._t && (now - drawState._t) < 350 &&
+          Math.hypot(fx - drawState._x, fy - drawState._y) < 1.0 &&
+          drawState.pts.length >= 2) { finishDraw(); return; }
+      drawState._t = now; drawState._x = fx; drawState._y = fy;
+      addDrawPoint(f);
     });
     field.addEventListener("pointermove", (ev) => {
       if (!drawState) return;
@@ -981,7 +988,7 @@
     if (drawState) {
       const banner = document.createElement("div");
       banner.className = "draw-banner";
-      banner.textContent = "Drawing " + drawState.label + "'s route — click points on the field. Finish (or Enter) to set, Esc to cancel.";
+      banner.textContent = "Drawing " + drawState.label + "'s route — click points on the field. Double-click (or Finish / Enter) to set, Esc to cancel.";
       routesEl.appendChild(banner);
     }
     if (state.formation === CUSTOM_FORMATION && state.customPlayers) {
