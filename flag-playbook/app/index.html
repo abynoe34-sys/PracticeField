@@ -337,15 +337,92 @@
     "Heavy (2 RB)": { tip: "1 WR + 2 RB — run-heavy / misdirection", qb: { x: 0, y: -2 }, players: [
       { l: "X", role: "wr", x: -10.5, y: 0 }, { l: "FB", role: "rb", x: -2.2, y: -5.5 }, { l: "HB", role: "rb", x: 2.2, y: -5.5 } ] }
   };
-  const FIVE_NAMES = Object.keys(FORMATIONS_5V5);
+
+  // ---- 4v4 formations (from "4v4 Formations.xlsx") ----------------------
+  // Two skill players (X, Z) + Centre + QB. Coords for a 20-yd-wide field.
+  const FORMATIONS_4V4 = {
+    "Spread": { tip: "Balanced — split wide (base)", qb: { x: 0, y: -5 }, players: [
+      { l: "X", role: "wr", x: -8.5, y: 0 }, { l: "Z", role: "wr", x: 8.5, y: 0 } ] },
+    "Twins Right": { tip: "Both receivers right — flood / rubs", qb: { x: 0, y: -5 }, players: [
+      { l: "X", role: "wr", x: 4, y: 0 }, { l: "Z", role: "wr", x: 8.5, y: 0 } ] },
+    "Twins Left": { tip: "Both receivers left — flood / rubs", qb: { x: 0, y: -5 }, players: [
+      { l: "X", role: "wr", x: -8.5, y: 0 }, { l: "Z", role: "wr", x: -4, y: 0 } ] },
+    "Stack Right": { tip: "Stacked right — switch releases", qb: { x: 0, y: -5 }, players: [
+      { l: "X", role: "wr", x: 7, y: 0 }, { l: "Z", role: "wr", x: 7, y: -2 } ] },
+    "Stack Left": { tip: "Stacked left — switch releases", qb: { x: 0, y: -5 }, players: [
+      { l: "X", role: "wr", x: -7, y: 0 }, { l: "Z", role: "wr", x: -7, y: -2 } ] },
+    "Bunch": { tip: "Tight to centre — traffic / picks", qb: { x: 0, y: -5 }, players: [
+      { l: "X", role: "wr", x: -2.2, y: 0 }, { l: "Z", role: "wr", x: 2.2, y: 0 } ] },
+    "Strong (1 RB)": { tip: "1 back + 1 wide — run / play-action", qb: { x: 0, y: -5 }, players: [
+      { l: "Z", role: "wr", x: 8.5, y: 0 }, { l: "X", role: "rb", x: 0, y: -7.5 } ] },
+    "Split Backs": { tip: "Two backs — pitch / misdirection", qb: { x: 0, y: -5 }, players: [
+      { l: "X", role: "rb", x: -3, y: -6.5 }, { l: "Z", role: "rb", x: 3, y: -6.5 } ] },
+    "Goal Line": { tip: "Goal line — tight on the line", qb: { x: 0, y: -4 }, players: [
+      { l: "X", role: "wr", x: -3, y: 0 }, { l: "Z", role: "wr", x: 3, y: 0 } ] }
+  };
+
+  // ---- 6v6 formations (from "6v6 Formations.xlsx") ----------------------
+  // Four skill players (X, Y, Z, H) + Centre + QB. Coords for a 28-yd-wide field.
+  const FORMATIONS_6V6 = {
+    "Spread (2x2)": { tip: "2x2 empty — 4 receivers, balanced", qb: { x: 0, y: -5 }, players: [
+      { l: "X", role: "wr", x: -12, y: 0 }, { l: "Y", role: "wr", x: -5, y: 0 },
+      { l: "H", role: "wr", x: 5, y: 0 }, { l: "Z", role: "wr", x: 12, y: 0 } ] },
+    "Pro Twins Right": { tip: "2x1 + back, strong right — run / PA", qb: { x: 0, y: -5 }, players: [
+      { l: "X", role: "wr", x: -12, y: 0 }, { l: "Y", role: "wr", x: 6, y: 0 },
+      { l: "Z", role: "wr", x: 12, y: 0 }, { l: "H", role: "rb", x: 0, y: -7 } ] },
+    "Pro Twins Left": { tip: "2x1 + back, strong left — run / PA", qb: { x: 0, y: -5 }, players: [
+      { l: "X", role: "wr", x: 12, y: 0 }, { l: "Y", role: "wr", x: -6, y: 0 },
+      { l: "Z", role: "wr", x: -12, y: 0 }, { l: "H", role: "rb", x: 0, y: -7 } ] },
+    "Trips Right": { tip: "3x1 overload right — flood", qb: { x: 0, y: -5 }, players: [
+      { l: "X", role: "wr", x: -12, y: 0 }, { l: "H", role: "wr", x: 4.5, y: 0 },
+      { l: "Y", role: "wr", x: 8, y: 0 }, { l: "Z", role: "wr", x: 12, y: 0 } ] },
+    "Trips Left": { tip: "3x1 overload left — flood", qb: { x: 0, y: -5 }, players: [
+      { l: "X", role: "wr", x: 12, y: 0 }, { l: "H", role: "wr", x: -4.5, y: 0 },
+      { l: "Y", role: "wr", x: -8, y: 0 }, { l: "Z", role: "wr", x: -12, y: 0 } ] },
+    "Bunch Right": { tip: "Bunch right — rubs / picks", qb: { x: 0, y: -5 }, players: [
+      { l: "X", role: "wr", x: -12, y: 0 }, { l: "Y", role: "wr", x: 7, y: 0 },
+      { l: "Z", role: "wr", x: 9.2, y: -1.4 }, { l: "H", role: "wr", x: 4.8, y: -1.4 } ] },
+    "Bunch Left": { tip: "Bunch left — rubs / picks", qb: { x: 0, y: -5 }, players: [
+      { l: "X", role: "wr", x: 12, y: 0 }, { l: "Y", role: "wr", x: -7, y: 0 },
+      { l: "Z", role: "wr", x: -4.8, y: -1.4 }, { l: "H", role: "wr", x: -9.2, y: -1.4 } ] },
+    "Quads Right": { tip: "4x1 — empty, overload right", qb: { x: 0, y: -5 }, players: [
+      { l: "Z", role: "wr", x: 3, y: 0 }, { l: "H", role: "wr", x: 6.5, y: 0 },
+      { l: "Y", role: "wr", x: 10, y: 0 }, { l: "X", role: "wr", x: 13, y: 0 } ] },
+    "Quads Left": { tip: "4x1 — empty, overload left", qb: { x: 0, y: -5 }, players: [
+      { l: "Z", role: "wr", x: -3, y: 0 }, { l: "H", role: "wr", x: -6.5, y: 0 },
+      { l: "Y", role: "wr", x: -10, y: 0 }, { l: "X", role: "wr", x: -13, y: 0 } ] },
+    "Double Stack": { tip: "Twin stacks — beat press both sides", qb: { x: 0, y: -5 }, players: [
+      { l: "X", role: "wr", x: -11, y: 0 }, { l: "Y", role: "wr", x: -11, y: -2 },
+      { l: "Z", role: "wr", x: 11, y: 0 }, { l: "H", role: "wr", x: 11, y: -2 } ] },
+    "I-Form (2 RB)": { tip: "I-backfield — power run / PA", qb: { x: 0, y: -4 }, players: [
+      { l: "X", role: "wr", x: -12, y: 0 }, { l: "Z", role: "wr", x: 12, y: 0 },
+      { l: "Y", role: "rb", x: 0, y: -6 }, { l: "H", role: "rb", x: 0, y: -7.5 } ] },
+    "Split Backs (2 RB)": { tip: "Split backs — dual pitch / reverse", qb: { x: 0, y: -5 }, players: [
+      { l: "X", role: "wr", x: -12, y: 0 }, { l: "Z", role: "wr", x: 12, y: 0 },
+      { l: "H", role: "rb", x: -3, y: -6.5 }, { l: "Y", role: "rb", x: 3, y: -6.5 } ] },
+    "Goal Line": { tip: "Goal line — 5 across", qb: { x: 0, y: -4 }, players: [
+      { l: "X", role: "wr", x: -12, y: 0 }, { l: "Y", role: "wr", x: -2.5, y: 0 },
+      { l: "H", role: "wr", x: 2.5, y: 0 }, { l: "Z", role: "wr", x: 12, y: 0 } ] }
+  };
+
   const CUSTOM_FORMATION = "Custom";
+  // Sizes with an explicit formation catalogue, and the field width their coords
+  // were authored for (player coords scale with the chosen field width).
+  const EXPLICIT_FORMATIONS = { "4v4": FORMATIONS_4V4, "5v5": FORMATIONS_5V5, "6v6": FORMATIONS_6V6 };
+  const TABLE_WIDTH = { "4v4": 20, "5v5": 25, "6v6": 28 };
+  function explicitFor(code) { return EXPLICIT_FORMATIONS[code] || null; }
   function formationsFor(code) {
-    return (code === "5v5" ? FIVE_NAMES : GEN_FORMATIONS).concat([CUSTOM_FORMATION]);
+    const t = explicitFor(code);
+    return (t ? Object.keys(t) : GEN_FORMATIONS).concat([CUSTOM_FORMATION]);
   }
-  function defaultFormationFor(code) { return code === "5v5" ? "Spread Right" : "Spread right"; }
+  function defaultFormationFor(code) {
+    const t = explicitFor(code);
+    return t ? Object.keys(t)[0] : "Spread right";
+  }
   function formationTip(name) {
     if (name === CUSTOM_FORMATION) return "Drag players anywhere to build your own look";
-    return (state.format === "5v5" && FORMATIONS_5V5[name]) ? FORMATIONS_5V5[name].tip : "";
+    const t = explicitFor(state.format);
+    return (t && t[name]) ? t[name].tip : "";
   }
 
   const STORE_KEY = "flagPlaybook_v1";
@@ -428,9 +505,10 @@
         color: p.role === "center" ? CENTER_COLOR : p.role === "qb" ? QB_FILL : colorFor(p.label)
       }));
     }
-    if (code === "5v5" && FORMATIONS_5V5[state.formation]) {
-      const f = FORMATIONS_5V5[state.formation];
-      const sx = W / 25;                 // table coords are for a 25-yd-wide field
+    const table = explicitFor(code);
+    if (table && table[state.formation]) {
+      const f = table[state.formation];
+      const sx = W / (TABLE_WIDTH[code] || 25);   // table coords scale with field width
       const list = [{ label: "C", role: "center", x: 0, y: 0, color: CENTER_COLOR }];
       list.push({ label: "QB", role: "qb", x: f.qb.x * sx, y: f.qb.y, color: QB_FILL });
       f.players.forEach(p => list.push({ label: p.l, role: p.role, x: p.x * sx, y: p.y, color: colorFor(p.l) }));
