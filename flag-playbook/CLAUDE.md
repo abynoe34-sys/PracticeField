@@ -90,9 +90,9 @@ that block by hand. Scope:
   has **9** (Spread, Twins R/L, Stack R/L, Bunch, Strong (1 RB), Split Backs,
   Goal Line); 6v6 has **13** (Spread 2x2, Pro Twins R/L, Trips R/L, Bunch R/L,
   Quads R/L, Double Stack, I-Form (2 RB), Split Backs (2 RB), Goal Line); 7v7 has
-  **9** (Spread 2x2, Empty 3x2, Trips Right, Trey, Bunch Right, Quads Right,
-  Double Stack, I-Form (2 RB), Goal Line) with X/Y/Z/H/A — the 7v7 sheet's "F"
-  is this app's 5th label "A". The source
+  **13** (Spread 2x2, Empty R/L, Trips R/L, Bunch R/L, Quads R/L, Double Stack,
+  Trey, I-Form (2 RB), Goal Line) with X/Y/Z/H/**F** — this app keeps the 7v7
+  sheet's own 5th label "F" (not the generic "A"). The source
   sheets are descriptive (names, categories, LOS diagrams, no coordinates), so
   the coordinate layouts are an interpretation of them; the sheets' defensive
   alignments and situational matrices are out of scope. Backfield looks swap a

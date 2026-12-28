@@ -413,7 +413,11 @@
       { l: "X", role: "wr", x: -17, y: 0 }, { l: "H", role: "wr", x: -7, y: 0 },
       { l: "Y", role: "wr", x: 7, y: 0 }, { l: "Z", role: "wr", x: 17, y: 0 },
       { l: "F", role: "rb", x: 0, y: -7 } ] },
-    "Empty 3x2": { tip: "Empty 3x2 — 5 wide, pure pass", qb: { x: 0, y: -5 }, players: [
+    "Empty Right": { tip: "Empty 3x2 right — 5 wide, pure pass", qb: { x: 0, y: -5 }, players: [
+      { l: "X", role: "wr", x: 17, y: 0 }, { l: "H", role: "wr", x: 11, y: 0 },
+      { l: "F", role: "wr", x: 5, y: 0 }, { l: "Y", role: "wr", x: -8, y: 0 },
+      { l: "Z", role: "wr", x: -17, y: 0 } ] },
+    "Empty Left": { tip: "Empty 3x2 left — 5 wide, pure pass", qb: { x: 0, y: -5 }, players: [
       { l: "X", role: "wr", x: -17, y: 0 }, { l: "H", role: "wr", x: -11, y: 0 },
       { l: "F", role: "wr", x: -5, y: 0 }, { l: "Y", role: "wr", x: 8, y: 0 },
       { l: "Z", role: "wr", x: 17, y: 0 } ] },
@@ -421,22 +425,34 @@
       { l: "X", role: "wr", x: -17, y: 0 }, { l: "H", role: "wr", x: 5, y: 0 },
       { l: "Y", role: "wr", x: 10, y: 0 }, { l: "Z", role: "wr", x: 16, y: 0 },
       { l: "F", role: "rb", x: 2.5, y: -5.5 } ] },
-    "Trey": { tip: "Trey — TE + twins + 2 backs (PA)", qb: { x: 0, y: -5 }, players: [
-      { l: "X", role: "wr", x: -17, y: 0 }, { l: "Y", role: "wr", x: 3, y: 0 },
-      { l: "Z", role: "wr", x: 16, y: 0 }, { l: "H", role: "rb", x: 4, y: -5 },
-      { l: "F", role: "rb", x: 0, y: -7.5 } ] },
+    "Trips Left": { tip: "Trips left + back — flood / iso X", qb: { x: 0, y: -5 }, players: [
+      { l: "X", role: "wr", x: 17, y: 0 }, { l: "H", role: "wr", x: -5, y: 0 },
+      { l: "Y", role: "wr", x: -10, y: 0 }, { l: "Z", role: "wr", x: -16, y: 0 },
+      { l: "F", role: "rb", x: -2.5, y: -5.5 } ] },
     "Bunch Right": { tip: "Bunch right + back — rubs / picks", qb: { x: 0, y: -5 }, players: [
       { l: "X", role: "wr", x: -17, y: 0 }, { l: "H", role: "wr", x: 6, y: 0 },
       { l: "Z", role: "wr", x: 8.4, y: -1.4 }, { l: "Y", role: "wr", x: 4, y: -1.4 },
       { l: "F", role: "rb", x: 2.5, y: -5.5 } ] },
+    "Bunch Left": { tip: "Bunch left + back — rubs / picks", qb: { x: 0, y: -5 }, players: [
+      { l: "X", role: "wr", x: 17, y: 0 }, { l: "H", role: "wr", x: -6, y: 0 },
+      { l: "Z", role: "wr", x: -8.4, y: -1.4 }, { l: "Y", role: "wr", x: -4, y: -1.4 },
+      { l: "F", role: "rb", x: -2.5, y: -5.5 } ] },
     "Quads Right": { tip: "Quads right — empty, overload", qb: { x: 0, y: -5 }, players: [
       { l: "X", role: "wr", x: -17, y: 0 }, { l: "F", role: "wr", x: 4, y: 0 },
       { l: "H", role: "wr", x: 8, y: 0 }, { l: "Y", role: "wr", x: 12, y: 0 },
       { l: "Z", role: "wr", x: 16.5, y: 0 } ] },
-    "Double Stack": { tip: "Twin stacks + back — beat press", qb: { x: 0, y: -5 }, players: [
+    "Quads Left": { tip: "Quads left — empty, overload", qb: { x: 0, y: -5 }, players: [
+      { l: "X", role: "wr", x: 17, y: 0 }, { l: "F", role: "wr", x: -4, y: 0 },
+      { l: "H", role: "wr", x: -8, y: 0 }, { l: "Y", role: "wr", x: -12, y: 0 },
+      { l: "Z", role: "wr", x: -16.5, y: 0 } ] },
+    "Double Stack": { tip: "Twin stacks + back behind Q — beat press", qb: { x: 0, y: -5 }, players: [
       { l: "X", role: "wr", x: -16, y: 0 }, { l: "H", role: "wr", x: -16, y: -2 },
       { l: "Z", role: "wr", x: 16, y: 0 }, { l: "Y", role: "wr", x: 16, y: -2 },
-      { l: "F", role: "rb", x: 2.5, y: -5.5 } ] },
+      { l: "F", role: "rb", x: 0, y: -7 } ] },
+    "Trey": { tip: "Trey — TE + twins + 2 backs (PA)", qb: { x: 0, y: -5 }, players: [
+      { l: "X", role: "wr", x: -17, y: 0 }, { l: "Y", role: "wr", x: 3, y: 0 },
+      { l: "Z", role: "wr", x: 16, y: 0 }, { l: "H", role: "rb", x: 4, y: -5 },
+      { l: "F", role: "rb", x: 0, y: -7.5 } ] },
     "I-Form (2 RB)": { tip: "I-formation — power run / PA", qb: { x: 0, y: -4 }, players: [
       { l: "X", role: "wr", x: -17, y: 0 }, { l: "Y", role: "wr", x: 3, y: 0 },
       { l: "Z", role: "wr", x: 16, y: 0 }, { l: "F", role: "rb", x: 0, y: -6 },
