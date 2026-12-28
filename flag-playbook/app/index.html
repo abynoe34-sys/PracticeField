@@ -583,9 +583,9 @@
       ev.preventDefault();
       const f = clientToField(ev); if (!f) return;
       const fx = clampFieldX(f.x), fy = clampFieldY(f.y), now = Date.now();
-      // a second click in the same spot soon after the last = double-click to finish
-      if (drawState._t && (now - drawState._t) < 350 &&
-          Math.hypot(fx - drawState._x, fy - drawState._y) < 1.0 &&
+      // a second click in roughly the same spot soon after the last = double-click to finish
+      if (drawState._t && (now - drawState._t) < 600 &&
+          Math.hypot(fx - drawState._x, fy - drawState._y) < 1.6 &&
           drawState.pts.length >= 2) { finishDraw(); return; }
       drawState._t = now; drawState._x = fx; drawState._y = fy;
       addDrawPoint(f);
