@@ -405,11 +405,53 @@
       { l: "H", role: "wr", x: 2.5, y: 0 }, { l: "Z", role: "wr", x: 12, y: 0 } ] }
   };
 
+  // ---- 7v7 formations (from "7v7 Formations.xlsx") ----------------------
+  // Five skill players (X, Y, Z, H, A — the sheet's "F" is this app's "A") +
+  // Centre + QB. Coords for a 40-yd-wide field (the NFHS default preset).
+  const FORMATIONS_7V7 = {
+    "Spread 2x2": { tip: "2x2 + back — balanced / RPO", qb: { x: 0, y: -5 }, players: [
+      { l: "X", role: "wr", x: -17, y: 0 }, { l: "H", role: "wr", x: -7, y: 0 },
+      { l: "Y", role: "wr", x: 7, y: 0 }, { l: "Z", role: "wr", x: 17, y: 0 },
+      { l: "A", role: "rb", x: 2.5, y: -6 } ] },
+    "Empty 3x2": { tip: "Empty 3x2 — 5 wide, pure pass", qb: { x: 0, y: -5 }, players: [
+      { l: "X", role: "wr", x: -17, y: 0 }, { l: "H", role: "wr", x: -11, y: 0 },
+      { l: "A", role: "wr", x: -5, y: 0 }, { l: "Y", role: "wr", x: 8, y: 0 },
+      { l: "Z", role: "wr", x: 17, y: 0 } ] },
+    "Trips Right": { tip: "Trips right + back — flood / iso X", qb: { x: 0, y: -5 }, players: [
+      { l: "X", role: "wr", x: -17, y: 0 }, { l: "H", role: "wr", x: 5, y: 0 },
+      { l: "Y", role: "wr", x: 10, y: 0 }, { l: "Z", role: "wr", x: 16, y: 0 },
+      { l: "A", role: "rb", x: 2.5, y: -5.5 } ] },
+    "Trey": { tip: "Trey — TE + twins + 2 backs (PA)", qb: { x: 0, y: -5 }, players: [
+      { l: "X", role: "wr", x: -17, y: 0 }, { l: "Y", role: "wr", x: 3, y: 0 },
+      { l: "Z", role: "wr", x: 16, y: 0 }, { l: "H", role: "rb", x: 4, y: -5 },
+      { l: "A", role: "rb", x: 0, y: -7.5 } ] },
+    "Bunch Right": { tip: "Bunch right + back — rubs / picks", qb: { x: 0, y: -5 }, players: [
+      { l: "X", role: "wr", x: -17, y: 0 }, { l: "H", role: "wr", x: 6, y: 0 },
+      { l: "Z", role: "wr", x: 8.4, y: -1.4 }, { l: "Y", role: "wr", x: 4, y: -1.4 },
+      { l: "A", role: "rb", x: 2.5, y: -5.5 } ] },
+    "Quads Right": { tip: "Quads right — empty, overload", qb: { x: 0, y: -5 }, players: [
+      { l: "X", role: "wr", x: -17, y: 0 }, { l: "A", role: "wr", x: 4, y: 0 },
+      { l: "H", role: "wr", x: 8, y: 0 }, { l: "Y", role: "wr", x: 12, y: 0 },
+      { l: "Z", role: "wr", x: 16.5, y: 0 } ] },
+    "Double Stack": { tip: "Twin stacks + back — beat press", qb: { x: 0, y: -5 }, players: [
+      { l: "X", role: "wr", x: -16, y: 0 }, { l: "H", role: "wr", x: -16, y: -2 },
+      { l: "Z", role: "wr", x: 16, y: 0 }, { l: "Y", role: "wr", x: 16, y: -2 },
+      { l: "A", role: "rb", x: 2.5, y: -5.5 } ] },
+    "I-Form (2 RB)": { tip: "I-formation — power run / PA", qb: { x: 0, y: -4 }, players: [
+      { l: "X", role: "wr", x: -17, y: 0 }, { l: "Y", role: "wr", x: 3, y: 0 },
+      { l: "Z", role: "wr", x: 16, y: 0 }, { l: "A", role: "rb", x: 0, y: -6 },
+      { l: "H", role: "rb", x: 0, y: -7.5 } ] },
+    "Goal Line": { tip: "Goal line — compressed, 5 eligible", qb: { x: 0, y: -4 }, players: [
+      { l: "X", role: "wr", x: -17, y: 0 }, { l: "H", role: "wr", x: -3, y: 0 },
+      { l: "Y", role: "wr", x: 3, y: 0 }, { l: "Z", role: "wr", x: 17, y: 0 },
+      { l: "A", role: "rb", x: 2.5, y: -5 } ] }
+  };
+
   const CUSTOM_FORMATION = "Custom";
   // Sizes with an explicit formation catalogue, and the field width their coords
   // were authored for (player coords scale with the chosen field width).
-  const EXPLICIT_FORMATIONS = { "4v4": FORMATIONS_4V4, "5v5": FORMATIONS_5V5, "6v6": FORMATIONS_6V6 };
-  const TABLE_WIDTH = { "4v4": 20, "5v5": 25, "6v6": 28 };
+  const EXPLICIT_FORMATIONS = { "4v4": FORMATIONS_4V4, "5v5": FORMATIONS_5V5, "6v6": FORMATIONS_6V6, "7v7": FORMATIONS_7V7 };
+  const TABLE_WIDTH = { "4v4": 20, "5v5": 25, "6v6": 28, "7v7": 40 };
   function explicitFor(code) { return EXPLICIT_FORMATIONS[code] || null; }
   function formationsFor(code) {
     const t = explicitFor(code);

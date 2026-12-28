@@ -79,22 +79,25 @@ that block by hand. Scope:
   8v8) plus a **Custom** width. Sizes with no official field yet (4v4, 6v6,
   9v9–12v12) show Custom only, with a "pending" note. Picking a field redraws the
   top-down SVG field to that width (the SVG scales to fit).
-- **Formations are size-aware.** 4v4, 5v5 and 6v6 each have an explicit
+- **Formations are size-aware.** 4v4, 5v5, 6v6 and 7v7 each have an explicit
   catalogue of fixed player layouts (`FORMATIONS_4V4`, `FORMATIONS_5V5`,
-  `FORMATIONS_6V6` in `app/index.html`, from the matching
+  `FORMATIONS_6V6`, `FORMATIONS_7V7` in `app/index.html`, from the matching
   `source-data/*v* Formations.xlsx`); `EXPLICIT_FORMATIONS` maps size → catalogue
   and `TABLE_WIDTH` gives the field width each table's coords were authored for
-  (4v4 = 20 yd, 5v5 = 25 yd, 6v6 = 28 yd — coords scale with the chosen field
-  width). 5v5 has **11** (Spread Right/Left (2x1), Trips Right/Left, Bunch
-  Right/Left, Stack Right/Left, Diamond, Deuce (1 RB), Heavy (2 RB)); 4v4 has
-  **9** (Spread, Twins R/L, Stack R/L, Bunch, Strong (1 RB), Split Backs, Goal
-  Line); 6v6 has **13** (Spread 2x2, Pro Twins R/L, Trips R/L, Bunch R/L, Quads
-  R/L, Double Stack, I-Form (2 RB), Split Backs (2 RB), Goal Line). The source
+  (4v4 = 20 yd, 5v5 = 25 yd, 6v6 = 28 yd, 7v7 = 40 yd — coords scale with the
+  chosen field width). 5v5 has **11** (Spread Right/Left (2x1), Trips Right/Left,
+  Bunch Right/Left, Stack Right/Left, Diamond, Deuce (1 RB), Heavy (2 RB)); 4v4
+  has **9** (Spread, Twins R/L, Stack R/L, Bunch, Strong (1 RB), Split Backs,
+  Goal Line); 6v6 has **13** (Spread 2x2, Pro Twins R/L, Trips R/L, Bunch R/L,
+  Quads R/L, Double Stack, I-Form (2 RB), Split Backs (2 RB), Goal Line); 7v7 has
+  **9** (Spread 2x2, Empty 3x2, Trips Right, Trey, Bunch Right, Quads Right,
+  Double Stack, I-Form (2 RB), Goal Line) with X/Y/Z/H/A — the 7v7 sheet's "F"
+  is this app's 5th label "A". The source
   sheets are descriptive (names, categories, LOS diagrams, no coordinates), so
   the coordinate layouts are an interpretation of them; the sheets' defensive
   alignments and situational matrices are out of scope. Backfield looks swap a
   receiver for a route-eligible running back (`role: "rb"`, default Flat), and
-  the QB moves for under-centre/I looks. All **other sizes** (7v7, 8v8, 9v9+)
+  the QB moves for under-centre/I looks. All **other sizes** (8v8, 9v9+)
   use the two generalised **Spread left / Spread right** placements (X/Z on the
   wings, slot receivers between the Centre and the near wing). Picking a
   formation sets default routes (widest WR each side → Go,
@@ -126,9 +129,9 @@ that block by hand. Scope:
 - Light/dark mode, responsive to mobile, visible keyboard focus.
 
 Deliberately **not** in it: defence, player accounts, in-app player view,
-sharing. 4v4, 5v5 and 6v6 have their own formation catalogues; the remaining
-sizes (7v7, 8v8, 9v9+) still share the two generalised Spread looks — their
-size-specific formations aren't modelled yet.
+sharing. 4v4, 5v5, 6v6 and 7v7 have their own formation catalogues; the
+remaining sizes (8v8, 9v9+) still share the two generalised Spread looks —
+their size-specific formations aren't modelled yet.
 
 ## `data/` is generated — never hand-edit it
 
