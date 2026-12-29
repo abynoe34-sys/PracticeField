@@ -315,6 +315,9 @@
   const FORMATS = APP_DATA.formats || [];
   const ROUTES = APP_DATA.routes || {};
   const ROUTE_NAMES = Object.keys(ROUTES);
+  // Routes that break either way: drawn as a shared stem plus an arm to each of
+  // the path's last two points, so an arrowhead shows on both ends.
+  const TWO_WAY = { "Option/Choice": true };
   const GEN_FORMATIONS = ["Spread left", "Spread right"]; // non-5v5 sizes
 
   // Receiver labels + colours (Centre is always "C"); up to 10 receivers (12v12).
@@ -893,10 +896,20 @@
       const pts = ROUTES[routeName];
       if (pts && pts.length >= 2) {
         const sign = p.x >= 0 ? 1 : -1;
-        const coords = pts.map(q => toSvg(clampX(p.x + sign * q[0]), p.y + q[1]));
-        field.appendChild(el("path", { d: pathD(coords), fill: "none", stroke: p.color,
-          "stroke-width": 3.4, "stroke-linejoin": "round", "stroke-linecap": "round",
+        const sv = q => toSvg(clampX(p.x + sign * q[0]), p.y + q[1]);
+        const arm = (coords) => field.appendChild(el("path", { d: pathD(coords),
+          fill: "none", stroke: p.color, "stroke-width": 3.4,
+          "stroke-linejoin": "round", "stroke-linecap": "round",
           "marker-end": "url(#arrow-" + i + ")" }));
+        if (TWO_WAY[routeName] && pts.length >= 4) {
+          // break-either-way route: shared stem (pts[0..1]) + an arm to each of the
+          // last two points, so an arrowhead shows on both ends
+          const stem = pts.slice(0, 2);
+          arm(stem.concat([pts[pts.length - 2]]).map(sv));
+          arm(stem.concat([pts[pts.length - 1]]).map(sv));
+        } else {
+          arm(pts.map(sv));
+        }
       }
     });
 
