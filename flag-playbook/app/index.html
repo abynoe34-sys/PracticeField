@@ -109,6 +109,19 @@
     box-shadow: inset 0 0 0 1px var(--accent);
   }
   .formations button:hover { border-color: var(--accent); }
+  .formations button:disabled { opacity: .5; cursor: not-allowed; }
+  .formations button:disabled:hover { border-color: var(--border); }
+
+  .lock-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  .lock-text b { font-family: "Barlow Condensed"; font-size: 1.02rem; letter-spacing: .3px; text-transform: uppercase; font-weight: 700; display: block; }
+  .lock-text span { font-size: .78rem; color: var(--muted); }
+  .lock-toggle { display: flex; align-items: center; gap: 9px; background: none; border: none; cursor: pointer; padding: 4px; font: inherit; }
+  .lock-state { font-family: "Barlow Condensed"; font-size: 1rem; text-transform: uppercase; letter-spacing: .4px; min-width: 70px; text-align: right; color: var(--muted); }
+  .lock-track { position: relative; width: 52px; height: 28px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--border); transition: background .15s, border-color .15s; flex: none; }
+  .lock-thumb { position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: 50%; background: var(--muted); transition: left .16s, background .16s; display: grid; place-items: center; font-size: 11px; }
+  .lock-toggle[aria-checked="true"] .lock-track { background: color-mix(in srgb, var(--accent) 30%, var(--panel)); border-color: var(--accent); }
+  .lock-toggle[aria-checked="true"] .lock-thumb { left: 26px; background: var(--accent); }
+  .lock-toggle[aria-checked="true"] .lock-state { color: var(--accent); }
 
   .routes { display: grid; gap: 10px; }
   .route-row { display: grid; grid-template-columns: 34px 1fr auto; gap: 10px; align-items: center; }
@@ -247,6 +260,16 @@
 
     <div class="card">
       <h2>Formation</h2>
+      <div class="lock-row">
+        <div class="lock-text">
+          <b>Adjust manually</b>
+          <span>Unlock to drag players &amp; edit routes</span>
+        </div>
+        <button class="lock-toggle" id="lockToggle" type="button" role="switch" aria-checked="true" aria-label="Lock or unlock manual adjustments">
+          <span class="lock-state" id="lockState">Unlocked</span>
+          <span class="lock-track"><span class="lock-thumb" id="lockThumb">🔓</span></span>
+        </button>
+      </div>
       <div class="formations" id="formations" role="group" aria-label="Choose a formation"></div>
     </div>
 
@@ -383,8 +406,8 @@
       { l: "X", role: "wr", x: -12, y: 0 }, { l: "Y", role: "wr", x: 7, y: 0 },
       { l: "Z", role: "wr", x: 9.2, y: -1.4 }, { l: "H", role: "wr", x: 4.8, y: -1.4 } ] },
     "Bunch Left": { tip: "Bunch left — rubs / picks", qb: { x: 0, y: -5 }, players: [
-      { l: "X", role: "wr", x: -12, y: 0 }, { l: "Y", role: "wr", x: -7, y: 0 },
-      { l: "Z", role: "wr", x: 12, y: 0 }, { l: "H", role: "wr", x: -4.8, y: 0 } ] },
+      { l: "X", role: "wr", x: 12, y: 0 }, { l: "Y", role: "wr", x: -7, y: 0 },
+      { l: "Z", role: "wr", x: -4.8, y: -1.4 }, { l: "H", role: "wr", x: -9.2, y: -1.4 } ] },
     "Quads Right": { tip: "4x1 — empty, overload right", qb: { x: 0, y: -5 }, players: [
       { l: "Z", role: "wr", x: 3, y: 0 }, { l: "H", role: "wr", x: 6.5, y: 0 },
       { l: "Y", role: "wr", x: 10, y: 0 }, { l: "X", role: "wr", x: 13, y: 0 } ] },
@@ -506,6 +529,8 @@
     fieldWidth: 25,
     formation: "Spread Right",
     customPlayers: null,  // when formation === "Custom": [{label,role,x,y}]
+    adjust: {},           // label -> {x,y} manual overrides on a named formation (when unlocked)
+    unlocked: true,       // lock/unlock toggle: when true, players drag & routes/formation edit
     drawnRoutes: {},      // label -> [{x,y}] hand-drawn offsets from the player
     routes: {}            // label -> route name (or "Drawn")
   };
@@ -555,6 +580,16 @@
   // {label, role, x, y, color}. 5v5 uses the explicit formation table above;
   // other sizes use the generalised Spread left/right placement. role is one of
   // center | qb | wr | rb. x/y are field-frame yards (x +right, y +downfield).
+  // Apply manual per-player position overrides (label -> {x,y}) onto a computed
+  // list. Used for named formations when the user has dragged players unlocked.
+  function applyAdjust(list) {
+    const a = state.adjust;
+    if (!a) return list;
+    return list.map(p => {
+      const o = a[p.label];
+      return o ? Object.assign({}, p, { x: o.x, y: o.y }) : p;
+    });
+  }
   function currentPlayers() {
     const code = state.format, W = state.fieldWidth;
     if (state.formation === CUSTOM_FORMATION && state.customPlayers) {
@@ -570,7 +605,7 @@
       const list = [{ label: "C", role: "center", x: 0, y: 0, color: CENTER_COLOR }];
       list.push({ label: "Q", role: "qb", x: f.qb.x * sx, y: f.qb.y, color: QB_FILL });
       f.players.forEach(p => list.push({ label: p.l, role: p.role, x: p.x * sx, y: p.y, color: colorFor(p.l) }));
-      return list;
+      return applyAdjust(list);
     }
     const fmt = getFormat(code), count = receiverCount(fmt);
     const pos = placement(state.formation, count, W / 2);
@@ -579,7 +614,7 @@
     currentLabels().forEach((l, i) => list.push({
       label: l, role: "wr", x: (pos[i] || { x: 0 }).x, y: (pos[i] || { y: 0 }).y, color: REC_COLORS[i]
     }));
-    return list;
+    return applyAdjust(list);
   }
   // Players that can run a route (everyone but the QB).
   function routePlayers() { return currentPlayers().filter(p => p.role !== "qb"); }
@@ -587,8 +622,10 @@
   // ---- Custom formation (free placement by dragging) --------------------
   function enterCustom() {
     if (state.formation !== CUSTOM_FORMATION || !state.customPlayers) {
-      // seed from whatever is on the field now, so dragging starts somewhere sensible
+      // seed from whatever is on the field now (manual adjustments included), so
+      // dragging starts somewhere sensible, then fold overrides into the seed
       state.customPlayers = currentPlayers().map(p => ({ label: p.label, role: p.role, x: p.x, y: p.y }));
+      state.adjust = {};
       state.formation = CUSTOM_FORMATION;
     }
     buildFormationButtons();
@@ -608,28 +645,32 @@
   function clampFieldX(fx) { const h = state.fieldWidth / 2; return Math.max(-h + 0.4, Math.min(h - 0.4, fx)); }
   function clampFieldY(fy) { return Math.max(-(BEHIND_YD - 0.5), Math.min(DOWNFIELD_YD - 0.5, fy)); }
 
-  let drag = null;   // { i, ox, oy } while a player is being dragged
-  function attachDrag(g, i) {
+  let drag = null;   // { label, custom, i, ox, oy } while a player is being dragged
+  function attachDrag(g, p, i) {
+    if (!state.unlocked) return;
     g.style.cursor = "grab";
     g.addEventListener("pointerdown", (ev) => {
-      if (drawState) return;   // drawing a route takes over the field
-      if (state.formation !== CUSTOM_FORMATION || !state.customPlayers) return;
+      if (drawState || !state.unlocked) return;   // drawing a route takes over the field
       ev.preventDefault();
       const f = clientToField(ev); if (!f) return;
-      const p = state.customPlayers[i];
-      drag = { i: i, ox: p.x - f.x, oy: p.y - f.y };
+      drag = { label: p.label, custom: state.formation === CUSTOM_FORMATION, i: i, ox: p.x - f.x, oy: p.y - f.y };
       try { field.setPointerCapture(ev.pointerId); } catch (e) {}
     });
   }
   function setupDrag() {
     field.addEventListener("pointermove", (ev) => {
-      if (!drag || state.formation !== CUSTOM_FORMATION) return;
+      if (!drag || !state.unlocked) return;
       ev.preventDefault();
       const f = clientToField(ev); if (!f) return;
-      const p = state.customPlayers[drag.i];
-      if (!p) { drag = null; return; }
-      p.x = clampFieldX(f.x + drag.ox);
-      p.y = clampFieldY(f.y + drag.oy);
+      const nx = clampFieldX(f.x + drag.ox), ny = clampFieldY(f.y + drag.oy);
+      if (drag.custom) {
+        const p = state.customPlayers && state.customPlayers[drag.i];
+        if (!p) { drag = null; return; }
+        p.x = nx; p.y = ny;
+      } else {
+        // named formation: store an override keyed by label
+        state.adjust[drag.label] = { x: nx, y: ny };
+      }
       render();
     });
     const end = (ev) => { if (drag) { drag = null; try { field.releasePointerCapture(ev.pointerId); } catch (e) {} } };
@@ -691,6 +732,7 @@
   let drawState = null;  // { label, pts: [{x,y} offsets from the player], hover: {x,y}|null }
   function playerByLabel(l) { return currentPlayers().find(p => p.label === l) || null; }
   function startDraw(label) {
+    if (!state.unlocked) return;
     if (drawState && drawState.label === label) { finishDraw(); return; }
     drawState = { label: label, pts: [{ x: 0, y: 0 }], hover: null };  // first point = the player
     buildRouteSelectors(); render();
@@ -859,14 +901,13 @@
     });
 
     // players (Centre + QB dark; receivers + RBs in their colour)
-    const custom = state.formation === CUSTOM_FORMATION;
-    field.style.touchAction = (custom || drawState) ? "none" : "";
+    field.style.touchAction = (state.unlocked || drawState) ? "none" : "";
     field.style.cursor = drawState ? "crosshair" : "";
     players.forEach((p, idx) => {
       const g = (p.role === "center" || p.role === "qb")
         ? drawPlayer(toSvg(p.x, p.y), p.label, QB_FILL, "#f4f7f2")
         : drawPlayer(toSvg(p.x, p.y), p.label, p.color, "#10231a");
-      if (custom) attachDrag(g, idx);
+      if (state.unlocked) attachDrag(g, p, idx);   // drag any player when unlocked
     });
 
     updatePrintSummary();
@@ -962,10 +1003,13 @@
     else { state.presetName = null; state.fieldWidth = customDefaultWidth(fmt); }
     state.formation = defaultFormationFor(code);   // formation set depends on size
     drawState = null; state.drawnRoutes = {};      // personnel changed — clear drawn routes
+    state.adjust = {};             // positions reset with the new size
+    state.unlocked = true;         // a fresh size starts editable
     resetRoutesToDefaults();      // receiver count / formation may have changed
     buildFieldSizeSelect();
     buildFormationButtons();
     buildRouteSelectors();
+    syncLockSwitch();
     render();
   }
 
@@ -1005,10 +1049,12 @@
       const tip = formationTip(name);
       if (tip) b.title = tip;
       b.setAttribute("aria-pressed", String(name === state.formation));
+      b.disabled = !state.unlocked;
       b.addEventListener("click", () => {
         drawState = null;
         if (name === CUSTOM_FORMATION) { enterCustom(); return; }
         state.formation = name;
+        state.adjust = {};             // switching formation drops old position overrides
         resetRoutesToDefaults();
         buildFormationButtons();
         buildRouteSelectors();
@@ -1024,7 +1070,33 @@
       hint.textContent = "Drag any player on the field to position it — routes follow.";
       formationsEl.appendChild(hint);
     }
+    if (state.unlocked && state.formation !== CUSTOM_FORMATION) {
+      const hint = document.createElement("p");
+      hint.className = "note";
+      hint.style.gridColumn = "1 / -1";
+      hint.style.margin = "2px 0 0";
+      hint.textContent = "Unlocked — drag any player to fine-tune this formation.";
+      formationsEl.appendChild(hint);
+    }
   }
+
+  // ---- Lock / unlock toggle ---------------------------------------------
+  function syncLockSwitch() {
+    const t = document.getElementById("lockToggle");
+    if (!t) return;
+    t.setAttribute("aria-checked", String(state.unlocked));
+    document.getElementById("lockState").textContent = state.unlocked ? "Unlocked" : "Locked";
+    document.getElementById("lockThumb").textContent = state.unlocked ? "🔓" : "🔒";
+  }
+  function setUnlocked(v) {
+    state.unlocked = !!v;
+    if (!state.unlocked) drawState = null;   // cancel any in-progress drawing when locking
+    syncLockSwitch();
+    buildFormationButtons();
+    buildRouteSelectors();
+    render();
+  }
+  document.getElementById("lockToggle").addEventListener("click", () => setUnlocked(!state.unlocked));
 
   function addRouteRow(label, color, title) {
     const row = document.createElement("div");
@@ -1054,6 +1126,7 @@
       if (state.routes[label] === "Drawn") o.selected = true;
       sel.appendChild(o);
     }
+    sel.disabled = !state.unlocked;
     sel.addEventListener("change", () => { state.routes[label] = sel.value; render(); });
     wrap.appendChild(lab); wrap.appendChild(sel);
     row.appendChild(chip); row.appendChild(wrap);
@@ -1065,6 +1138,7 @@
     drawBtn.title = drawing ? ("Finish drawing " + label + "'s route") : ("Draw " + label + "'s route by hand");
     drawBtn.setAttribute("aria-label", drawBtn.title);
     drawBtn.setAttribute("aria-pressed", String(!!drawing));
+    drawBtn.disabled = !state.unlocked;
     drawBtn.addEventListener("click", () => startDraw(label));
     row.appendChild(drawBtn);
 
@@ -1085,10 +1159,12 @@
       o.value = v; o.textContent = t; if (p.role === v) o.selected = true;
       typeSel.appendChild(o);
     });
+    typeSel.disabled = !state.unlocked;
     typeSel.addEventListener("change", () => setCustomType(i, typeSel.value));
     const rm = document.createElement("button");
     rm.type = "button"; rm.className = "cust-remove"; rm.textContent = "\u00d7";
     rm.title = "Remove " + p.label; rm.setAttribute("aria-label", "Remove " + p.label);
+    rm.disabled = !state.unlocked;
     rm.addEventListener("click", () => removeCustomPlayer(i));
     tools.appendChild(typeSel); tools.appendChild(rm);
     row.appendChild(tools);
@@ -1101,7 +1177,7 @@
     const mk = (text, role) => {
       const b = document.createElement("button");
       b.type = "button"; b.className = "cust-add-btn"; b.textContent = text;
-      b.disabled = atCap;
+      b.disabled = atCap || !state.unlocked;
       b.addEventListener("click", () => addCustomPlayer(role));
       return b;
     };
@@ -1190,6 +1266,8 @@
     state.customPlayers = (state.formation === CUSTOM_FORMATION && Array.isArray(p.customPlayers))
       ? p.customPlayers.map(x => Object.assign({}, x)) : null;
     if (state.formation === CUSTOM_FORMATION && !state.customPlayers) state.formation = defaultFormationFor(state.format);
+    state.adjust = p.adjust ? JSON.parse(JSON.stringify(p.adjust)) : {};
+    state.unlocked = (typeof p.unlocked === "boolean") ? p.unlocked : false;  // older saved plays open locked
     drawState = null;
     state.drawnRoutes = p.drawnRoutes ? JSON.parse(JSON.stringify(p.drawnRoutes)) : {};
     const fmt = getFormat(state.format);
@@ -1210,6 +1288,7 @@
     buildFieldSizeSelect();
     buildFormationButtons();
     buildRouteSelectors();
+    syncLockSwitch();
     render();
   }
 
@@ -1230,6 +1309,8 @@
       formation: state.formation,
       customPlayers: (state.formation === CUSTOM_FORMATION && state.customPlayers)
         ? state.customPlayers.map(p => Object.assign({}, p)) : null,
+      adjust: JSON.parse(JSON.stringify(state.adjust || {})),
+      unlocked: state.unlocked,
       routes: Object.assign({}, state.routes),
       drawnRoutes: JSON.parse(JSON.stringify(state.drawnRoutes || {}))
     });
@@ -1280,6 +1361,7 @@
   applyFormat("5v5");           // sets preset, width, routes, builds field + route rows
   buildTeamSizeSelect();
   buildFormationButtons();
+  syncLockSwitch();
   renderPlaybook();
 })();
 </script>

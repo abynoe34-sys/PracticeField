@@ -109,6 +109,16 @@ that block by hand. Scope:
   plus "+ Receiver" / "+ Back"), capped at `players_per_side − 2` on the field.
   Custom layouts are stored per player (`state.customPlayers`) and save/reopen
   with the play.
+- **Lock / unlock toggle** (`state.unlocked`, a sliding switch in the Formation
+  card). When **unlocked** (new plays and team-size changes start here) you can
+  **drag any player** in any formation and edit routes/formation; when **locked**
+  the formation buttons, route dropdowns, draw buttons and roster controls are
+  disabled and dragging is off, so a finished play can't be changed by accident.
+  Manual drags on a **named** formation are stored as per-label position
+  overrides (`state.adjust`, label → {x,y}) layered over the computed layout;
+  they clear when you switch formation or size, fold into the seed when you enter
+  Custom, and save/reopen with the play. Reopened plays restore their saved lock
+  state (older saved plays without it open **locked**).
 - Fixed route library (Go, Hitch, Curl, Slant, Out, In, Post, Corner, Flat, No
   route). In/Out/Post/Corner/Flat are relative to the field centre and flip for
   left vs right receivers, using the receiver-relative coordinate convention above.
