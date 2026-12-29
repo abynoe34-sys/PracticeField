@@ -119,9 +119,17 @@ that block by hand. Scope:
   they clear when you switch formation or size, fold into the seed when you enter
   Custom, and save/reopen with the play. Reopened plays restore their saved lock
   state (older saved plays without it open **locked**).
-- Fixed route library (Go, Hitch, Curl, Slant, Out, In, Post, Corner, Flat, No
-  route). In/Out/Post/Corner/Flat are relative to the field centre and flip for
-  left vs right receivers, using the receiver-relative coordinate convention above.
+- Route library — the **26 coach-defined predefined routes** (Slant, Quick slant,
+  Hitch, Bubble, Slip/Tunnel screen, Out, Quick out, Go, Fade, In, Curl/Hook, Dig,
+  Post, Comeback, Corner, Pivot, Seam, Drive/drag, Option/Choice, Wheel,
+  Ghost/reverse, Spot/Snag, Sluggo, Post corner, Post out/Shake, Out n Up) plus
+  **No route**, defined as polylines in `ROUTE_LIB` in `scripts/build_app.py` and
+  embedded into the `APP_DATA` block. Each path is in the receiver-relative frame
+  (+x = outside), so in-breaking routes use negative x and out-breaking positive x;
+  the app mirrors x per side, so one definition flips for left vs right receivers.
+  The route geometry is an **interpretation** of the coach's hand-drawn route
+  diagrams (descriptive source, like the formation sheets) — depths are schematic.
+  Running backs default to **Bubble** (there is no "Flat" in this list).
 - Route dropdowns for the **Centre and every non-QB player** (receivers plus any
   running backs; the Centre defaults to "No route" and draws in white. The QB is
   the passer, no route). Routes drawn as coloured arrows (one colour each).
@@ -198,12 +206,13 @@ Run from the repo root with the project venv:
 .venv/Scripts/python.exe scripts/preview_routes.py    # regenerate docs/route-previews/*.png
 ```
 
-`build_app.py` maps the app's fixed route library to route ids in `routes.json`
-(e.g. Curl→`curl-hook`, Flat→`flat`), embeds all nine team sizes and their
-field-size presets from `formats.json`, and rewrites the `APP_DATA` block in
-`app/index.html`. It sizes the downfield view to fit the deepest route. If a
-mapped route id is missing it exits non-zero rather than silently shipping an
-empty route.
+`build_app.py` carries the app's route library inline as `ROUTE_LIB` (the 26
+coach-defined routes + "No route", as receiver-relative polylines interpreted
+from the route diagrams), embeds all nine team sizes and their field-size presets
+from `formats.json`, and rewrites the `APP_DATA` block in `app/index.html`. It
+sizes the downfield view to fit the deepest route. (It no longer pulls route
+geometry from `routes.json`; to change a route, edit `ROUTE_LIB` and re-run.)
+`routes.json` remains the broader generated route catalogue / data foundation.
 
 `validate.py` checks: every route has a non-empty path, ids are unique, each
 format with presets has exactly one default, and the pending formats are marked

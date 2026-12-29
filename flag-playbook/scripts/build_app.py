@@ -22,18 +22,41 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 APP = ROOT / "app" / "index.html"
 
-# The v1 app's fixed route library -> the route id in data/routes.json it uses.
-ROUTE_MAP = {
-    "Go": "go",
-    "Hitch": "hitch",
-    "Curl": "curl-hook",
-    "Slant": "slant",
-    "Out": "out",
-    "In": "in",
-    "Post": "post",
-    "Corner": "corner",
-    "Flat": "flat",
-    "No route": None,
+# The v1 app's route library. These are the coach's own predefined routes,
+# interpreted from the hand-drawn route diagrams (descriptive source, like the
+# formation sheets) into ordered {x, y} polylines in the receiver-relative yard
+# frame: +y = downfield, +x = toward the receiver's OWN sideline (OUTSIDE), so an
+# in-breaking route uses negative x and an out-breaking route positive x. The app
+# mirrors x per side, so one definition serves left- and right-side receivers.
+# "No route" is the empty path (nothing drawn). Dropdown order = this order.
+ROUTE_LIB = {
+    "Slant": [[0, 0], [0, 1.5], [-4, 5.5]],
+    "Quick slant": [[0, 0], [0, 0.7], [-3.5, 4.2]],
+    "Hitch": [[0, 0], [0, 5.5], [-1, 4.8]],
+    "Bubble": [[0, 0], [1.2, -0.8], [3.2, -0.6], [4.8, 0.6]],
+    "Slip/Tunnel screen": [[0, 0], [0, 1], [-1.4, 0.2], [-1.4, 4.5]],
+    "Out": [[0, 0], [0, 6], [4.5, 6]],
+    "Quick out": [[0, 0], [0, 1.8], [2.5, 2.1], [4, 2.4]],
+    "Go": [[0, 0], [0, 15]],
+    "Fade": [[0, 0], [0, 4], [1.5, 9], [3, 14]],
+    "In": [[0, 0], [0, 6], [-4.5, 6]],
+    "Curl/Hook": [[0, 0], [0, 7], [-1.5, 6]],
+    "Dig": [[0, 0], [0, 10], [-5, 10]],
+    "Post": [[0, 0], [0, 9], [-4, 13]],
+    "Comeback": [[0, 0], [0, 11], [2.2, 9.3]],
+    "Corner": [[0, 0], [0, 9], [4, 13]],
+    "Pivot": [[0, 0], [-1.6, 2], [-1.4, 2.1], [1.4, 2]],
+    "Seam": [[0, 0], [0, 13]],
+    "Drive/drag": [[0, 0], [0, 1.3], [-4, 2], [-6.5, 2.3]],
+    "Option/Choice": [[0, 0], [0, 6.5], [-3, 6.5], [3, 6.5]],
+    "Wheel": [[0, 0], [1.5, -0.3], [3.5, 0.5], [4.2, 4], [4, 10]],
+    "Ghost/reverse": [[0, 0], [-2, -1], [-5, -1.3], [-7.5, -0.8]],
+    "Spot/Snag": [[0, 0], [-2.5, 2.8], [-2.3, 3.0]],
+    "Sluggo": [[0, 0], [-1.8, 2.2], [-1.4, 2.6], [-1.2, 9]],
+    "Post corner": [[0, 0], [0, 6], [-2.2, 8.5], [1, 12.5]],
+    "Post out/Shake": [[0, 0], [0, 6], [-1.8, 8.8], [2.5, 8.8]],
+    "Out n Up": [[0, 0], [0, 4.5], [3, 4.5], [3, 10.5]],
+    "No route": [],
 }
 
 MARKER = re.compile(
@@ -41,28 +64,15 @@ MARKER = re.compile(
 
 
 def build_data():
-    routes = {r["id"]: r for r in
-              json.loads((DATA / "routes.json").read_text(encoding="utf-8"))["routes"]}
     formats = {f["format"]: f for f in
                json.loads((DATA / "formats.json").read_text(encoding="utf-8"))["formats"]}
 
     lib = {}
-    missing = []
     max_y = 0.0
-    for app_name, rid in ROUTE_MAP.items():
-        if rid is None:
-            lib[app_name] = []
-            continue
-        r = routes.get(rid)
-        if r is None:
-            missing.append((app_name, rid))
-            lib[app_name] = []
-            continue
-        pts = [[round(p["x"], 2), round(p["y"], 2)] for p in r["path"]]
+    for app_name, pts in ROUTE_LIB.items():
+        pts = [[round(p[0], 2), round(p[1], 2)] for p in pts]
         lib[app_name] = pts
         max_y = max([max_y] + [p[1] for p in pts])
-    if missing:
-        raise SystemExit("ERROR: route ids not found in routes.json: " + str(missing))
 
     # Compact per-size field data for the app's team-size / field-size pickers.
     formats_out = []
