@@ -97,7 +97,7 @@
   .pick-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   @media (max-width: 420px) { .pick-row { grid-template-columns: 1fr; } }
 
-  .formations { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .formations { display: grid; gap: 6px; }
   .formations button {
     font: inherit; cursor: pointer; text-align: left;
     border: 1px solid var(--border); background: var(--panel-2); color: var(--text);
@@ -1042,30 +1042,40 @@
 
   function buildFormationButtons() {
     formationsEl.innerHTML = "";
+    const sel = document.createElement("select");
+    sel.id = "formationSelect";
+    sel.setAttribute("aria-label", "Choose a formation");
+    sel.disabled = !state.unlocked;
     formationsFor(state.format).forEach(name => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.textContent = name;
-      const tip = formationTip(name);
-      if (tip) b.title = tip;
-      b.setAttribute("aria-pressed", String(name === state.formation));
-      b.disabled = !state.unlocked;
-      b.addEventListener("click", () => {
-        drawState = null;
-        if (name === CUSTOM_FORMATION) { enterCustom(); return; }
-        state.formation = name;
-        state.adjust = {};             // switching formation drops old position overrides
-        resetRoutesToDefaults();
-        buildFormationButtons();
-        buildRouteSelectors();
-        render();
-      });
-      formationsEl.appendChild(b);
+      const o = document.createElement("option");
+      o.value = name; o.textContent = name;
+      if (name === state.formation) o.selected = true;
+      sel.appendChild(o);
     });
+    sel.addEventListener("change", () => {
+      const name = sel.value;
+      drawState = null;
+      if (name === CUSTOM_FORMATION) { enterCustom(); return; }
+      state.formation = name;
+      state.adjust = {};             // switching formation drops old position overrides
+      resetRoutesToDefaults();
+      buildFormationButtons();
+      buildRouteSelectors();
+      render();
+    });
+    formationsEl.appendChild(sel);
+
+    const tip = formationTip(state.formation);
+    if (tip) {
+      const t = document.createElement("p");
+      t.className = "note";
+      t.style.margin = "2px 0 0";
+      t.textContent = tip;
+      formationsEl.appendChild(t);
+    }
     if (state.formation === CUSTOM_FORMATION) {
       const hint = document.createElement("p");
       hint.className = "note";
-      hint.style.gridColumn = "1 / -1";
       hint.style.margin = "2px 0 0";
       hint.textContent = "Drag any player on the field to position it — routes follow.";
       formationsEl.appendChild(hint);
@@ -1073,7 +1083,6 @@
     if (state.unlocked && state.formation !== CUSTOM_FORMATION) {
       const hint = document.createElement("p");
       hint.className = "note";
-      hint.style.gridColumn = "1 / -1";
       hint.style.margin = "2px 0 0";
       hint.textContent = "Unlocked — drag any player to fine-tune this formation.";
       formationsEl.appendChild(hint);

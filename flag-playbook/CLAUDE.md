@@ -112,7 +112,7 @@ that block by hand. Scope:
 - **Lock / unlock toggle** (`state.unlocked`, a sliding switch in the Formation
   card). When **unlocked** (new plays and team-size changes start here) you can
   **drag any player** in any formation and edit routes/formation; when **locked**
-  the formation buttons, route dropdowns, draw buttons and roster controls are
+  the formation dropdown, route dropdowns, draw buttons and roster controls are
   disabled and dragging is off, so a finished play can't be changed by accident.
   Manual drags on a **named** formation are stored as per-label position
   overrides (`state.adjust`, label → {x,y}) layered over the computed layout;
