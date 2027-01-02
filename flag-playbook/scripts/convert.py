@@ -38,13 +38,16 @@ XDR = "{http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing}"
 A = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
 EMU = 914400.0  # EMUs per inch
 
-# All nine team sizes the app supports. Only 5v5/7v7/8v8 have official presets
-# right now; the rest wait for field sizes the coaches will provide.
+# All nine team sizes the app supports. 4v4, 5v5, 6v6, 7v7 and 8v8 have
+# published field sizes in the source sheet (4v4/6v6 are operator clusters, no
+# single global standard). 9v9-12v12 have no published flag standard anywhere,
+# so they stay custom-only.
 FORMATS = [4, 5, 6, 7, 8, 9, 10, 11, 12]
-FORMATS_WITH_PRESETS = {5, 7, 8}
+FORMATS_WITH_PRESETS = {4, 5, 6, 7, 8}
 
 # Which published preset is the sensible default per format. Flagged for coach
-# sign-off in docs/data-review.md.
+# sign-off in docs/data-review.md. Formats not listed here fall back to the
+# first preset in the source sheet (the modal / youth footprint for 4v4 & 6v6).
 DEFAULT_PRESET = {
     "5v5": "NFL FLAG (Option A)",
     "7v7": "NFHS (Option 1)",

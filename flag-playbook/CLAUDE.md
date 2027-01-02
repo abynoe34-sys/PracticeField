@@ -75,10 +75,12 @@ that block by hand. Scope:
 - Offense only. A **team-size picker** (4v4 … 12v12, from `formats.json`) sets
   how many players are on the field: Centre + QB + (N−2) receivers, labelled
   X, Y, Z, H, A, … each its own colour. 5v5 = C, QB, X, Y, Z.
-- A **field-size picker**: the official presets for the chosen size (5v5 / 7v7 /
-  8v8) plus a **Custom** width. Sizes with no official field yet (4v4, 6v6,
-  9v9–12v12) show Custom only, with a "pending" note. Picking a field redraws the
-  top-down SVG field to that width (the SVG scales to fit).
+- A **field-size picker**: the published presets for the chosen size (4v4 / 5v5 /
+  6v6 / 7v7 / 8v8) plus a **Custom** width. 4v4 and 6v6 are operator clusters (no
+  single global standard); their first listed preset is the default. Sizes with
+  no published field anywhere (9v9–12v12) show Custom only, with a "pending" note.
+  Picking a field redraws the top-down SVG field to that width (the SVG scales to
+  fit).
 - **Formations are size-aware.** 4v4, 5v5, 6v6 and 7v7 each have an explicit
   catalogue of fixed player layouts (`FORMATIONS_4V4`, `FORMATIONS_5V5`,
   `FORMATIONS_6V6`, `FORMATIONS_7V7` in `app/index.html`, from the matching
@@ -189,9 +191,11 @@ are adjustable — the `path` is the default rendering.
 
 ### `data/formats.json`
 The nine team sizes (4v4 … 12v12), each with `players_per_side`, a `custom`
-length/width option (always allowed), and either official field `presets`
-(5v5 / 7v7 / 8v8, one marked `is_default`) or `field_status: "pending_review"`
-with no presets (4v4, 6v6, 9v9, 10v10, 11v11, 12v12 — field sizes to be provided).
+length/width option (always allowed), and either published field `presets`
+(4v4 / 5v5 / 6v6 / 7v7 / 8v8, one marked `is_default`) or
+`field_status: "pending_review"` with no presets (9v9, 10v10, 11v11, 12v12 — no
+published flag standard exists). 4v4 and 6v6 presets are operator clusters (no
+single global standard), so they default to the first row in the source sheet.
 Presets come from the "Official Field Sizes" sheet of
 `flag_football_route_concepts_vs_defenses.xlsx`.
 
@@ -224,7 +228,9 @@ These are intentionally **not** handled yet — don't treat their absence as a b
 
 - **Route combinations / concepts** (the `*Route_Concepts*` workbooks).
 - **Defenses and matchups** (defensive schemes, suggested routes vs. a defense).
-- **4v4 and 6v6 (and 9v9–12v12) field sizes** — pending coach input.
+- **9v9–12v12 field sizes** — no published flag standard exists, so they stay
+  Custom-only. (4v4 and 6v6 now use the published operator presets from the
+  source sheet.)
 
 ## Attribution
 
