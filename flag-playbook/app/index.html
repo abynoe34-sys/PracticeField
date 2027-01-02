@@ -88,7 +88,7 @@
   .card h2 { margin: 0 0 12px; font-size: 1.25rem; letter-spacing: .4px; text-transform: uppercase; }
 
   .field-wrap { padding: 10px; }
-  svg.field { width: 100%; height: auto; display: block; border-radius: 10px; }
+  svg.field { display: block; margin: 0 auto; max-width: 100%; height: auto; border-radius: 10px; }
 
   .controls { display: grid; gap: 16px; }
 
@@ -305,12 +305,21 @@
   /* APP_DATA_END */
 
   // ---- Constants ---------------------------------------------------------
-  const SCALE = 17;              // px per yard (field scales to fit via width:100%)
+  const SCALE = 13;              // px per yard — CONSTANT, so a bigger field draws bigger
   const MARGIN = 24;
   const BEHIND_YD = 8;           // shown behind the LOS (QB + backfield RBs)
-  const DOWNFIELD_YD = APP_DATA.downfield_yards || 22;
-  const SVG_H = MARGIN * 2 + (DOWNFIELD_YD + BEHIND_YD) * SCALE;
-  const LOS_Y = MARGIN + DOWNFIELD_YD * SCALE;
+  // How much field to draw is computed per render from the real measurements, so a
+  // longer field is drawn longer and a wider field wider (see render()).
+  let GEO = { g2g: 50, down: 29, svgW: 0, svgH: 0, losY: 0, W: 25 };
+  function currentFormatEntry() { return FORMATS.find(f => f.format === state.format) || null; }
+  function currentG2G() {
+    const f = currentFormatEntry();
+    if (state.presetName && f && f.presets) {
+      const p = f.presets.find(x => x.name === state.presetName);
+      if (p && p.goal_to_goal_yards) return p.goal_to_goal_yards;
+    }
+    return 40; // custom / pending formats: no published length, use a sane default
+  }
 
   const FORMATS = APP_DATA.formats || [];
   const ROUTES = APP_DATA.routes || {};
@@ -644,11 +653,11 @@
     const pt = field.createSVGPoint();
     pt.x = ev.clientX; pt.y = ev.clientY;
     const loc = pt.matrixTransform(ctm.inverse());
-    const W = state.fieldWidth, CX = MARGIN + (W / 2) * SCALE;
-    return { x: (loc.x - CX) / SCALE, y: (LOS_Y - loc.y) / SCALE };
+    const W = GEO.W, CX = MARGIN + (W / 2) * SCALE;
+    return { x: (loc.x - CX) / SCALE, y: (GEO.losY - loc.y) / SCALE };
   }
   function clampFieldX(fx) { const h = state.fieldWidth / 2; return Math.max(-h + 0.4, Math.min(h - 0.4, fx)); }
-  function clampFieldY(fy) { return Math.max(-(BEHIND_YD - 0.5), Math.min(DOWNFIELD_YD - 0.5, fy)); }
+  function clampFieldY(fy) { return Math.max(-(BEHIND_YD - 0.5), Math.min(GEO.down - 0.5, fy)); }
 
   let drag = null;   // { label, custom, i, ox, oy } while a player is being dragged
   function attachDrag(g, p, i) {
@@ -816,15 +825,24 @@
 
   function render() {
     const W = state.fieldWidth;
+    const g2g = currentG2G();
+    const down = Math.round(g2g / 2) + 4;          // downfield shown; scales with field length
     const SVG_W = MARGIN * 2 + W * SCALE;
+    const SVG_H = MARGIN * 2 + (down + BEHIND_YD) * SCALE;
+    const LOS_Y = MARGIN + down * SCALE;
     const CX = MARGIN + (W / 2) * SCALE;
     const HALF_W = W / 2;
+    GEO = { g2g, down, svgW: SVG_W, svgH: SVG_H, losY: LOS_Y, W };
 
     const toSvg = (fx, fy) => [CX + fx * SCALE, LOS_Y - fy * SCALE];
     const clampX = (fx) => Math.max(-HALF_W - 1, Math.min(HALF_W + 1, fx));
 
     while (field.firstChild) field.removeChild(field.firstChild);
     field.setAttribute("viewBox", "0 0 " + SVG_W + " " + SVG_H);
+    // Explicit px size so the field renders at its TRUE size (a bigger field is
+    // bigger on screen), only scaling down via max-width if it exceeds the column.
+    field.setAttribute("width", SVG_W);
+    field.setAttribute("height", SVG_H);
 
     const players = currentPlayers();
 
@@ -843,16 +861,16 @@
 
     // turf + mowing stripes
     field.appendChild(el("rect", { x: 0, y: 0, width: SVG_W, height: SVG_H, fill: "var(--turf)", rx: 10 }));
-    for (let i = 0; i < (DOWNFIELD_YD + BEHIND_YD); i += 2) {
+    for (let i = 0; i < (down + BEHIND_YD); i += 2) {
       field.appendChild(el("rect", { x: 0, y: MARGIN + i * SCALE, width: SVG_W, height: SCALE, fill: "var(--turf-stripe)" }));
     }
-    // yard lines
-    for (let yd = -5; yd <= DOWNFIELD_YD; yd += 5) {
+    // yard lines every 5 yd
+    for (let yd = -5; yd <= down; yd += 5) {
       const y = toSvg(0, yd)[1];
       field.appendChild(el("line", { x1: MARGIN, y1: y, x2: SVG_W - MARGIN, y2: y, stroke: "var(--chalk-soft)", "stroke-width": 1.5 }));
     }
     field.appendChild(el("rect", {
-      x: MARGIN, y: MARGIN, width: W * SCALE, height: (DOWNFIELD_YD + BEHIND_YD) * SCALE,
+      x: MARGIN, y: MARGIN, width: W * SCALE, height: (down + BEHIND_YD) * SCALE,
       fill: "none", stroke: "var(--chalk-soft)", "stroke-width": 2
     }));
     field.appendChild(el("line", { x1: MARGIN, y1: LOS_Y, x2: SVG_W - MARGIN, y2: LOS_Y, stroke: "var(--chalk)", "stroke-width": 3 }));

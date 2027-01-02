@@ -79,8 +79,13 @@ that block by hand. Scope:
   6v6 / 7v7 / 8v8) plus a **Custom** width. 4v4 and 6v6 are operator clusters (no
   single global standard); their first listed preset is the default. Sizes with
   no published field anywhere (9v9–12v12) show Custom only, with a "pending" note.
-  Picking a field redraws the top-down SVG field to that width (the SVG scales to
-  fit).
+  Picking a field redraws the top-down SVG field **to scale**: a constant
+  `SCALE` (px/yd) means a wider preset draws wider and a longer one (larger
+  goal-to-goal) draws taller, so fields stay proportional to their real
+  measurements. The drawn downfield depth is `g2g/2 + 4` yd (the line-to-gain
+  range — routes top out ~15 yd), with the QB/backfield `BEHIND_YD` below the
+  LOS. The SVG gets explicit px dimensions and only scales down (via
+  `max-width`) if it would overflow the column.
 - **Formations are size-aware.** 4v4, 5v5, 6v6 and 7v7 each have an explicit
   catalogue of fixed player layouts (`FORMATIONS_4V4`, `FORMATIONS_5V5`,
   `FORMATIONS_6V6`, `FORMATIONS_7V7` in `app/index.html`, from the matching
