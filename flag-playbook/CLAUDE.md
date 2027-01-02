@@ -86,17 +86,21 @@ that block by hand. Scope:
   The default per size is the representative "standard" variant
   (`DEFAULT_PRESET` in `convert.py`). 10v10–12v12 are **deferred** (to revisit
   later) and show Custom only, with a "pending" note. Picking a field redraws the
-  top-down SVG field **to scale**: a constant
-  `SCALE` (px/yd) means a wider variant draws wider and a longer one draws taller,
-  so fields stay proportional to their real measurements. The view shows the
-  backfield (`BEHIND_YD` below the LOS), the playing field up to the **downfield
-  goal line** at `toGoal = max(18, round(g2g/2)+4)` yd, and the **end zone**
-  (`end_zone_yards`, a shaded block past the goal line, labelled "END ZONE").
-  **8v8 and 9v9 draw hash marks** — two dashed columns set `hash_from_sideline`
-  in from each sideline (dividing the width into thirds), ticked each yard
-  (`currentHash()`; Custom 8v8/9v9 default to thirds). The SVG gets explicit px
-  dimensions and only scales down (via `max-width`) if it would overflow the
-  column.
+  top-down SVG field **to scale** with a **per-team-size px/yd** (`fieldScale()`):
+  every field of a given size shares one scale — the size's widest variant fits
+  the column and the rest draw proportionally — so a 40×80 always reads *larger*
+  than a 30×70, never smaller (capped at `SCALE_MAX` so small sizes stay a
+  comfortable size). Because every option of a size fits the column at that
+  shared scale, none is shrunk differently by `max-width`, which was what made a
+  narrow field look bigger than a wide one. The render scale is stored in
+  `GEO.scale` (drag-math reads it); a debounced window-resize re-renders so the
+  fit tracks the column. The view shows the backfield (`BEHIND_YD` below the
+  LOS), the playing field up to the **downfield goal line** at
+  `toGoal = max(18, round(g2g/2)+4)` yd, and the **end zone** (`end_zone_yards`,
+  a shaded block past the goal line, labelled "END ZONE"). **8v8 and 9v9 draw
+  hash marks** — two dashed columns set `hash_from_sideline` in from each sideline
+  (dividing the width into thirds), ticked each yard (`currentHash()`; Custom
+  8v8/9v9 default to thirds).
 - **Formations are size-aware.** 4v4, 5v5, 6v6 and 7v7 each have an explicit
   catalogue of fixed player layouts (`FORMATIONS_4V4`, `FORMATIONS_5V5`,
   `FORMATIONS_6V6`, `FORMATIONS_7V7` in `app/index.html`, from the matching

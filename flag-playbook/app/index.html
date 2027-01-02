@@ -329,12 +329,32 @@
   /* APP_DATA_END */
 
   // ---- Constants ---------------------------------------------------------
-  const SCALE = 13;              // px per yard — CONSTANT, so a bigger field draws bigger
+  const SCALE_MAX = 13;          // px per yard cap (used for small fields that fit the column)
   const MARGIN = 24;
   const BEHIND_YD = 8;           // shown behind the LOS (QB + backfield RBs)
   // How much field to draw is computed per render from the real measurements, so a
   // longer field is drawn longer and a wider field wider (see render()).
-  let GEO = { g2g: 50, down: 29, svgW: 0, svgH: 0, losY: 0, W: 25 };
+  let GEO = { g2g: 50, down: 29, svgW: 0, svgH: 0, losY: 0, W: 25, scale: SCALE_MAX };
+  // Widest field of the current team size (so every option shares one scale and stays proportional).
+  function maxFieldWidth() {
+    const f = currentFormatEntry();
+    let m = state.fieldWidth || 1;
+    if (f && f.presets) f.presets.forEach(p => { if (p.width_yards > m) m = p.width_yards; });
+    return m;
+  }
+  // px/yd for THIS render: the size's widest field fits the column, so fields of the same team
+  // size are drawn to the same scale — a 40×80 reads larger than a 30×70, never smaller.
+  function fieldScale(W) {
+    const wrap = field.parentElement;
+    let avail = 0;
+    if (wrap) {
+      const cs = getComputedStyle(wrap);
+      avail = wrap.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+    }
+    if (!avail || avail < 80) avail = 442;   // before layout / hidden: sensible fallback
+    const refW = Math.max(maxFieldWidth(), W);
+    return Math.max(4, Math.min(SCALE_MAX, (avail - MARGIN * 2) / refW));
+  }
   const M_PER_YD = 0.9144;
   function toM(yd) { return Math.round(yd * M_PER_YD * 10) / 10; }  // yards -> metres, 1 dp
   // Display helpers — everything is STORED in yards; these render in the chosen unit.
@@ -704,8 +724,8 @@
     const pt = field.createSVGPoint();
     pt.x = ev.clientX; pt.y = ev.clientY;
     const loc = pt.matrixTransform(ctm.inverse());
-    const W = GEO.W, CX = MARGIN + (W / 2) * SCALE;
-    return { x: (loc.x - CX) / SCALE, y: (GEO.losY - loc.y) / SCALE };
+    const W = GEO.W, S = GEO.scale, CX = MARGIN + (W / 2) * S;
+    return { x: (loc.x - CX) / S, y: (GEO.losY - loc.y) / S };
   }
   function clampFieldX(fx) { const h = state.fieldWidth / 2; return Math.max(-h + 0.4, Math.min(h - 0.4, fx)); }
   function clampFieldY(fy) { return Math.max(-(BEHIND_YD - 0.5), Math.min(GEO.down - 0.5, fy)); }
@@ -876,6 +896,7 @@
 
   function render() {
     const W = state.fieldWidth;
+    const SCALE = fieldScale(W);   // per-size px/yd so same-size fields stay mutually proportional
     const g2g = currentG2G();
     const ez = currentEZ();
     const toGoal = Math.max(18, Math.round(g2g / 2) + 4);   // LOS -> downfield goal line (floored so routes never clip)
@@ -885,7 +906,7 @@
     const LOS_Y = MARGIN + down * SCALE;
     const CX = MARGIN + (W / 2) * SCALE;
     const HALF_W = W / 2;
-    GEO = { g2g, down, svgW: SVG_W, svgH: SVG_H, losY: LOS_Y, W };
+    GEO = { g2g, down, svgW: SVG_W, svgH: SVG_H, losY: LOS_Y, W, scale: SCALE };
 
     const toSvg = (fx, fy) => [CX + fx * SCALE, LOS_Y - fy * SCALE];
     const clampX = (fx) => Math.max(-HALF_W - 1, Math.min(HALF_W + 1, fx));
@@ -1551,6 +1572,13 @@
   buildFormationButtons();
   syncLockSwitch();
   renderPlaybook();
+
+  // Refit the field when the column width changes (the per-size scale depends on it).
+  let resizeTimer = null;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(render, 120);
+  });
 })();
 </script>
 </body>
