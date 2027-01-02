@@ -1096,7 +1096,10 @@
 
   function fmtDims(p) {
     const lenYd = p.total_length_yards || p.goal_to_goal_yards;
-    return dispNum(p.width_yards) + "×" + dispNum(lenYd) + " " + unitLabel();
+    const u = unitLabel();
+    let s = dispNum(p.width_yards) + "×" + dispNum(lenYd) + " " + u;
+    if (p.end_zone_yards != null) s += " · " + dispNum(p.end_zone_yards) + " " + u + " end zone";
+    return s;
   }
   function trimNum(n) { return (Math.round(n * 100) / 100).toString(); }
 
