@@ -79,12 +79,14 @@ that block by hand. Scope:
   9v9, each with several variants from youth/compact up to full-regulation) plus
   a **Custom** width *and* length (playing field, goal-to-goal). Each variant
   carries its **total length, playing-field length, end-zone depth and width in
-  both yards and metres**; the picker labels and the note below show **both
-  units**, and the note breaks the field into "playing field + two end zones".
+  both yards and metres**; a **Yards / Meters units dropdown** by the "Team &
+  field" heading (`state.units`, `unitSel`) switches the picker labels, the note,
+  and the Custom inputs between units (values are stored in yards and converted
+  for display), and the note breaks the field into "playing field + two end zones".
   The default per size is the representative "standard" variant
   (`DEFAULT_PRESET` in `convert.py`). 10v10–12v12 are **deferred** (to revisit
-  later) and show Custom only, with a "pending" note; Custom also shows yards and
-  metres. Picking a field redraws the top-down SVG field **to scale**: a constant
+  later) and show Custom only, with a "pending" note. Picking a field redraws the
+  top-down SVG field **to scale**: a constant
   `SCALE` (px/yd) means a wider variant draws wider and a longer one draws taller,
   so fields stay proportional to their real measurements. The view shows the
   backfield (`BEHIND_YD` below the LOS), the playing field up to the **downfield

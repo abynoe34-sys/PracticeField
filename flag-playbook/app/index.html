@@ -86,6 +86,11 @@
     border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px;
   }
   .card h2 { margin: 0 0 12px; font-size: 1.25rem; letter-spacing: .4px; text-transform: uppercase; }
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+  .card-head h2 { margin: 0; }
+  .units-pick { display: flex; align-items: center; gap: 6px; }
+  .units-pick label { margin: 0; font-size: .78rem; }
+  .units-pick select { width: auto; padding: 5px 8px; font-size: .82rem; }
 
   .field-wrap { padding: 10px; }
   svg.field { display: block; margin: 0 auto; max-width: 100%; height: auto; border-radius: 10px; }
@@ -238,7 +243,16 @@
 
   <section class="controls">
     <div class="card">
-      <h2>Team &amp; field</h2>
+      <div class="card-head">
+        <h2>Team &amp; field</h2>
+        <div class="units-pick">
+          <label for="unitSel">Units</label>
+          <select id="unitSel" aria-label="Distance units">
+            <option value="yd">Yards</option>
+            <option value="m">Meters</option>
+          </select>
+        </div>
+      </div>
       <div class="pickers">
         <div class="pick-row">
           <div class="pick">
@@ -323,6 +337,11 @@
   let GEO = { g2g: 50, down: 29, svgW: 0, svgH: 0, losY: 0, W: 25 };
   const M_PER_YD = 0.9144;
   function toM(yd) { return Math.round(yd * M_PER_YD * 10) / 10; }  // yards -> metres, 1 dp
+  // Display helpers — everything is STORED in yards; these render in the chosen unit.
+  function unitLabel() { return state.units === "m" ? "m" : "yd"; }
+  function dispNum(yd) { return trimNum(state.units === "m" ? toM(yd) : yd); }  // number only
+  function dispLen(yd) { return dispNum(yd) + " " + unitLabel(); }              // "X yd" / "Y m"
+  function toYd(v) { return state.units === "m" ? v / M_PER_YD : v; }           // input value -> yards
   function currentFormatEntry() { return FORMATS.find(f => f.format === state.format) || null; }
   function currentPreset() {
     const f = currentFormatEntry();
@@ -572,6 +591,7 @@
     fieldWidth: 25,
     fieldLength: 50,      // goal-to-goal yards; used when Custom (presets carry their own)
     endZone: 10,          // end-zone depth yards; used when Custom (presets carry their own)
+    units: "yd",          // display units for field measurements: "yd" or "m" (stored values stay in yards)
     formation: "Spread Right",
     customPlayers: null,  // when formation === "Custom": [{label,role,x,y}]
     adjust: {},           // label -> {x,y} manual overrides on a named formation (when unlocked)
@@ -1070,20 +1090,13 @@
 
     const isCustom = state.presetName === null;
     customWrap.hidden = !isCustom;
-    if (isCustom) {
-      customWidthEl.value = Math.round(state.fieldWidth);
-      customLengthEl.value = Math.round(state.fieldLength);
-      customEndzoneEl.value = trimNum(state.endZone);
-    }
+    if (isCustom) syncCustomInputs();
     updateFieldNote();
   }
 
   function fmtDims(p) {
     const lenYd = p.total_length_yards || p.goal_to_goal_yards;
-    const wM = p.width_m != null ? p.width_m : toM(p.width_yards);
-    const lM = p.total_length_m != null ? p.total_length_m : toM(lenYd);
-    return trimNum(p.width_yards) + "×" + trimNum(lenYd) + " yd (" +
-           trimNum(wM) + "×" + trimNum(lM) + " m)";
+    return dispNum(p.width_yards) + "×" + dispNum(lenYd) + " " + unitLabel();
   }
   function trimNum(n) { return (Math.round(n * 100) / 100).toString(); }
 
@@ -1092,30 +1105,39 @@
     const recs = receiverCount(fmt) + " receivers";
     const p = currentPreset();
     if (p) {
-      const fieldM = p.goal_to_goal_m != null ? p.goal_to_goal_m : toM(p.goal_to_goal_yards);
-      const ezM = p.end_zone_m != null ? p.end_zone_m : toM(p.end_zone_yards);
-      const wM = p.width_m != null ? p.width_m : toM(p.width_yards);
-      let t = trimNum(p.width_yards) + " yd (" + trimNum(wM) + " m) wide · " +
-        trimNum(p.goal_to_goal_yards) + " yd (" + trimNum(fieldM) + " m) field + two " +
-        trimNum(p.end_zone_yards) + " yd (" + trimNum(ezM) + " m) end zones · " + recs + ".";
+      let t = dispLen(p.width_yards) + " wide · " + dispLen(p.goal_to_goal_yards) +
+        " field + two " + dispLen(p.end_zone_yards) + " end zones · " + recs + ".";
       if (currentHash()) t += " Hash marks shown.";
       fieldNoteEl.className = "note";
       fieldNoteEl.textContent = t;
     } else {
-      const dims = trimNum(state.fieldWidth) + " × " + trimNum(state.fieldLength) + " yd (" +
-        trimNum(toM(state.fieldWidth)) + " × " + trimNum(toM(state.fieldLength)) + " m)";
+      const dims = dispNum(state.fieldWidth) + " × " + dispNum(state.fieldLength) + " " + unitLabel();
       if (presetsFor(fmt).length === 0) {
         fieldNoteEl.className = "note pending";
         fieldNoteEl.textContent = "No set field size for " + fmt.format +
           " yet — custom " + dims + ". " + recs + ".";
       } else {
         fieldNoteEl.className = "note";
-        let t = "Custom " + dims + " field + two " + trimNum(currentEZ()) +
-          " yd (" + trimNum(toM(currentEZ())) + " m) end zones · " + recs + ".";
+        let t = "Custom " + dims + " field + two " + dispLen(currentEZ()) + " end zones · " + recs + ".";
         if (currentHash()) t += " Hash marks shown.";
         fieldNoteEl.textContent = t;
       }
     }
+  }
+
+  // Sync the Custom width/length/end-zone inputs (values, labels, bounds) to the chosen unit.
+  function syncCustomInputs() {
+    const u = unitLabel();
+    document.querySelector('label[for="customWidth"]').textContent = "Custom width (" + u + ")";
+    document.querySelector('label[for="customLength"]').textContent = "Custom length (" + u + ")";
+    document.querySelector('label[for="customEndzone"]').textContent = "Custom end zone (" + u + ")";
+    customWidthEl.value = dispNum(state.fieldWidth);
+    customLengthEl.value = dispNum(state.fieldLength);
+    customEndzoneEl.value = dispNum(state.endZone);
+    const k = state.units === "m" ? M_PER_YD : 1, stp = state.units === "m" ? 0.5 : 1;
+    customWidthEl.min = trimNum(10 * k); customWidthEl.max = trimNum(60 * k); customWidthEl.step = stp;
+    customLengthEl.min = trimNum(20 * k); customLengthEl.max = trimNum(100 * k); customLengthEl.step = stp;
+    customEndzoneEl.min = 0; customEndzoneEl.max = trimNum(20 * k); customEndzoneEl.step = 0.5;
   }
 
   function applyFormat(code) {
@@ -1151,17 +1173,13 @@
       if (p) { state.presetName = p.name; state.fieldWidth = p.width_yards; state.fieldLength = p.goal_to_goal_yards || state.fieldLength; state.endZone = p.end_zone_yards != null ? p.end_zone_yards : state.endZone; }
     }
     customWrap.hidden = state.presetName !== null;
-    if (state.presetName === null) {
-      customWidthEl.value = Math.round(state.fieldWidth);
-      customLengthEl.value = Math.round(state.fieldLength);
-      customEndzoneEl.value = trimNum(state.endZone);
-    }
+    if (state.presetName === null) syncCustomInputs();
     updateFieldNote();
     render();                     // routes kept; only the field changes
   });
 
   customWidthEl.addEventListener("input", () => {
-    const v = parseFloat(customWidthEl.value);
+    const v = toYd(parseFloat(customWidthEl.value));   // inputs are in the chosen unit; store yards
     if (!isNaN(v) && v >= 10 && v <= 60) {
       state.fieldWidth = v;
       updateFieldNote();
@@ -1170,7 +1188,7 @@
   });
 
   customLengthEl.addEventListener("input", () => {
-    const v = parseFloat(customLengthEl.value);
+    const v = toYd(parseFloat(customLengthEl.value));
     if (!isNaN(v) && v >= 20 && v <= 100) {
       state.fieldLength = v;
       updateFieldNote();
@@ -1179,12 +1197,19 @@
   });
 
   customEndzoneEl.addEventListener("input", () => {
-    const v = parseFloat(customEndzoneEl.value);
+    const v = toYd(parseFloat(customEndzoneEl.value));
     if (!isNaN(v) && v >= 0 && v <= 20) {
       state.endZone = v;
       updateFieldNote();
       render();
     }
+  });
+
+  const unitSelEl = document.getElementById("unitSel");
+  unitSelEl.value = state.units;
+  unitSelEl.addEventListener("change", () => {
+    state.units = unitSelEl.value === "m" ? "m" : "yd";
+    buildFieldSizeSelect();   // relabels the field-size options + note + custom inputs in the new unit
   });
 
   function buildFormationButtons() {
