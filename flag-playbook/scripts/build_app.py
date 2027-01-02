@@ -80,8 +80,15 @@ def build_data():
         presets = [{
             "name": p["name"],
             "width_yards": p["width_yards"],
+            "width_m": p.get("width_m"),
             "goal_to_goal_yards": p.get("goal_to_goal_yards"),
+            "goal_to_goal_m": p.get("goal_to_goal_m"),
+            "end_zone_yards": p.get("end_zone_yards"),
+            "end_zone_m": p.get("end_zone_m"),
             "total_length_yards": p.get("total_length_yards"),
+            "total_length_m": p.get("total_length_m"),
+            "hash_used": p.get("hash_used"),
+            "hash_from_sideline_yards": p.get("hash_from_sideline_yards"),
             "is_default": bool(p.get("is_default")),
         } for p in f.get("presets", [])]
         formats_out.append({

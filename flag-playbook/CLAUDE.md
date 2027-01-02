@@ -75,18 +75,26 @@ that block by hand. Scope:
 - Offense only. A **team-size picker** (4v4 … 12v12, from `formats.json`) sets
   how many players are on the field: Centre + QB + (N−2) receivers, labelled
   X, Y, Z, H, A, … each its own colour. 5v5 = C, QB, X, Y, Z.
-- A **field-size picker**: the published presets for the chosen size (4v4 / 5v5 /
-  6v6 / 7v7 / 8v8) plus a **Custom** width *and* length (goal-to-goal). 4v4 and
-  6v6 are operator clusters (no
-  single global standard); their first listed preset is the default. Sizes with
-  no published field anywhere (9v9–12v12) show Custom only, with a "pending" note.
-  Picking a field redraws the top-down SVG field **to scale**: a constant
-  `SCALE` (px/yd) means a wider preset draws wider and a longer one (larger
-  goal-to-goal) draws taller, so fields stay proportional to their real
-  measurements. The drawn downfield depth is `g2g/2 + 4` yd (the line-to-gain
-  range — routes top out ~15 yd), with the QB/backfield `BEHIND_YD` below the
-  LOS. The SVG gets explicit px dimensions and only scales down (via
-  `max-width`) if it would overflow the column.
+- A **field-size picker**: the field-size variants for the chosen size (4v4 …
+  9v9, each with several variants from youth/compact up to full-regulation) plus
+  a **Custom** width *and* length (playing field, goal-to-goal). Each variant
+  carries its **total length, playing-field length, end-zone depth and width in
+  both yards and metres**; the picker labels and the note below show **both
+  units**, and the note breaks the field into "playing field + two end zones".
+  The default per size is the representative "standard" variant
+  (`DEFAULT_PRESET` in `convert.py`). 10v10–12v12 are **deferred** (to revisit
+  later) and show Custom only, with a "pending" note; Custom also shows yards and
+  metres. Picking a field redraws the top-down SVG field **to scale**: a constant
+  `SCALE` (px/yd) means a wider variant draws wider and a longer one draws taller,
+  so fields stay proportional to their real measurements. The view shows the
+  backfield (`BEHIND_YD` below the LOS), the playing field up to the **downfield
+  goal line** at `toGoal = max(18, round(g2g/2)+4)` yd, and the **end zone**
+  (`end_zone_yards`, a shaded block past the goal line, labelled "END ZONE").
+  **8v8 and 9v9 draw hash marks** — two dashed columns set `hash_from_sideline`
+  in from each sideline (dividing the width into thirds), ticked each yard
+  (`currentHash()`; Custom 8v8/9v9 default to thirds). The SVG gets explicit px
+  dimensions and only scales down (via `max-width`) if it would overflow the
+  column.
 - **Formations are size-aware.** 4v4, 5v5, 6v6 and 7v7 each have an explicit
   catalogue of fixed player layouts (`FORMATIONS_4V4`, `FORMATIONS_5V5`,
   `FORMATIONS_6V6`, `FORMATIONS_7V7` in `app/index.html`, from the matching
@@ -197,13 +205,18 @@ are adjustable — the `path` is the default rendering.
 
 ### `data/formats.json`
 The nine team sizes (4v4 … 12v12), each with `players_per_side`, a `custom`
-length/width option (always allowed), and either published field `presets`
-(4v4 / 5v5 / 6v6 / 7v7 / 8v8, one marked `is_default`) or
-`field_status: "pending_review"` with no presets (9v9, 10v10, 11v11, 12v12 — no
-published flag standard exists). 4v4 and 6v6 presets are operator clusters (no
-single global standard), so they default to the first row in the source sheet.
-Presets come from the "Official Field Sizes" sheet of
-`flag_football_route_concepts_vs_defenses.xlsx`.
+length/width option (always allowed), and either field-size `presets`
+(4v4 / 5v5 / 6v6 / 7v7 / 8v8 / 9v9, one marked `is_default`) or
+`field_status: "pending_review"` with no presets (10v10, 11v11, 12v12 — to be
+revisited later). Each preset (variant) carries `width_yards`/`width_m`,
+`goal_to_goal_yards`/`_m` (the playing field, goal line to goal line),
+`end_zone_yards`/`_m`, `total_length_yards`/`_m`, `hash_used`
+(`Yes`/`Optional`/`No`), `hash_from_sideline_yards` (parsed, null where none),
+`context`, and `is_default`. The default per size is the representative
+"standard" variant (`DEFAULT_PRESET` in `convert.py`; falls back to the first
+variant listed). Presets come from the "All Field Variants (4v4-9v9)" sheet of
+`flag_football_field_dimensions_v2.xlsx`, with hash-mark geometry detailed on its
+"8v8 & 9v9 Hash Marks Detail" sheet.
 
 ## Scripts
 
@@ -234,9 +247,8 @@ These are intentionally **not** handled yet — don't treat their absence as a b
 
 - **Route combinations / concepts** (the `*Route_Concepts*` workbooks).
 - **Defenses and matchups** (defensive schemes, suggested routes vs. a defense).
-- **9v9–12v12 field sizes** — no published flag standard exists, so they stay
-  Custom-only. (4v4 and 6v6 now use the published operator presets from the
-  source sheet.)
+- **10v10–12v12 field sizes** — to be revisited later, so they stay Custom-only.
+  (4v4 … 9v9 carry field-size variants from `flag_football_field_dimensions_v2.xlsx`.)
 
 ## Attribution
 

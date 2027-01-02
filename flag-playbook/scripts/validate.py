@@ -6,7 +6,7 @@ Checks:
   1. every route has a non-empty path (>= 2 points)
   2. route ids are unique
   3. every format that has presets has exactly one default
-  4. formats without published sizes (9v9, 10v10, 11v11, 12v12) are
+  4. formats without published sizes (10v10, 11v11, 12v12) are
      marked "pending_review" with no presets
   5. a few structural guards (expected counts, required fields)
 
@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 EXPECTED_FORMATS = ["4v4", "5v5", "6v6", "7v7", "8v8", "9v9", "10v10", "11v11", "12v12"]
-FORMATS_WITH_PRESETS = {"4v4", "5v5", "6v6", "7v7", "8v8"}
+FORMATS_WITH_PRESETS = {"4v4", "5v5", "6v6", "7v7", "8v8", "9v9"}
 REQUIRED_ROUTE_FIELDS = [
     "id", "name", "aliases", "usable_by", "source_sheet", "cut_depth", "cut_angle",
     "route_instructions", "technique_notes", "break_direction", "path_source",

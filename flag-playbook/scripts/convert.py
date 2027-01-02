@@ -7,8 +7,9 @@ RE-RUNNABLE: reads only from source-data/, writes only to data/. Never edit the
 files in data/ by hand - change this script and re-run it.
 
 Routes come from "WR route running1.xlsx" (sheets WR, TE, RB).
-Field sizes come from "flag_football_route_concepts_vs_defenses.xlsx"
-(sheet "Official Field Sizes").
+Field sizes come from "flag_football_field_dimensions_v2.xlsx"
+(sheet "All Field Variants (4v4-9v9)" — total/playing/end-zone/width in yards
+and metres, plus hash-mark geometry).
 
 Coordinate system for route paths (see CLAUDE.md):
   - yards; origin = receiver's starting spot.
@@ -32,26 +33,27 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "source-data"
 DATA = ROOT / "data"
 WR_FILE = SRC / "WR route running1.xlsx"
-FIELD_FILE = SRC / "flag_football_route_concepts_vs_defenses.xlsx"
+FIELD_FILE = SRC / "flag_football_field_dimensions_v2.xlsx"
 
 XDR = "{http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing}"
 A = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
 EMU = 914400.0  # EMUs per inch
 
-# All nine team sizes the app supports. 4v4, 5v5, 6v6, 7v7 and 8v8 have
-# published field sizes in the source sheet (4v4/6v6 are operator clusters, no
-# single global standard). 9v9-12v12 have no published flag standard anywhere,
-# so they stay custom-only.
+# All nine team sizes the app supports. 4v4 .. 9v9 have field-size variants in
+# the dimensions workbook; 10v10-12v12 are to be revisited later, so they stay
+# custom-only.
 FORMATS = [4, 5, 6, 7, 8, 9, 10, 11, 12]
-FORMATS_WITH_PRESETS = {4, 5, 6, 7, 8}
+FORMATS_WITH_PRESETS = {4, 5, 6, 7, 8, 9}
 
-# Which published preset is the sensible default per format. Flagged for coach
-# sign-off in docs/data-review.md. Formats not listed here fall back to the
-# first preset in the source sheet (the modal / youth footprint for 4v4 & 6v6).
+# The sensible "standard" variant to default to per format (most representative
+# of typical play). Formats not listed fall back to the first variant listed.
 DEFAULT_PRESET = {
-    "5v5": "NFL FLAG (Option A)",
-    "7v7": "NFHS (Option 1)",
-    "8v8": "NIRSA Co-Rec",
+    "4v4": "Standard Intramural (NIRSA / Rec)",
+    "5v5": "Global Standard (IFAF / BAFA / NFL FLAG - Narrow)",
+    "6v6": "Standard 6v6 (5v5 Footprint)",
+    "7v7": "Standard Adult Rec 7v7",
+    "8v8": "Standard Adult 8v8 (40-yd Wide)",
+    "9v9": "Standard Adult 9v9 (80-yd Field)",
 }
 
 # ---------------------------------------------------------------------------
@@ -471,9 +473,18 @@ def _num(v):
     return float(m[0]) if m else None
 
 
+def _parse_yd(text):
+    """Pull the '<n> yd' value out of a hash-distance cell such as
+    '40 ft / 13.33 yd (12.19 m)'. Returns None for 'N/A' cells."""
+    if text is None:
+        return None
+    m = re.search(r"([\d.]+)\s*yd", str(text))
+    return float(m.group(1)) if m else None
+
+
 def convert_formats():
     wb = load_workbook(FIELD_FILE, data_only=True)
-    ws = wb["Official Field Sizes"]
+    ws = wb["All Field Variants (4v4-9v9)"]
     rows = list(ws.iter_rows(values_only=True))
     # find the header row (contains "Format")
     hidx = next(i for i, r in enumerate(rows)
@@ -487,14 +498,17 @@ def convert_formats():
         return None
 
     c_fmt = col("Format")
-    c_status = col("Standard Status")
-    c_body = col("Governing Body")
-    c_g2g = col("Goal-to-Goal")
-    c_ez = col("End Zone")
-    c_total = col("Total Length")
-    c_width = col("Width")
-    c_mark = col("Key Markings")
-    c_notes = col("Notes")
+    c_var = col("Variant")
+    c_totyd, c_totm = col("Total Length (yd)"), col("Total Length (m)")
+    c_plyyd, c_plym = col("Playing Field Length (yd)"), col("Playing Field Length (m)")
+    c_ezyd, c_ezm = col("End Zone Depth - Each (yd)"), col("End Zone Depth - Each (m)")
+    c_wyd, c_wm = col("Field Width (yd)"), col("Field Width (m)")
+    c_hashuse = col("Hash Marks Used")
+    c_hashdist = col("Hash Distance from Sideline")
+    c_ctx = col("Typical League")
+
+    def cell(r, c):
+        return _num(r[c]) if c is not None else None
 
     presets_by_fmt = {}
     for r in rows[hidx + 1:]:
@@ -506,24 +520,20 @@ def convert_formats():
         n = int(fmt.split("v")[0])
         if n not in FORMATS_WITH_PRESETS:
             continue
-        g2g = _num(r[c_g2g]) if c_g2g is not None else None
-        ez = _num(r[c_ez]) if c_ez is not None else None
-        total = _num(r[c_total]) if c_total is not None else None
-        total_derived = False
-        if total is None and g2g is not None and ez is not None:
-            total = g2g + 2 * ez
-            total_derived = True
         preset = {
-            "name": str(r[c_body]).strip() if c_body is not None and r[c_body] else fmt,
-            "standard_status": str(r[c_status]).strip() if c_status is not None and r[c_status] else None,
-            "goal_to_goal_yards": g2g,
-            "end_zone_depth_yards": ez,
-            "total_length_yards": total,
-            "total_length_derived": total_derived,
-            "width_yards_raw": str(r[c_width]).strip() if c_width is not None and r[c_width] else None,
-            "width_yards": _num(r[c_width]) if c_width is not None else None,
-            "key_markings": str(r[c_mark]).strip() if c_mark is not None and r[c_mark] else None,
-            "source": str(r[c_notes]).strip() if c_notes is not None and r[c_notes] else None,
+            "name": str(r[c_var]).strip() if c_var is not None and r[c_var] else fmt,
+            "width_yards": cell(r, c_wyd),
+            "width_m": cell(r, c_wm),
+            # goal_to_goal == the playing field length (between the goal lines)
+            "goal_to_goal_yards": cell(r, c_plyyd),
+            "goal_to_goal_m": cell(r, c_plym),
+            "end_zone_yards": cell(r, c_ezyd),
+            "end_zone_m": cell(r, c_ezm),
+            "total_length_yards": cell(r, c_totyd),
+            "total_length_m": cell(r, c_totm),
+            "hash_used": str(r[c_hashuse]).strip() if c_hashuse is not None and r[c_hashuse] else "No",
+            "hash_from_sideline_yards": _parse_yd(r[c_hashdist]) if c_hashdist is not None else None,
+            "context": str(r[c_ctx]).strip() if c_ctx is not None and r[c_ctx] else None,
             "is_default": False,
         }
         presets_by_fmt.setdefault(fmt, []).append(preset)
@@ -545,17 +555,16 @@ def convert_formats():
                 if default_name and p["name"] == default_name:
                     p["is_default"] = True
                     chosen = True
-            if not chosen:  # fall back to first preset as default
+            if not chosen:  # fall back to first variant as default
                 presets[0]["is_default"] = True
             entry["field_status"] = "official_presets"
             entry["presets"] = presets
         else:
-            # 4v4, 6v6, 9v9, 10v10, 11v11, 12v12 - sizes still to be provided
+            # 10v10, 11v11, 12v12 - to be revisited later
             entry["field_status"] = "pending_review"
             entry["presets"] = []
             entry["pending_note"] = (
-                "No official field size loaded yet. Add presets here when the "
-                "coaches provide them; use custom_option meanwhile.")
+                "No field size loaded yet (revisit later). Use custom_option meanwhile.")
         formats.append(entry)
     return formats
 
