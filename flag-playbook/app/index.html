@@ -250,9 +250,15 @@
             <select id="fieldSize"></select>
           </div>
         </div>
-        <div class="pick" id="customWrap" hidden>
-          <label for="customWidth">Custom field width (yards)</label>
-          <input type="number" id="customWidth" min="10" max="60" step="1" />
+        <div class="pick-row" id="customWrap" hidden>
+          <div class="pick">
+            <label for="customWidth">Custom width (yd)</label>
+            <input type="number" id="customWidth" min="10" max="60" step="1" />
+          </div>
+          <div class="pick">
+            <label for="customLength">Custom length (yd)</label>
+            <input type="number" id="customLength" min="20" max="100" step="1" />
+          </div>
         </div>
         <p class="note" id="fieldNote"></p>
       </div>
@@ -318,7 +324,7 @@
       const p = f.presets.find(x => x.name === state.presetName);
       if (p && p.goal_to_goal_yards) return p.goal_to_goal_yards;
     }
-    return 40; // custom / pending formats: no published length, use a sane default
+    return state.fieldLength || 40; // custom / pending: the user-set length
   }
 
   const FORMATS = APP_DATA.formats || [];
@@ -535,12 +541,17 @@
   function customDefaultWidth(fmt) {
     return Math.min(53, 20 + Math.max(0, (fmt.players_per_side - 4)) * 4);
   }
+  // Sensible placeholder goal-to-goal length for a custom field.
+  function customDefaultLength(fmt) {
+    return Math.min(100, 40 + Math.max(0, (fmt.players_per_side - 4)) * 5);
+  }
 
   // ---- State -------------------------------------------------------------
   const state = {
     format: "5v5",
     presetName: null,     // null => Custom
     fieldWidth: 25,
+    fieldLength: 50,      // goal-to-goal yards; used when Custom (presets carry their own)
     formation: "Spread Right",
     customPlayers: null,  // when formation === "Custom": [{label,role,x,y}]
     adjust: {},           // label -> {x,y} manual overrides on a named formation (when unlocked)
@@ -826,7 +837,7 @@
   function render() {
     const W = state.fieldWidth;
     const g2g = currentG2G();
-    const down = Math.round(g2g / 2) + 4;          // downfield shown; scales with field length
+    const down = Math.max(18, Math.round(g2g / 2) + 4);   // downfield shown; scales with length (floored so routes never clip)
     const SVG_W = MARGIN * 2 + W * SCALE;
     const SVG_H = MARGIN * 2 + (down + BEHIND_YD) * SCALE;
     const LOS_Y = MARGIN + down * SCALE;
@@ -974,6 +985,7 @@
   const fieldSizeEl = document.getElementById("fieldSize");
   const customWrap = document.getElementById("customWrap");
   const customWidthEl = document.getElementById("customWidth");
+  const customLengthEl = document.getElementById("customLength");
   const fieldNoteEl = document.getElementById("fieldNote");
   const formationsEl = document.getElementById("formations");
   const routesEl = document.getElementById("routes");
@@ -1008,7 +1020,10 @@
 
     const isCustom = state.presetName === null;
     customWrap.hidden = !isCustom;
-    if (isCustom) customWidthEl.value = Math.round(state.fieldWidth);
+    if (isCustom) {
+      customWidthEl.value = Math.round(state.fieldWidth);
+      customLengthEl.value = Math.round(state.fieldLength);
+    }
     updateFieldNote();
   }
 
@@ -1023,13 +1038,14 @@
     const fmt = getFormat(state.format);
     const recs = receiverCount(fmt) + " receivers";
     if (state.presetName === null) {
+      const dims = trimNum(state.fieldWidth) + " × " + trimNum(state.fieldLength) + " yd";
       if (presetsFor(fmt).length === 0) {
         fieldNoteEl.className = "note pending";
         fieldNoteEl.textContent = "No official field size for " + fmt.format +
-          " yet — set a custom width. " + recs + ".";
+          " yet — custom " + dims + ". " + recs + ".";
       } else {
         fieldNoteEl.className = "note";
-        fieldNoteEl.textContent = "Custom width · " + recs + ".";
+        fieldNoteEl.textContent = "Custom " + dims + " · " + recs + ".";
       }
     } else {
       fieldNoteEl.className = "note";
@@ -1041,8 +1057,8 @@
     state.format = code;
     const fmt = getFormat(code);
     const dp = defaultPreset(fmt);
-    if (dp) { state.presetName = dp.name; state.fieldWidth = dp.width_yards; }
-    else { state.presetName = null; state.fieldWidth = customDefaultWidth(fmt); }
+    if (dp) { state.presetName = dp.name; state.fieldWidth = dp.width_yards; state.fieldLength = dp.goal_to_goal_yards || customDefaultLength(fmt); }
+    else { state.presetName = null; state.fieldWidth = customDefaultWidth(fmt); state.fieldLength = customDefaultLength(fmt); }
     state.formation = defaultFormationFor(code);   // formation set depends on size
     drawState = null; state.drawnRoutes = {};      // personnel changed — clear drawn routes
     state.adjust = {};             // positions reset with the new size
@@ -1061,14 +1077,18 @@
     const v = fieldSizeEl.value;
     const fmt = getFormat(state.format);
     if (v === CUSTOM) {
+      state.fieldLength = currentG2G();   // seed custom length from the field we're leaving
       state.presetName = null;
       state.fieldWidth = customDefaultWidth(fmt);
     } else {
       const p = presetsFor(fmt).find(x => x.name === v);
-      if (p) { state.presetName = p.name; state.fieldWidth = p.width_yards; }
+      if (p) { state.presetName = p.name; state.fieldWidth = p.width_yards; state.fieldLength = p.goal_to_goal_yards || state.fieldLength; }
     }
     customWrap.hidden = state.presetName !== null;
-    if (state.presetName === null) customWidthEl.value = Math.round(state.fieldWidth);
+    if (state.presetName === null) {
+      customWidthEl.value = Math.round(state.fieldWidth);
+      customLengthEl.value = Math.round(state.fieldLength);
+    }
     updateFieldNote();
     render();                     // routes kept; only the field changes
   });
@@ -1077,6 +1097,15 @@
     const v = parseFloat(customWidthEl.value);
     if (!isNaN(v) && v >= 10 && v <= 60) {
       state.fieldWidth = v;
+      updateFieldNote();
+      render();
+    }
+  });
+
+  customLengthEl.addEventListener("input", () => {
+    const v = parseFloat(customLengthEl.value);
+    if (!isNaN(v) && v >= 20 && v <= 100) {
+      state.fieldLength = v;
       updateFieldNote();
       render();
     }
@@ -1331,6 +1360,7 @@
       state.presetName = dp ? dp.name : null;
     }
     state.fieldWidth = p.fieldWidth || (defaultPreset(fmt) ? defaultPreset(fmt).width_yards : customDefaultWidth(fmt));
+    state.fieldLength = p.fieldLength || currentG2G() || customDefaultLength(fmt);
     // routes: keep only labels valid for this size, default the rest
     resetRoutesToDefaults();
     if (p.routes) routePlayers().forEach(pl => { if (p.routes[pl.label]) state.routes[pl.label] = p.routes[pl.label]; });
@@ -1357,6 +1387,7 @@
       format: state.format,
       presetName: state.presetName,
       fieldWidth: state.fieldWidth,
+      fieldLength: state.fieldLength,
       formation: state.formation,
       customPlayers: (state.formation === CUSTOM_FORMATION && state.customPlayers)
         ? state.customPlayers.map(p => Object.assign({}, p)) : null,

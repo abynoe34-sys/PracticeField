@@ -76,7 +76,8 @@ that block by hand. Scope:
   how many players are on the field: Centre + QB + (N−2) receivers, labelled
   X, Y, Z, H, A, … each its own colour. 5v5 = C, QB, X, Y, Z.
 - A **field-size picker**: the published presets for the chosen size (4v4 / 5v5 /
-  6v6 / 7v7 / 8v8) plus a **Custom** width. 4v4 and 6v6 are operator clusters (no
+  6v6 / 7v7 / 8v8) plus a **Custom** width *and* length (goal-to-goal). 4v4 and
+  6v6 are operator clusters (no
   single global standard); their first listed preset is the default. Sizes with
   no published field anywhere (9v9–12v12) show Custom only, with a "pending" note.
   Picking a field redraws the top-down SVG field **to scale**: a constant
